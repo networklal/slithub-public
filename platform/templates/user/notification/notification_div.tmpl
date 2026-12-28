@@ -1,0 +1,105 @@
+<div role="main" aria-label="{{.Title}}" class="page-content user notification" id="notification_div" data-sequence-number="{{.SequenceNumber}}">
+	<div class="ui container">
+		{{$statusUnread := 1}}{{$statusRead := 2}}{{$statusPinned := 3}}
+		{{$notificationUnreadCount := call .PageGlobalData.GetNotificationUnreadCount}}
+		{{$pageTypeIsRead := eq $.PageType "read"}}
+		<div class="flex-left-right tw-mb-[--page-spacing]">
+			<div class="small-menu-items ui compact tiny menu">
+				<a class="{{if not $pageTypeIsRead}}active{{end}} item" href="{{AppSubUrl}}/notifications?type=unread" aria-label="{{ctx.Locale.Tr "slithub.todo.tab_todo"}}"> {{/* slithub: BR-SEARCH-04-027 */}}
+					{{ctx.Locale.Tr "slithub.todo.tab_todo"}} {{/* slithub: BR-SEARCH-04-027 */}}
+					<div class="notifications-unread-count ui label {{if not $notificationUnreadCount}}tw-hidden{{end}}" aria-hidden="true">{{$notificationUnreadCount}}</div> {{/* slithub: BR-SEARCH-04-027 */}}
+				</a>
+				<a class="{{if $pageTypeIsRead}}active{{end}} item" href="{{AppSubUrl}}/notifications?type=read" aria-label="{{ctx.Locale.Tr "slithub.todo.tab_done"}}"> {{/* slithub: BR-SEARCH-04-027 */}}
+					{{ctx.Locale.Tr "slithub.todo.tab_done"}} {{/* slithub: BR-SEARCH-04-027 */}}
+				</a>
+			</div>
+			{{template "slithub/todo_bulk" .}} {{/* slithub: BR-SEARCH-04-027 */}}
+			{{if and (not $pageTypeIsRead) $notificationUnreadCount}}
+				<div class="flex-text-block">
+					{{if .CurUnreadNotificationIDs}}
+						<button type="button" class="ui mini button link-action" data-tooltip-content="{{ctx.Locale.Tr "slithub.todo.mark_page"}}" aria-label="{{ctx.Locale.Tr "slithub.todo.mark_page"}}" {{/* slithub: BR-SEARCH-04-027 */}}
+							data-url="{{AppSubUrl}}/notifications/purge-page?ids={{.CurUnreadNotificationIDs}}"
+						>{{svg "octicon-check"}}</button>
+					{{end}}
+					<button type="button" class="ui mini button primary link-action" data-tooltip-content="{{ctx.Locale.Tr "slithub.todo.mark_all"}}" aria-label="{{ctx.Locale.Tr "slithub.todo.mark_all"}}" {{/* slithub: BR-SEARCH-04-027 */}}
+						data-url="{{AppSubUrl}}/notifications/purge"
+					>{{svg "octicon-checklist"}}</button>
+				</div>
+			{{end}}
+		</div>
+		{{template "slithub/todo_extras" .}} {{/* slithub: BR-SEARCH-04-027 */}}
+		<div id="notification_table">
+			{{range $one := .Notifications}}
+				<div class="notifications-item" id="notification_{{$one.ID}}" data-status="{{$one.Status}}" data-repo="{{$one.Repository.FullName}}"> {{/* slithub: BR-SEARCH-04-027 */}}
+					{{$todoTitle := $one.Repository.FullName}}{{if $one.Issue}}{{$todoTitle = $one.Issue.Title}}{{else if $one.CommitID}}{{$todoTitle = ctx.Locale.Tr "slithub.todo.failed_pipeline" (ShortSha $one.CommitID)}}{{end}} {{/* slithub: BR-SEARCH-04-029 */}}
+					<input type="checkbox" name="ids" value="{{$one.ID}}" form="slithub-todo-bulk" aria-label="{{ctx.Locale.Tr "slithub.todo.select" $todoTitle}}"> {{/* slithub: BR-SEARCH-04-029 */}}
+					<div class="tw-self-start tw-mt-[2px]">
+						{{if $one.Issue}}
+							{{template "shared/issueicon" $one.Issue}}
+						{{else}}
+							{{svg "octicon-repo" 16 "tw-text-text-light"}}
+						{{end}}
+					</div>
+					<a class="notifications-link silenced tw-flex-1" href="{{$one.Link ctx}}">
+						<div class="flex-text-block tw-text-[0.95em]">
+							{{$one.Repository.FullName}} {{if $one.Issue}}<span class="tw-text-text-light-3">#{{$one.Issue.Index}}</span>{{end}}
+							{{if eq $one.Status $statusPinned}}
+								{{svg "octicon-pin" 13 "tw-text-blue"}}
+							{{end}}
+						</div>
+						<div class="tw-text-16 tw-py-0.5">
+							{{if $one.Issue}}
+								{{$one.Issue.Title | ctx.RenderUtils.RenderIssueSimpleTitle}}
+							{{else if $one.CommitID}}{{ctx.Locale.Tr "slithub.todo.failed_pipeline" (ShortSha $one.CommitID)}} {{/* slithub: BR-SEARCH-04-027 */}}
+							{{else}}
+								{{$one.Repository.FullName}}
+							{{end}}
+						</div>
+					</a>
+					<div class="notifications-updated flex-text-inline">
+						{{if $one.Issue}}
+							{{DateUtils.TimeSince $one.Issue.UpdatedUnix}}
+						{{else}}
+							{{DateUtils.TimeSince $one.UpdatedUnix}}
+						{{end}}
+					</div>
+					<form class="notifications-buttons form-fetch-action" action="{{AppSubUrl}}/notifications/status?{{$.PageQueryParams}}" method="post"
+								data-fetch-sync="$body #notification_div"
+					>
+						<input type="hidden" name="notification_id" value="{{$one.ID}}">
+						{{if ne $one.Status $statusPinned}}
+							<button type="submit" class="btn interact-bg tw-p-2" data-tooltip-content="{{ctx.Locale.Tr "notification.pin"}}" aria-label="{{ctx.Locale.Tr "notification.pin"}}" {{/* slithub: BR-SEARCH-04-027 */}}
+											name="notification_action" value="pin"
+							>
+								{{svg "octicon-pin"}}
+							</button>
+						{{end}}
+						{{if or (eq $one.Status $statusUnread) (eq $one.Status $statusPinned)}}
+							<button type="submit" class="btn interact-bg tw-p-2" data-tooltip-content="{{ctx.Locale.Tr "slithub.todo.mark_done"}}" aria-label="{{ctx.Locale.Tr "slithub.todo.mark_done"}}" {{/* slithub: BR-SEARCH-04-027 */}}
+											name="notification_action" value="mark_as_read"
+							>
+								{{svg "octicon-check"}}
+							</button>
+						{{else if eq $one.Status $statusRead}}
+							<button type="submit" class="btn interact-bg tw-p-2" data-tooltip-content="{{ctx.Locale.Tr "slithub.todo.add_again"}}" aria-label="{{ctx.Locale.Tr "slithub.todo.add_again"}}" {{/* slithub: BR-SEARCH-04-027 */}}
+											name="notification_action" value="mark_as_unread"
+							>
+								{{svg "octicon-bell"}}
+							</button>
+						{{end}}
+					</form>
+				</div>
+			{{else}}
+				<div class="empty-placeholder">
+					{{svg "octicon-inbox" 56 "tw-mb-4"}}
+					{{if $pageTypeIsRead}}
+						{{ctx.Locale.Tr "notification.no_read"}}
+					{{else}}
+						{{ctx.Locale.Tr "notification.no_unread"}}
+					{{end}}
+				</div>
+			{{end}}
+		</div>
+		{{template "base/paginate" .}}
+	</div>
+</div>

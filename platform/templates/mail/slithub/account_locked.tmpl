@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+<head>
+	{{template "mail/base/head" (.locale.Tr "slithub.mail.account_locked")}}
+</head>
+<body>
+	<p>{{.locale.Tr "mail.hi_user_x" (.DisplayName|DotEscape)}}</p>
+	<p>{{.locale.Tr "slithub.mail.account_locked_body" .Until}}</p>
+
+	{{template "mail/base/footer"}}
+</body>
+</html>

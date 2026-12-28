@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+	{{template "mail/base/head" (.locale.Tr "slithub.invite.mail_title" .Scope)}}
+</head>
+<body>
+	{{if .Reminder}}<p>{{.locale.Tr "slithub.invite.mail_reminder"}}</p>{{end}}
+	<p>{{.locale.Tr "slithub.invite.mail_body" .Inviter .Scope}}</p>
+	{{if .Expiry}}<p>{{.locale.Tr "slithub.invite.expires_on" .Expiry}}</p>{{end}}
+	<p><a href="{{.Link}}">{{.Link}}</a></p>
+	<p>{{.locale.Tr "slithub.invite.mail_signin"}}</p>
+
+	{{template "mail/base/footer"}}
+</body>
+</html>

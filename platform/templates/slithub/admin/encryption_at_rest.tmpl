@@ -1,0 +1,31 @@
+{{/* NFR-014 (C3 4.4): encryption-at-rest attestation on the admin dashboard; set through the limits API */}}
+{{with .SlithubAtRest}}
+<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.atrest.title"}}</h4>
+<div class="ui attached segment">
+	{{range .Items}}
+		{{$area := "disk"}}{{if eq .Key "storage.backup_encryption"}}{{$area = "backup"}}{{end}}
+		{{if or (eq .Value "unattested") (eq .Value "none")}}
+			<div class="ui warning message">{{ctx.Locale.Tr (printf "slithub.atrest.%s_%s" $area .Value)}}</div>
+		{{end}}
+	{{end}}
+	<table class="ui very basic table">
+		<tbody>
+			{{range .Items}}
+			{{$area := "disk"}}{{if eq .Key "storage.backup_encryption"}}{{$area = "backup"}}{{end}}
+			<tr>
+				<td>{{ctx.Locale.Tr (printf "slithub.atrest.%s" $area)}}</td>
+				<td><code>{{.Value}}</code></td>
+				<td>
+					{{if .AttestedAt}}
+						{{$by := .AttestedByName}}{{if not $by}}{{$by = printf "#%d" .AttestedBy}}{{end}}
+						{{ctx.Locale.Tr "slithub.atrest.attested_by" $by (.AttestedAt.UTC.Format "2006-01-02 15:04 UTC")}}
+					{{else}}
+						{{ctx.Locale.Tr "slithub.atrest.not_attested"}}
+					{{end}}
+				</td>
+			</tr>
+			{{end}}
+		</tbody>
+	</table>
+</div>
+{{end}}

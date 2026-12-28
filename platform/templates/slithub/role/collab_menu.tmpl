@@ -1,0 +1,2 @@
+{{/* slithub: BR-IAM-04-001 the nine predefined roles and the custom roles of the repository (contract S29 section 4) */}}
+{{range .SlithubRoleMenu}}<div class="item" data-value="{{.Value}}">{{if .LocaleKey}}{{ctx.Locale.Tr .LocaleKey}}{{else}}{{.Name}}{{end}}</div>{{end}}

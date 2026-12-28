@@ -1,0 +1,15 @@
+{{/* slithub: BR-CR-01-023 */}}
+{{range .SlithubCRPage.Groups}}
+<section class="slithub-cr-group tw-mb-4" data-group="{{.Key}}">
+	<h4 class="ui top attached header">{{ctx.Locale.Tr (print "slithub.pulls_dashboard.group_" .Key)}}</h4>
+	<div class="ui attached segment">
+		{{range .Items}}
+			<div class="tw-py-1">
+				<a class="slithub-cr-item" href="{{.Link}}">{{.Title}} <span class="text grey">{{.Repo.FullName}}#{{.Index}}</span></a>
+			</div>
+		{{else}}
+			{{ctx.Locale.Tr "slithub.pulls_dashboard.group_empty"}}
+		{{end}}
+	</div>
+</section>
+{{end}}

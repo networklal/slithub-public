@@ -1,0 +1,9 @@
+{{/* slithub: BR-SEARCH-04-001 the top-bar project switcher and jump menu; the script builds the panel on the first open */}}
+<div class="tw-relative tw-flex">
+	<button type="button" id="slithub-switcher" class="item" aria-label="{{ctx.Locale.TrString "repo.switch_repository"}}" aria-expanded="false" aria-controls="slithub-switcher-panel" data-global-init="initSlithubSwitcher" data-uid="{{.SignedUserID}}"{{if .Repository}} data-repo-id="{{.Repository.ID}}"{{end}}
+		data-l-frequent="{{ctx.Locale.TrString "slithub.switcher.frequent"}}" data-l-starred="{{ctx.Locale.TrString "slithub.switcher.starred"}}" data-l-yours="{{ctx.Locale.TrString "slithub.switcher.yours"}}"
+		data-l-filter="{{ctx.Locale.TrString "slithub.switcher.filter"}}" data-l-search="{{ctx.Locale.TrString "slithub.switcher.search" "%s"}}">
+		{{svg "octicon-repo"}}
+	</button>
+	<div id="slithub-switcher-panel" class="tw-hidden tw-absolute tw-z-50 tw-top-full tw-left-0 tw-w-72 tw-p-2 tw-bg-menu tw-border tw-border-secondary tw-rounded" hidden></div>
+</div>

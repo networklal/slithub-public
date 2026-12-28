@@ -1,0 +1,7 @@
+{{/* slithub: BR-PLANS-01-014 repo company links page */}}
+{{template "repo/settings/layout_head" (dict "pageClass" "repository settings")}}
+<div class="repo-setting-content">
+	<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.company_links.title"}}</h4>
+	{{template "slithub/company_links_body" .}}
+</div>
+{{template "repo/settings/layout_footer" .}}

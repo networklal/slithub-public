@@ -1,0 +1,27 @@
+{{template "user/settings/layout_head" (dict "pageClass" "user settings security")}}
+	<div class="user-setting-content">
+		<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.auth.webauthn_delete_title"}}</h4>
+		<div class="ui attached segment">
+			<form class="ui form" action="{{AppSubUrl}}/user/settings/security/webauthn/delete" method="post">
+				<p>{{ctx.Locale.Tr "slithub.auth.webauthn_delete_desc" .CredentialName}}</p>
+				{{if .DeleteFailed}}<div class="ui negative message">{{ctx.Locale.Tr "slithub.auth.reauth_failed"}}</div>{{end}}
+				{{if .DeleteInvalid}}<div class="ui negative message">{{ctx.Locale.Tr "slithub.auth.reauth_invalid"}}</div>{{end}}
+				<input type="hidden" name="id" value="{{.CredentialID}}">
+				<input type="hidden" name="confirm" value="1">
+				<div class="field">
+					<label for="password">{{ctx.Locale.Tr "password"}}</label>
+					<input id="password" name="password" type="password" autocomplete="current-password" autofocus>
+				</div>
+				{{if .HasTOTP}}
+				<div class="field">
+					<label for="passcode">{{ctx.Locale.Tr "passcode"}}</label>
+					<input id="passcode" name="passcode" type="text" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]*" maxlength="6">
+				</div>
+				{{end}}
+				<div class="inline field">
+					<button type="submit" class="ui red button">{{ctx.Locale.Tr "slithub.auth.webauthn_delete_submit"}}</button>
+				</div>
+			</form>
+		</div>
+	</div>
+{{template "user/settings/layout_footer" .}}

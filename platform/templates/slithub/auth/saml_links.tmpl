@@ -1,0 +1,6 @@
+{{/* slithub: BR-IAM-03-001 one link per instance SAML source on the sign-in page (contract S19 001 #2) */}}
+{{range .SlithubSamlSources}}
+	<a class="ui button external-login-link tw-gap-3" rel="nofollow" href="{{AppSubUrl}}/user/saml/{{.Name | PathEscape}}">
+		{{svg "octicon-key" 24}} {{ctx.Locale.Tr "slithub.saml.sign_in_with" .Name}}
+	</a>
+{{end}}

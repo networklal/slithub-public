@@ -1,0 +1,16 @@
+{{/* slithub: BR-COLLAB-02-001: filter and sort of the activity */}}
+<div class="slithub-activity-view flex-text-block tw-flex-wrap tw-justify-end" role="group" aria-label="{{ctx.Locale.Tr "slithub.activity.label"}}">
+	<span>{{ctx.Locale.Tr "slithub.activity.label"}}</span>
+	{{range $value := StringUtils.Split "all,comments,history" ","}}
+		<form class="form-fetch-action" method="post" action="{{AppSubUrl}}/user/settings/activity_view">
+			<input type="hidden" name="filter" value="{{$value}}">
+			<button type="submit" class="ui tiny basic button{{if eq $.SlithubActivity.Filter $value}} active{{end}}" aria-pressed="{{eq $.SlithubActivity.Filter $value}}">{{ctx.Locale.Tr (print "slithub.activity.filter_" $value)}}</button>
+		</form>
+	{{end}}
+	{{range $value := StringUtils.Split "oldest,newest" ","}}
+		<form class="form-fetch-action" method="post" action="{{AppSubUrl}}/user/settings/activity_view">
+			<input type="hidden" name="sort" value="{{$value}}">
+			<button type="submit" class="ui tiny basic button{{if eq $.SlithubActivity.Sort $value}} active{{end}}" aria-pressed="{{eq $.SlithubActivity.Sort $value}}">{{ctx.Locale.Tr (print "slithub.activity.sort_" $value)}}</button>
+		</form>
+	{{end}}
+</div>

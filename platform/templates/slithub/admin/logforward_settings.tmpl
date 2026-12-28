@@ -1,0 +1,45 @@
+{{with .SlithubLogforward}}
+<h4 class="ui top attached header" id="slithub-logforward">{{ctx.Locale.Tr "slithub.logforward.title"}}</h4>
+<div class="ui attached segment">
+	{{if not .SwitchOn}}<div class="ui warning message">{{ctx.Locale.Tr "slithub.logforward.switch_off"}}</div>{{end}}
+	{{if .Saved}}<p class="tw-font-semibold" role="status" tabindex="-1" autofocus data-slithub-result>{{.Saved}}</p>{{end}}
+	<form class="ui form ignore-dirty" method="post" action="{{AppSubUrl}}/-/admin/config/settings/logforward">
+		<div class="field{{if .Error}} error{{end}}"{{if .Error}} data-slithub-result{{end}}>
+			<label for="slithub-logforward-ca">{{ctx.Locale.Tr "slithub.logforward.ca_bundle"}}</label>
+			{{if .Error}}
+			<div id="slithub-logforward-error" class="tw-text-red tw-break-anywhere tw-mb-2" role="alert">
+				{{if .Block}}
+				<p><strong>{{ctx.Locale.Tr "slithub.logforward.bad_block" .Block}}</strong></p>
+				<p>{{ctx.Locale.Tr "slithub.logforward.not_saved"}}</p>
+				<p>{{ctx.Locale.Tr "slithub.logforward.correct"}}</p>
+				<p class="tw-text-12">{{ctx.Locale.Tr "slithub.logforward.detail"}} {{.Error}}</p>
+				{{else}}
+				<p><strong>{{ctx.Locale.Tr "slithub.logforward.not_saved"}}</strong></p>
+				<p>{{.Error}}</p>
+				<p>{{ctx.Locale.Tr "slithub.logforward.correct"}}</p>
+				{{end}}
+			</div>
+			{{end}}
+			<p id="slithub-logforward-hint">{{ctx.Locale.Tr "slithub.logforward.hint"}}</p>
+			<textarea id="slithub-logforward-ca" name="bundle" rows="6" spellcheck="false" aria-describedby="{{if .Error}}slithub-logforward-error {{end}}slithub-logforward-hint"{{if .Error}} aria-invalid="true" autofocus{{end}}>{{.Bundle}}</textarea>
+		</div>
+		{{if .Fingerprints}}
+		<div class="field">
+			<p class="tw-font-semibold">{{ctx.Locale.Tr "slithub.logforward.fingerprints"}}</p>
+			<ul>{{range .Fingerprints}}<li class="tw-break-anywhere"><code>{{.}}</code></li>{{end}}</ul>
+		</div>
+		{{end}}
+		<div class="field">
+			<p class="tw-font-semibold">{{ctx.Locale.Tr "slithub.logforward.receivers"}}</p>
+			{{if .Receivers}}
+			<ul>{{range .Receivers}}<li>{{.Name}} ({{.Host}})</li>{{end}}</ul>
+			{{else}}
+			<p>{{ctx.Locale.Tr "slithub.logforward.no_receivers"}}</p>
+			{{end}}
+		</div>
+		<div class="field">
+			<button type="submit" class="ui primary button">{{ctx.Locale.Tr "save"}}</button>
+		</div>
+	</form>
+</div>
+{{end}}

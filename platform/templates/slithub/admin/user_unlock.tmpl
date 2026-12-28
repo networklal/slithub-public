@@ -1,0 +1,21 @@
+<h4 class="ui top attached header">
+	{{ctx.Locale.Tr "slithub.admin.unlock_header"}}
+</h4>
+<div class="ui attached segment">
+	{{if .SlithubLockedUntil}}
+	<p>{{ctx.Locale.Tr "slithub.admin.unlock_locked_until" (DateUtils.FullTime .SlithubLockedUntil)}}</p>
+	<form class="ui form" action="{{AppSubUrl}}/-/admin/users/{{.User.ID}}/slithub/unlock" method="post">
+		<button class="ui primary button">{{ctx.Locale.Tr "slithub.admin.unlock_button"}}</button>
+	</form>
+	<div class="divider"></div>
+	{{end}}
+	<form class="ui form" action="{{AppSubUrl}}/-/admin/users/{{.User.ID}}/slithub/release_email" method="post">
+		<div class="inline field">
+			<label for="slithub_release_email">{{ctx.Locale.Tr "slithub.admin.release_email_header"}}</label>
+			<select id="slithub_release_email" name="email">
+				{{range .SlithubEmails}}<option value="{{.Email}}">{{.Email}}</option>{{end}}
+			</select>
+		</div>
+		<button class="ui red button">{{ctx.Locale.Tr "slithub.admin.release_email_button"}}</button>
+	</form>
+</div>

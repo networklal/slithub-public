@@ -1,0 +1,4 @@
+# Prints on or off for the effective [server] START_SSH_SERVER: environment first, else the app.ini Gitea reads (GITEA_APP_INI, else GITEA_CUSTOM/conf/app.ini); the last key of [server] wins, as in go-ini (X7-01, X8-12) # slithub: BR-ADMIN-08-005
+v="${GITEA__server__START_SSH_SERVER:-$(awk -F= '/^[ \t]*\[/{s=$0; gsub(/[ \t\r]/,"",s)} s=="[server]" && $1 ~ /^[ \t]*START_SSH_SERVER[ \t]*$/ {v=$2} END{print v}' "${GITEA_APP_INI:-${GITEA_CUSTOM:-/data/gitea}/conf/app.ini}" 2>/dev/null)}" # slithub: BR-ADMIN-08-005
+v="$(printf '%s' "$v" | tr -d '\r"'"'"' \t' | tr 'A-Z' 'a-z')" # slithub: BR-ADMIN-08-005
+case "$v" in 1|t|true|y|yes|on) echo on ;; *) echo off ;; esac # slithub: BR-ADMIN-08-005

@@ -1,0 +1,25 @@
+{{/* slithub: BR-IAM-06-029 revoke the SSO authorizations of every user's credentials (contract S41 4.1) */}}
+<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.sso.revoke_title"}}</h4>
+<div class="ui attached segment">
+	<p>{{ctx.Locale.Tr "slithub.sso.revoke_all_help"}}</p>
+	<button type="button" class="ui red show-modal button" data-modal="#slithub-sso-revoke-all-modal">{{ctx.Locale.Tr "slithub.sso.revoke_all_button"}}</button>
+</div>
+<div class="ui small modal" id="slithub-sso-revoke-all-modal">
+	<div class="header">{{ctx.Locale.Tr "slithub.sso.revoke_all_button"}}</div>
+	<div class="content">
+		<p>{{ctx.Locale.Tr "slithub.sso.revoke_confirm"}}</p>
+		<form class="ui form" method="post" action="{{AppSubUrl}}/-/admin/config/settings/sso_revoke">
+			<div class="field">
+				<select name="kind" class="ui dropdown" aria-label="{{ctx.Locale.Tr "slithub.sso.revoke_title"}}">
+					<option value="all" selected>{{ctx.Locale.Tr "slithub.sso.revoke_kind_all"}}</option>
+					<option value="token">{{ctx.Locale.Tr "slithub.sso.revoke_kind_token"}}</option>
+					<option value="ssh_key">{{ctx.Locale.Tr "slithub.sso.revoke_kind_ssh_key"}}</option>
+				</select>
+			</div>
+			<div class="actions">
+				<button type="button" class="ui cancel button">{{ctx.Locale.Tr "settings.cancel"}}</button>
+				<button type="submit" class="ui red ok button">{{ctx.Locale.Tr "slithub.sso.revoke_all_button"}}</button>
+			</div>
+		</form>
+	</div>
+</div>

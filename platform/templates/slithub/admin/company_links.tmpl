@@ -1,0 +1,7 @@
+{{/* slithub: BR-PLANS-01-014 admin company links page */}}
+{{template "admin/layout_head" (dict "pageClass" "admin company-links")}}
+<div class="admin-setting-content">
+	<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.company_links.title"}}</h4>
+	{{template "slithub/company_links_body" .}}
+</div>
+{{template "admin/layout_footer" .}}

@@ -1,0 +1,60 @@
+{{/* slithub: BR-ORG-04-018 body of the organisation and instance IP allow list pages (contract S47 4.6, 4.9); the word for a passing check appears only in the result element */}}
+	<div class="ui attached segment">
+		<p>{{if .PageIsAdminSlithubIPAllow}}{{ctx.Locale.Tr "slithub.ipallow.instance_help"}}{{else}}{{ctx.Locale.Tr "slithub.ipallow.help"}}{{end}}</p>
+		{{if .SlithubIPAllowSelfOutside}}<div class="ui warning message slithub-ipallow-self-outside">{{ctx.Locale.Tr "slithub.ipallow.self_outside"}}</div>{{end}}
+		<form class="ui form ignore-dirty" method="post" action="{{.SlithubIPAllowLink}}">
+			<div class="two fields">
+				<div class="field">
+					<label for="slithub-ipallow-cidr">{{ctx.Locale.Tr "slithub.ipallow.range"}}</label>
+					<input id="slithub-ipallow-cidr" name="cidr" required>
+				</div>
+				<div class="field">
+					<label for="slithub-ipallow-description">{{ctx.Locale.Tr "slithub.ipallow.description"}}</label>
+					<input id="slithub-ipallow-description" name="description" maxlength="255">
+				</div>
+			</div>
+			<button type="submit" class="ui primary button">{{ctx.Locale.Tr "slithub.ipallow.add"}}</button>
+		</form>
+	</div>
+	<div class="ui attached segment">
+		{{if .SlithubIPAllowRows}}
+		<table class="ui very basic table">
+			<thead><tr>
+				<th>{{ctx.Locale.Tr "slithub.ipallow.col_range"}}</th>
+				<th>{{ctx.Locale.Tr "slithub.ipallow.description"}}</th>
+				<th>{{ctx.Locale.Tr "slithub.ipallow.added_by"}}</th>
+				<th>{{ctx.Locale.Tr "slithub.ipallow.added_at"}}</th>
+				<th></th>
+			</tr></thead>
+			<tbody>
+			{{range .SlithubIPAllowRows}}
+			<tr>
+				<td>{{.CIDR}}</td>
+				<td>{{.Description}}</td>
+				<td>{{.AddedBy}}</td>
+				<td>{{if .CreatedUnix}}{{DateUtils.AbsoluteShort .CreatedUnix}}{{end}}</td>
+				<td>
+					<form method="post" action="{{$.SlithubIPAllowLink}}/delete">
+						<input type="hidden" name="id" value="{{.ID}}">
+						<button type="submit" class="ui red tiny button">{{ctx.Locale.Tr "slithub.ipallow.remove"}}</button>
+					</form>
+				</td>
+			</tr>
+			{{end}}
+			</tbody>
+		</table>
+		{{else}}
+		<p>{{if .PageIsAdminSlithubIPAllow}}{{ctx.Locale.Tr "slithub.ipallow.instance_empty"}}{{else}}{{ctx.Locale.Tr "slithub.ipallow.empty"}}{{end}}</p>
+		{{end}}
+	</div>
+	<div class="ui attached segment">
+		<p>{{ctx.Locale.Tr "slithub.ipallow.your_address" (or .SlithubIPAllowYourAddress "-")}}</p>
+		<form class="ui form ignore-dirty" method="post" action="{{.SlithubIPAllowLink}}/check">
+			<div class="inline field">
+				<label for="slithub-ipallow-address">{{ctx.Locale.Tr "slithub.ipallow.check_ip"}}</label>
+				<input id="slithub-ipallow-address" name="address" required>
+				<button type="submit" class="ui button">{{ctx.Locale.Tr "slithub.ipallow.check"}}</button>
+			</div>
+		</form>
+		{{if .SlithubIPAllowResult}}<p class="slithub-ipallow-result">{{.SlithubIPAllowResult}}</p>{{end}}
+	</div>

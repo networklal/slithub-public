@@ -1,0 +1,59 @@
+{{/* slithub: BR-ORG-02-005 repository settings page "Invitations" (contract S31 section 4.1) */}}
+{{template "repo/settings/layout_head" (dict "pageClass" "repository settings")}}
+<div class="repo-setting-content">
+	<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.invite.title"}}</h4>
+	<div class="ui attached segment">
+		<form class="ui form" method="post" action="{{.SlithubInviteLink}}">
+			<div class="field">
+				<label for="slithub_who">{{ctx.Locale.Tr "slithub.invite.who"}}</label>
+				<input id="slithub_who" name="who" required autocomplete="off">
+			</div>
+			<div class="field">
+				<label for="slithub_role">{{ctx.Locale.Tr "slithub.invite.role"}}</label>
+				<select id="slithub_role" name="role">
+					{{range .SlithubRoleOptions}}<option value="{{.Value}}">{{if .LocaleKey}}{{ctx.Locale.Tr .LocaleKey}}{{else}}{{.Name}}{{end}}</option>{{end}}
+				</select>
+			</div>
+			<div class="field">
+				<label for="slithub_expires_at">{{ctx.Locale.Tr "slithub.invite.expiry"}}</label>
+				<input type="date" id="slithub_expires_at" name="expires_at">
+				<p class="help">{{ctx.Locale.Tr "slithub.invite.expiry_help"}}</p>
+			</div>
+			<button class="ui primary button">{{ctx.Locale.Tr "slithub.invite.send"}}</button>
+		</form>
+	</div>
+	<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.invite.pending"}}</h4>
+	<div class="ui attached segment">
+		<div class="flex-divided-list">
+			{{range .SlithubInvitations}}
+			<div class="item tw-flex tw-items-center tw-gap-2">
+				<span>{{.Email}}</span>
+				<span class="ui small label">{{if .Role}}{{ctx.Locale.Tr (print "slithub.role." .Role)}}{{else}}{{.RoleID}}{{end}}</span>
+				{{if .ExpiresAt}}<span class="tw-text-text-light">{{ctx.Locale.Tr "slithub.invite.expires_on" (.ExpiresAt.Format "2006-01-02")}}</span>{{end}}
+				<form class="tw-ml-auto" method="post" action="{{$.SlithubInviteLink}}">
+					<input type="hidden" name="action" value="remove">
+					<input type="hidden" name="id" value="{{.ID}}">
+					<button class="ui red tiny button">{{ctx.Locale.Tr "slithub.invite.cancel"}}</button>
+				</form>
+			</div>
+			{{else}}
+			<div class="item"><span class="tw-text-text-light tw-italic">{{ctx.Locale.Tr "slithub.invite.none"}}</span></div>
+			{{end}}
+		</div>
+	</div>
+	<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.invite.expiries"}}</h4>
+	<div class="ui attached segment">
+		<div class="flex-divided-list">
+			{{range .SlithubExpiries}}
+			<div class="item tw-flex tw-items-center tw-gap-2">
+				<a href="{{.User.HomeLink}}">{{.User.Name}}</a>
+				{{if .RoleKey}}<span class="ui small label">{{ctx.Locale.Tr (print "slithub.role." .RoleKey)}}</span>{{else if .Role}}<span class="ui small label">{{.Role}}</span>{{end}}
+				<span class="tw-text-text-light">{{ctx.Locale.Tr "slithub.invite.expires_on" .Date}}</span>
+			</div>
+			{{else}}
+			<div class="item"><span class="tw-text-text-light tw-italic">{{ctx.Locale.Tr "slithub.invite.none"}}</span></div>
+			{{end}}
+		</div>
+	</div>
+</div>
+{{template "repo/settings/layout_footer" .}}

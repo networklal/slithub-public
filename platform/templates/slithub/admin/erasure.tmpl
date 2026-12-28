@@ -1,0 +1,32 @@
+{{template "admin/layout_head" (dict "pageClass" "admin erasure")}}
+	<div class="admin-setting-content">
+		<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.erasure.report"}} {{.Erasure.Pseudonym}}</h4>
+		<div class="ui attached segment">
+			<p>{{ctx.Locale.Tr "slithub.erasure.state"}}: <strong>{{.Erasure.State}}</strong> ({{.Erasure.Kind}}, {{.Erasure.SubjectType}} {{.Erasure.UserID}}{{if .SlithubErasureLogin}} {{ctx.Locale.Tr "slithub.erasure.subject_login" .SlithubErasureLogin}}{{end}})</p>
+			{{if .Erasure.Failure}}<div class="ui error message">{{.Erasure.Failure}}</div>{{end}}
+			{{if .Erasure.Report.PasswordResetRequired}}<div class="ui warning message">{{ctx.Locale.Tr "slithub.erasure.password_reset_required"}}</div>{{end}}
+			<ul>
+				<li>account_deleted: {{.Erasure.Report.AccountDeleted}}</li>
+				<li>issues_deleted: {{.Erasure.Report.IssuesDeleted}}</li>
+				<li>audit_events_pseudonymised: {{.Erasure.Report.AuditEventsPseudonymised}}</li>
+				<li>imported_rows_pseudonymised: {{.Erasure.Report.ImportedRowsPseudonymised}}</li>
+				<li>tracked_times_removed: {{.Erasure.Report.TrackedTimesRemoved}}</li>
+				<li>emails_mapped: {{.Erasure.Report.EmailsMapped}}</li>
+				<li>tokens_linked_only: {{.Erasure.Report.TokensLinkedOnly}}</li>
+				{{range .Erasure.Report.Warnings}}<li>{{.}}</li>{{end}}
+			</ul>
+			{{if .Erasure.Report.Irreversible}}
+			<h5 class="ui header">{{ctx.Locale.Tr "slithub.erasure.irreversible"}}</h5>
+			<p>{{ctx.Locale.Tr "slithub.erasure.irreversible_steps"}}</p>
+			<ul>{{range .Erasure.Report.Irreversible}}<li>{{.Step}}: {{.Count}}</li>{{end}}</ul>
+			{{end}}
+			<p>{{ctx.Locale.Tr "slithub.erasure.kept_note"}}</p>
+			<ul>{{range .Erasure.Kept}}<li>{{.}}</li>{{end}}</ul>
+			{{if or (eq .Erasure.State "pending") (eq .Erasure.State "failed")}}
+			<form class="ui form" action="{{AppSubUrl}}/-/admin/erasures/{{.Erasure.ID}}/cancel" method="post">
+				<button class="ui primary button">{{ctx.Locale.Tr "slithub.erasure.cancel"}}</button>
+			</form>
+			{{end}}
+		</div>
+	</div>
+{{template "admin/layout_footer" .}}

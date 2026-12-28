@@ -1,0 +1,5 @@
+<div class="field">
+	<label for="slithub_default_branch">{{ctx.Locale.Tr "slithub.defaultbranch.org_label"}}</label>
+	<input id="slithub_default_branch" name="slithub_default_branch" value="{{.SlithubDefaultBranch}}" placeholder="{{.SlithubDefaultBranchFallback}}" maxlength="100" {{if .SlithubDefaultBranchEnforced}}disabled{{end}}>
+	<p class="help">{{if .SlithubDefaultBranchEnforced}}{{ctx.Locale.Tr "slithub.defaultbranch.enforced" .SlithubDefaultBranchFallback}}{{else}}{{ctx.Locale.Tr "slithub.defaultbranch.org_help"}}{{end}}</p>
+</div>

@@ -1,0 +1,24 @@
+{{/* slithub: BR-CR-01-003 create a branch and a change request from an issue (contract W18-CR01a 4.2) */}}
+{{template "base/head" .}}
+<div role="main" aria-label="{{.Title}}" class="page-content repository slithub-issue-branch-page">
+	{{template "repo/header" .}}
+	<div class="ui container">
+		{{template "base/alert" .}}
+		<h2 class="ui header">{{ctx.Locale.Tr "slithub.issue_branch.title"}}</h2>
+		<p><a href="{{.Issue.Link}}">#{{.Issue.Index}} {{.Issue.Title}}</a></p>
+		<form class="ui form" method="post" action="{{.Issue.Link}}/change_request">
+			<div class="required field">
+				<label for="slithub-branch-name">{{ctx.Locale.Tr "slithub.issue_branch.branch_name"}}</label>
+				<input id="slithub-branch-name" name="branch_name" value="{{.BranchName}}" maxlength="100" required>
+			</div>
+			<p>{{ctx.Locale.Tr "slithub.issue_branch.base" .DefaultBranch}}</p>
+			<div class="field flex-text-block">
+				<input type="checkbox" id="slithub-close-issue" name="close_issue" value="on" checked>
+				<label for="slithub-close-issue">{{ctx.Locale.Tr "slithub.issue_branch.close_issue"}}</label>
+			</div>
+			<button class="ui primary button" type="submit">{{ctx.Locale.Tr "slithub.issue_branch.create"}}</button>
+			<a class="ui button" href="{{.Issue.Link}}">{{ctx.Locale.Tr "cancel"}}</a>
+		</form>
+	</div>
+</div>
+{{template "base/footer" .}}

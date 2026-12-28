@@ -1,0 +1,11 @@
+{{template "base/head" .}}
+<div role="main" aria-label="{{.Title}}" class="page-content">
+	<div class="ui container">
+		<p><a href="{{.Snippet.URLPath}}">{{ctx.Locale.Tr "slithub.snippet.back"}}</a></p>
+		<h3 class="ui top attached header tw-break-anywhere">{{ctx.Locale.Tr "slithub.snippet.commit"}} {{.CommitID}}</h3>
+		<div class="ui attached segment">
+			<pre id="snippet-diff" class="tw-overflow-auto">{{.Diff}}</pre>
+		</div>
+	</div>
+</div>
+{{template "base/footer" .}}

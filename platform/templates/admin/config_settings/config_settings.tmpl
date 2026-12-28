@@ -1,0 +1,18 @@
+{{template "admin/layout_head" (dict "pageClass" "admin config" "dataGlobalInit" "initAdminConfigSettings")}}
+
+	{{template "admin/config_settings/avatars" .}}
+	{{template "admin/config_settings/repository" .}}
+	{{template "admin/config_settings/instance" .}}
+	{{template "slithub/admin/identity_settings" .}}{{/* slithub: BR-ADMIN-01-012 */}}
+	{{template "slithub/admin/security_headers" .}}{{/* slithub: BR-ADMIN-08-003 */}}
+	{{template "slithub/admin/signin_settings" .}}{{/* slithub: BR-IAM-01-024 */}}
+	{{template "slithub/admin/obs_logging_settings" .}}{{/* slithub: BR-ADMIN-07-003 */}}
+	{{template "slithub/admin/logforward_settings" .}}{{/* slithub: BR-ADMIN-07-004 */}}
+	{{template "slithub/admin/token_settings" .}}{{/* slithub: BR-IAM-05-007 */}}
+	{{template "slithub/admin/default_branch" .}}{{/* slithub: BR-REPO-03-011 */}}
+	{{template "slithub/admin/token_policy" .}}{{/* slithub: BR-IAM-05-008 */}}
+	{{template "slithub/admin/sso" .}}{{/* slithub: BR-IAM-03-007 */}}
+	{{template "slithub/admin/oauth_approval_link" .}}{{/* slithub: BR-IAM-06-026 */}}
+	{{template "slithub/admin/isolation_settings" .}}{{/* slithub: BR-ADMIN-08-011 */}}
+
+{{template "admin/layout_footer" .}}

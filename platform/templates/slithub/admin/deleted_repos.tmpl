@@ -1,0 +1,42 @@
+{{template "admin/layout_head" (dict "pageClass" "admin deleted-repos")}}
+	<div class="admin-setting-content">
+		<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.repos.deleted_list"}}</h4>
+		<div class="ui attached segment">
+			<form class="ui form" method="get" action="{{AppSubUrl}}/-/admin/repos">
+				<input type="hidden" name="deleted" value="1">
+				<div class="ui small fluid action input">
+					<input name="q" value="{{.Keyword}}" maxlength="255" placeholder="{{ctx.Locale.Tr "search.repo_kind"}}">
+					<button class="ui small icon button" type="submit">{{svg "octicon-search"}}</button>
+				</div>
+			</form>
+		</div>
+		<div class="ui attached table segment">
+			<table class="ui very basic striped table unstackable">
+				<thead><tr><th>ID</th><th>{{ctx.Locale.Tr "admin.repos.name"}}</th><th></th><th></th><th></th></tr></thead>
+				<tbody>
+					{{range .SlithubDeletedRepos}}
+					<tr>
+						<td>{{.RepoID}}</td>
+						<td>{{.FullName}}</td>
+						<td>{{ctx.Locale.Tr "slithub.repos.deleted_on" (DateUtils.AbsoluteShort .DeletedAt) .DeletedBy}}</td>
+						<td>{{ctx.Locale.Tr "slithub.repos.purge_due" (DateUtils.AbsoluteShort .DueAt)}}</td>
+						<td class="tw-flex tw-gap-2">
+							<form method="post" action="{{AppSubUrl}}/-/admin/repos/deleted/restore">
+								<input type="hidden" name="repo_id" value="{{.RepoID}}">
+								<button class="ui tiny primary button">{{ctx.Locale.Tr "slithub.repos.restore"}}</button>
+							</form>
+							<form method="post" action="{{AppSubUrl}}/-/admin/repos/deleted/purge">
+								<input type="hidden" name="repo_id" value="{{.RepoID}}">
+								<button class="ui tiny red button">{{ctx.Locale.Tr "slithub.repos.purge"}}</button>
+							</form>
+						</td>
+					</tr>
+					{{else}}
+					<tr><td colspan="5">{{ctx.Locale.Tr "slithub.repos.none"}}</td></tr>
+					{{end}}
+				</tbody>
+			</table>
+		</div>
+		{{template "base/paginate" .}}
+	</div>
+{{template "admin/layout_footer" .}}

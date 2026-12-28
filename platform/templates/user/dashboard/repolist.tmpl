@@ -1,0 +1,82 @@
+<script nonce="{{ctx.CspScriptNonce}}" type="module">
+const data = {
+	...window.config.pageData.dashboardRepoList, // it only contains searchLimit and uid
+
+	isMirrorsEnabled: {{.MirrorsEnabled}},
+
+	textNoOrg: {{ctx.Locale.Tr "home.empty_org"}},
+	textNoRepo: {{ctx.Locale.Tr "home.empty_repo"}},
+	textRepository: {{ctx.Locale.Tr "repository"}},
+	textOrganization: {{ctx.Locale.Tr "organization"}},
+	textMyRepos: {{ctx.Locale.Tr "home.my_repos"}},
+	textNewRepo: {{ctx.Locale.Tr "new_repo"}},
+	textSearchRepos: {{ctx.Locale.Tr "search.repo_kind"}},
+	textFilter: {{ctx.Locale.Tr "home.filter"}},
+	textShowArchived: {{ctx.Locale.Tr "home.show_archived"}},
+	textShowPrivate: {{ctx.Locale.Tr "home.show_private"}},
+
+	textShowBothArchivedUnarchived: {{ctx.Locale.Tr "home.show_both_archived_unarchived"}},
+	textShowOnlyUnarchived: {{ctx.Locale.Tr "home.show_only_unarchived"}},
+	textShowOnlyArchived: {{ctx.Locale.Tr "home.show_only_archived"}},
+
+	textShowBothPrivatePublic: {{ctx.Locale.Tr "home.show_both_private_public"}},
+	textShowOnlyPublic: {{ctx.Locale.Tr "home.show_only_public"}},
+	textShowOnlyPrivate: {{ctx.Locale.Tr "home.show_only_private"}},
+
+	textAll: {{ctx.Locale.Tr "all"}},
+	textSources: {{ctx.Locale.Tr "sources"}},
+	textForks: {{ctx.Locale.Tr "forks"}},
+	textMirrors: {{ctx.Locale.Tr "mirrors"}},
+	textCollaborative: {{ctx.Locale.Tr "collaborative"}},
+
+	textFirstPage: {{ctx.Locale.Tr "admin.first_page"}},
+	textPreviousPage: {{ctx.Locale.Tr "repo.issues.previous"}},
+	textNextPage: {{ctx.Locale.Tr "repo.issues.next"}},
+	textLastPage: {{ctx.Locale.Tr "admin.last_page"}},
+
+	textMyOrgs: {{ctx.Locale.Tr "home.my_orgs"}},
+	textNewOrg: {{ctx.Locale.Tr "new_org"}},
+
+	textOrgVisibilityLimited: {{ctx.Locale.Tr "org.settings.visibility.limited_shortname"}},
+	textOrgVisibilityPrivate: {{ctx.Locale.Tr "org.settings.visibility.private_shortname"}},
+	textSlithubAnyLanguage: {{ctx.Locale.Tr "slithub.dashboard.any_language"}}, // slithub: BR-REPO-04-001
+	textSlithubAnyOrganisation: {{ctx.Locale.Tr "slithub.dashboard.any_organisation"}}, // slithub: BR-REPO-04-001
+	textSlithubLanguage: {{ctx.Locale.Tr "slithub.dashboard.language"}}, // slithub: BR-REPO-04-001
+	textSlithubOrganisation: {{ctx.Locale.Tr "slithub.dashboard.organisation"}}, // slithub: BR-REPO-04-001
+	textSlithubRole: {{ctx.Locale.Tr "slithub.dashboard.role"}}, // slithub: BR-REPO-04-001
+	textSlithubRoleAny: {{ctx.Locale.Tr "slithub.dashboard.role_any"}}, // slithub: BR-REPO-04-001
+	textSlithubRoleAnyItem: {{ctx.Locale.Tr "slithub.dashboard.role_any_item"}}, // slithub: BR-REPO-04-001
+	textSlithubRoleOwner: {{ctx.Locale.Tr "slithub.dashboard.role_owner"}}, // slithub: BR-REPO-04-001
+	textSlithubRoleAdmin: {{ctx.Locale.Tr "slithub.dashboard.role_admin"}}, // slithub: BR-REPO-04-001
+	textSlithubRoleWrite: {{ctx.Locale.Tr "slithub.dashboard.role_write"}}, // slithub: BR-REPO-04-001
+	textSlithubRoleRead: {{ctx.Locale.Tr "slithub.dashboard.role_read"}}, // slithub: BR-REPO-04-001
+	textSlithubSort: {{ctx.Locale.Tr "slithub.dashboard.sort"}}, // slithub: BR-REPO-04-001
+	textSlithubSortStars: {{ctx.Locale.Tr "slithub.dashboard.sort_stars"}}, // slithub: BR-REPO-04-001
+	textSlithubSortUpdated: {{ctx.Locale.Tr "slithub.dashboard.sort_updated"}}, // slithub: BR-REPO-04-001
+	textSlithubSortName: {{ctx.Locale.Tr "slithub.dashboard.sort_name"}}, // slithub: BR-REPO-04-001
+	textSlithubSortRelevance: {{ctx.Locale.Tr "slithub.dashboard.sort_relevance"}}, // slithub: BR-REPO-04-001
+	textSlithubPersonal: {{ctx.Locale.Tr "slithub.dashboard.personal"}}, // slithub: BR-REPO-04-001
+	textSlithubStarred: {{ctx.Locale.Tr "slithub.dashboard.starred"}}, // slithub: BR-REPO-04-001
+	textSlithubAdmin: {{ctx.Locale.Tr "slithub.dashboard.admin"}}, // slithub: BR-REPO-04-001
+	textSlithubContributed: {{ctx.Locale.Tr "slithub.dashboard.contributed"}}, // slithub: BR-REPO-04-001
+	textSlithubArchived: {{ctx.Locale.Tr "slithub.dashboard.archived"}}, // slithub: BR-REPO-04-001
+};
+
+{{if .Team}}
+data.teamId = {{.Team.ID}};
+{{end}}
+
+{{if not .ContextUser.IsOrganization}}
+// slithub: BR-REPO-04-001 (the organisation filter needs the ID)
+data.organizations = [{{range .Orgs}}{'id': {{.ID}}, 'name': {{.Name}}, 'full_name': {{.FullName}}, 'num_repos': {{.NumRepos}}, 'org_visibility': {{.Visibility}}},{{end}}]; // slithub: BR-REPO-04-001
+data.isOrganization = false;
+data.organizationsTotalCount = {{.UserOrgsCount}};
+data.canCreateOrganization = {{.SignedUser.CanCreateOrganization}};
+{{else}}
+data.organizationId = {{.ContextUser.ID}};
+{{end}}
+
+window.config.pageData.dashboardRepoList = data;
+</script>
+
+<div id="dashboard-repo-list" class="flex-container-sidebar"></div>

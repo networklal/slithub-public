@@ -1,0 +1,9 @@
+<div class="field">
+	<label for="slithub_parent_id">{{ctx.Locale.Tr "slithub.collab.parent_team"}}</label>
+	<select id="slithub_parent_id" name="slithub_parent_id">
+		<option value="0">{{ctx.Locale.Tr "slithub.collab.no_parent"}}</option>
+		{{range .SlithubParentTeams}}
+		<option value="{{.ID}}" {{if eq .ID $.SlithubParentID}}selected{{end}}>{{.Name}}</option>
+		{{end}}
+	</select>
+</div>

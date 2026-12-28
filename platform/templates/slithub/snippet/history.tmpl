@@ -1,0 +1,29 @@
+{{template "base/head" .}}
+<div role="main" aria-label="{{.Title}}" class="page-content">
+	<div class="ui container">
+		<p><a href="{{.Snippet.URLPath}}">{{ctx.Locale.Tr "slithub.snippet.back"}}</a></p>
+		<h3 class="ui top attached header">{{ctx.Locale.Tr "slithub.snippet.history"}}</h3>
+		<div class="ui attached segment tw-overflow-x-auto">
+			<table class="ui very basic table">
+				<thead>
+					<tr>
+						<th scope="col">{{ctx.Locale.Tr "slithub.snippet.commit"}}</th>
+						<th scope="col">{{ctx.Locale.Tr "slithub.snippet.author"}}</th>
+						<th scope="col">{{ctx.Locale.Tr "slithub.snippet.date"}}</th>
+					</tr>
+				</thead>
+				<tbody>
+					{{range .Commits}}
+						<tr data-sha="{{.ID}}">
+							<td class="tw-break-anywhere"><a href="{{$.Snippet.URLPath}}/commit/{{.ID}}">{{if .Subject}}{{.Subject}}{{else}}{{ShortSha .ID}}{{end}}</a></td>
+							<td>{{.Author}}</td>
+							<td>{{DateUtils.TimeSince .Date}}</td>
+						</tr>
+					{{end}}
+				</tbody>
+			</table>
+			{{template "base/paginate" .}}
+		</div>
+	</div>
+</div>
+{{template "base/footer" .}}

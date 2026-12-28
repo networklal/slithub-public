@@ -1,0 +1,15 @@
+<div class="field">
+	<p class="tw-font-semibold">{{ctx.Locale.Tr "slithub.erasure.self_effects_title"}}</p>
+	<ul>
+		<li>{{ctx.Locale.Tr "slithub.erasure.self_effect_keep"}}</li>
+		<li>{{ctx.Locale.Tr "slithub.erasure.self_effect_commits"}}</li>
+		<li>{{ctx.Locale.Tr "slithub.erasure.self_effect_delete"}}</li>
+		<li>{{ctx.Locale.Tr "slithub.erasure.self_effect_orgs"}}</li>
+		{{if eq .SlithubSelfGraceDays 0}}
+		<li>{{ctx.Locale.Tr "slithub.erasure.self_effect_now"}}</li>
+		{{else}}
+		<li>{{ctx.Locale.Tr "slithub.erasure.self_effect_grace" .SlithubSelfGraceDays}}</li>
+		{{end}}
+	</ul>
+</div>
+<div class="field"><div class="ui checkbox"><input type="checkbox" id="delete-contributions" name="delete_contributions" value="true"><label for="delete-contributions">{{ctx.Locale.Tr "slithub.erasure.self_delete_contributions"}}</label></div></div>

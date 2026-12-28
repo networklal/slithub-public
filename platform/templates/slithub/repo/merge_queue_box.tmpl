@@ -1,0 +1,27 @@
+{{/* slithub: BR-CR-05-019 the merge queue part of the merge box (contract W18-CR05a D13); . is mergequeue.BoxData with RepoLink */}}
+<div class="item">
+	<div class="tw-w-full">
+		{{if .Box.Queued}}
+			<div>{{ctx.Locale.Tr "slithub.merge_queue.queued" .Box.Position .Box.Total .Box.State}}</div>
+			{{if .Box.Cause}}<div>{{.Box.Cause}}</div>{{end}}
+			<div class="flex-text-block tw-mt-2">
+				<a href="{{.RepoLink}}/merge_queue?branch={{.Branch}}">{{ctx.Locale.Tr "slithub.merge_queue.view"}}</a>
+				{{if .Box.CanRemove}}
+					<form method="post" action="{{.RepoLink}}/merge_queue/{{.Box.Index}}/remove">
+						<input type="hidden" name="redirect_to" value="{{.RepoLink}}/pulls/{{.Box.Index}}">
+						<button class="ui compact button">{{ctx.Locale.Tr "slithub.merge_queue.remove"}}</button>
+					</form>
+				{{end}}
+			</div>
+		{{else}}
+			{{if .Box.Dropped}}<div>{{ctx.Locale.Tr "slithub.merge_queue.dropped" .Box.Dropped}}</div>{{end}}
+			{{if .Box.Removed}}<div>{{ctx.Locale.Tr "slithub.merge_queue.removed" .Box.Removed}}</div>{{end}}
+			{{if .Box.CanAdd}}
+				<form method="post" action="{{.RepoLink}}/merge_queue/{{.Box.Index}}/add">
+					<input type="hidden" name="redirect_to" value="{{.RepoLink}}/pulls/{{.Box.Index}}">
+					<button class="ui primary button">{{ctx.Locale.Tr "slithub.merge_queue.add"}}</button>
+				</form>
+			{{end}}
+		{{end}}
+	</div>
+</div>

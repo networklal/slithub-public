@@ -1,0 +1,2 @@
+{{/* slithub: BR-IAM-04-024 member row link (contract S32 section 4.5) */}}
+{{if not .IsOwner}}<a class="ui tiny button" href="{{.OrgLink}}/members/{{.Member.Name}}/convert">{{ctx.Locale.Tr "slithub.outside.convert_link"}}</a>{{end}}

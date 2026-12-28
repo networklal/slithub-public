@@ -1,0 +1,33 @@
+<div class="divider"></div>
+<h5>{{ctx.Locale.Tr "slithub.collab.all_repo_roles"}}</h5>
+<table class="ui table" id="slithub-all-repo-roles">
+	<tbody>
+	{{range .SlithubAllRepoRoles}}
+		<tr>
+			<td>{{.User.UserName}}</td>
+			<td>{{.Permission}}</td>
+			<td>
+				<form class="ui form" action="{{$.Link}}/all_repo_roles" method="post">
+					<input type="hidden" name="action" value="remove">
+					<input type="hidden" name="user_name" value="{{.User.UserName}}">
+					<button type="submit" class="ui red tiny button">{{ctx.Locale.Tr "remove"}}</button>
+				</form>
+			</td>
+		</tr>
+	{{end}}
+	</tbody>
+</table>
+<form class="ui form" action="{{.Link}}/all_repo_roles" method="post">
+	<input type="hidden" name="action" value="set">
+	<div class="inline fields">
+		<div class="field"><input name="user_name" aria-label="user_name" placeholder="{{ctx.Locale.Tr "search.user_kind"}}" required></div>
+		<div class="field">
+			<select name="permission" aria-label="permission">
+				<option value="read">read</option>
+				<option value="write">write</option>
+				<option value="admin">admin</option>
+			</select>
+		</div>
+		<div class="field"><button type="submit" class="ui small button">{{ctx.Locale.Tr "slithub.collab.assign_role"}}</button></div>
+	</div>
+</form>

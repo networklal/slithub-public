@@ -1,0 +1,51 @@
+{{template "admin/layout_head" (dict "pageClass" "admin erasures")}}
+	<div class="admin-setting-content">
+		<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.erasure.submit"}}</h4>
+		<div class="ui attached segment">
+			<p>{{ctx.Locale.Tr "slithub.erasure.kept_note"}}</p>
+			<form class="ui form" action="{{AppSubUrl}}/-/admin/erasures" method="post">
+				<div class="field">
+					<label for="user">{{ctx.Locale.Tr "slithub.erasure.subject_user"}}</label>
+					<input id="user" name="user" maxlength="255">
+				</div>
+				<div class="field">
+					<label for="kind">{{ctx.Locale.Tr "slithub.erasure.kind"}}</label>
+					<select id="kind" name="kind">
+						<option value="delete">{{ctx.Locale.Tr "slithub.erasure.kind_delete"}}</option>
+						<option value="erase">{{ctx.Locale.Tr "slithub.erasure.kind_erase"}}</option>
+					</select>
+				</div>
+				<div class="field">
+					<div class="ui checkbox">
+						<input type="checkbox" id="delete_contributions" name="delete_contributions" value="true">
+						<label for="delete_contributions">{{ctx.Locale.Tr "slithub.erasure.delete_contributions"}}</label>
+					</div>
+				</div>
+				<h5 class="ui header">{{ctx.Locale.Tr "slithub.erasure.subject_imported"}}</h5>
+				<div class="three fields">
+					<div class="field"><label for="service_type">service_type</label><input id="service_type" name="service_type" maxlength="32"></div>
+					<div class="field"><label for="original_host">original_host</label><input id="original_host" name="original_host" maxlength="255"></div>
+					<div class="field"><label for="original_author_id">original_author_id</label><input id="original_author_id" name="original_author_id" maxlength="32"></div>
+				</div>
+				<button class="ui red button">{{ctx.Locale.Tr "slithub.erasure.submit"}}</button>
+			</form>
+		</div>
+		<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.erasure.title"}}</h4>
+		<div class="ui attached table segment">
+			<table class="ui very basic striped table unstackable">
+				<thead><tr><th>ID</th><th>{{ctx.Locale.Tr "slithub.erasure.kind"}}</th><th>user_id</th><th>{{ctx.Locale.Tr "slithub.erasure.state"}}</th><th></th></tr></thead>
+				<tbody>
+					{{range .Erasures}}
+					<tr>
+						<td>{{.ID}}</td><td>{{.Kind}}</td><td>{{.UserID}}</td><td>{{.State}}</td>
+						<td><a href="{{AppSubUrl}}/-/admin/erasures/{{.ID}}">{{ctx.Locale.Tr "slithub.erasure.report"}}</a></td>
+					</tr>
+					{{else}}
+					<tr><td colspan="5">{{ctx.Locale.Tr "slithub.erasure.none"}}</td></tr>
+					{{end}}
+				</tbody>
+			</table>
+		</div>
+		{{template "base/paginate" .}}
+	</div>
+{{template "admin/layout_footer" .}}

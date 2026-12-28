@@ -1,0 +1,4 @@
+# Publicly known compromised SSH keys (BR-IAM-05-042).
+# One line per key: SHA256:<unpadded base64 fingerprint> <source-id>. Fingerprints only, never key material.
+# vagrant-insecure-rsa: the public Vagrant insecure key, published by the Vagrant project in keys/ of its source.
+SHA256:1M4RzhMyWuFS/86uPY/ce2prh/dVTHW7iD2RhpquOZA vagrant-insecure-rsa

@@ -1,0 +1,7 @@
+{{/* slithub: BR-PLANS-01-014 named links of one level (contract W18-PLANS01b 4.2), for signed-in persons (no system user) whose sign-in is complete */}}
+{{if and .Links ctx.RootData.IsSigned (gt ctx.RootData.SignedUser.ID 0) ctx.RootData.SignedUser.IsActive (not ctx.RootData.SignedUser.ProhibitLogin) (not ctx.RootData.SignedUser.MustChangePassword) ctx.RootData.SlithubLinksAllowed}}
+<nav class="slithub-company-links ui container tw-flex tw-flex-wrap tw-gap-3 tw-my-2" aria-label="{{ctx.Locale.Tr .Label}}">
+	<strong>{{ctx.Locale.Tr .Label}}</strong>
+	{{range .Links}}<a class="tw-break-anywhere" target="_blank" rel="noopener noreferrer" href="{{.URL}}">{{.Name}}</a>{{end}}
+</nav>
+{{end}}

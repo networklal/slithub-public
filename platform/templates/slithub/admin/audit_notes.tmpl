@@ -1,0 +1,4 @@
+<div class="ui attached segment slithub-audit-notes">
+	<p>{{if .SlithubGitEventsOn}}{{ctx.Locale.Tr "slithub.audit.git_events_on"}}{{else}}{{ctx.Locale.Tr "slithub.audit.git_events_off"}}{{end}}</p>
+	<a href="{{AppSubUrl}}/-/admin/slithub/logs">{{ctx.Locale.Tr "slithub.obs.logs_nav"}}</a>
+</div>

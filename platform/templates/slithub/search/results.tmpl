@@ -1,0 +1,57 @@
+{{template "base/head" .}}
+<div role="main" aria-label="{{.Title}}" class="page-content">
+	<div class="ui container">
+		<h1>{{ctx.Locale.Tr "slithub.search.title"}}</h1>
+		<div class="ui secondary menu tw-flex-wrap" id="slithub-search-scope" aria-label="{{ctx.Locale.Tr "slithub.search.scope_label"}}">
+			<span class="item slithub-search-scope-name tw-break-anywhere">{{.ScopeName}}</span>
+			{{range .Scopes}}<a class="item{{if .Active}} active{{end}}" href="{{.URL}}">{{.Name}}</a>{{end}}
+		</div>
+		<nav class="ui secondary pointing menu tw-flex-wrap" id="slithub-search-types" aria-label="{{ctx.Locale.Tr "slithub.search.types_label"}}">
+			{{range .Tabs}}<a class="item{{if .Active}} active{{end}}" data-type="{{.Key}}" href="{{.URL}}"{{if .Active}} aria-current="page"{{end}}>{{ctx.Locale.Tr (printf "slithub.search.type_%s" .Key)}}{{if .HasCount}}<span class="ui small label slithub-search-count">{{.Count}}</span>{{end}}</a>{{end}}
+		</nav>
+		{{if .Notices}}
+			<div class="ui warning message" id="slithub-search-notice">
+				{{range .Notices}}<div>{{if .N}}{{ctx.Locale.Tr .Key .N}}{{else}}{{ctx.Locale.Tr .Key}}{{end}}</div>{{end}}
+			</div>
+		{{end}}
+		{{if .Sorts}}
+			<div class="ui small secondary filter menu" id="slithub-search-sort">
+				<div class="ui small dropdown type jump item tw-ml-auto tw-mr-0">
+					<span class="text">{{ctx.Locale.Tr "repo.issues.filter_sort"}}</span>
+					{{svg "octicon-triangle-down" 14 "dropdown icon"}}
+					<div class="menu">
+						{{range .Sorts}}<a class="{{if .Active}}active {{end}}item" href="{{.URL}}">{{ctx.Locale.Tr .Key}}</a>{{end}}
+					</div>
+				</div>
+			</div>
+		{{end}}
+		<div class="tw-flex tw-flex-wrap tw-gap-4">
+			{{if .Languages}}
+				<aside id="slithub-search-filters">
+					<h2 class="ui small header">{{ctx.Locale.Tr "slithub.search.language"}}</h2>
+					<div class="ui vertical secondary menu">
+						{{range .Languages}}<a class="item{{if .Active}} active{{end}}" data-language="{{.Name}}" href="{{.URL}}">{{.Name}} <span class="ui small label">{{.Count}}</span></a>{{end}}
+					</div>
+				</aside>
+			{{end}}
+			{{if not .Refused}}
+				<div id="slithub-search-results" class="tw-flex-1 tw-min-w-0">
+					<div class="ui relaxed divided list">
+						{{range .Items}}
+							<div class="item slithub-search-item tw-break-anywhere" data-type="{{$.ActiveType}}">
+								<a class="slithub-search-title" href="{{.URL}}">{{.Title}}</a>
+								{{if .Meta}}<div class="text grey">{{.Meta}}</div>{{end}}
+								{{range .Lines}}<div class="tw-font-mono">{{.}}</div>{{end}}
+								{{if .State}}<span class="ui label slithub-search-state">{{ctx.Locale.Tr (printf "slithub.search.%s" .State)}}</span>{{end}}
+							</div>
+						{{else}}
+							<div class="item slithub-search-empty">{{ctx.Locale.Tr "slithub.search.no_results"}}</div>
+						{{end}}
+					</div>
+					{{template "base/paginate" .}}
+				</div>
+			{{end}}
+		</div>
+	</div>
+</div>
+{{template "base/footer" .}}

@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+<head>
+	{{template "mail/base/head" (.locale.Tr "slithub.invite.expiry_notice_subject" .Date)}}
+</head>
+<body>
+	<p>{{.locale.Tr "mail.hi_user_x" (.DisplayName|DotEscape)}}</p>
+	<p>{{.locale.Tr "slithub.invite.expiry_notice_body" .Date}}</p>
+
+	{{template "mail/base/footer"}}
+</body>
+</html>

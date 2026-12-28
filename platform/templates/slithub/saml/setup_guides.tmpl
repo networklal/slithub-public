@@ -1,0 +1,23 @@
+{{/* slithub: BR-IAM-03-001 SAML setup guides (contract W18-IAM03 D5) */}}
+<section id="slithub-saml-guides" aria-labelledby="slithub-saml-guides-title">
+	<h5 id="slithub-saml-guides-title" class="ui header">{{ctx.Locale.TrString "slithub.saml.guides_title"}}</h5>
+	<p>{{ctx.Locale.TrString "slithub.saml.guides_intro"}}</p>
+	<dl>
+		<dt>{{ctx.Locale.TrString "slithub.saml.sp_entity_id"}}</dt>
+		<dd><code id="slithub-saml-sp-entity-id">{{if .EntityID}}{{.EntityID}}{{else}}{{ctx.Locale.TrString "slithub.saml.sp_pattern_entity"}}{{end}}</code></dd>
+		<dt>{{ctx.Locale.TrString "slithub.saml.sp_acs_url"}}</dt>
+		<dd><code id="slithub-saml-sp-acs-url">{{if .ACSURL}}{{.ACSURL}}{{else}}{{ctx.Locale.TrString "slithub.saml.sp_pattern_acs"}}{{end}}</code></dd>
+	</dl>
+	<p>{{ctx.Locale.TrString "slithub.saml.guides_nameid"}}</p>
+	<p>{{ctx.Locale.TrString "slithub.saml.guides_attributes"}}</p>
+	<details class="slithub-saml-guide" id="slithub-saml-guide-adfs"><summary>{{ctx.Locale.TrString "slithub.saml.idp_adfs"}}</summary><p>{{ctx.Locale.TrString "slithub.saml.guide_adfs"}}</p></details>
+	<details class="slithub-saml-guide" id="slithub-saml-guide-entra"><summary>{{ctx.Locale.TrString "slithub.saml.idp_entra"}}</summary><p>{{ctx.Locale.TrString "slithub.saml.guide_entra"}}</p></details>
+	<details class="slithub-saml-guide" id="slithub-saml-guide-okta"><summary>{{ctx.Locale.TrString "slithub.saml.idp_okta"}}</summary><p>{{ctx.Locale.TrString "slithub.saml.guide_okta"}}</p></details>
+	<details class="slithub-saml-guide" id="slithub-saml-guide-onelogin"><summary>{{ctx.Locale.TrString "slithub.saml.idp_onelogin"}}</summary><p>{{ctx.Locale.TrString "slithub.saml.guide_onelogin"}}</p></details>
+	<details class="slithub-saml-guide" id="slithub-saml-guide-pingone"><summary>{{ctx.Locale.TrString "slithub.saml.idp_pingone"}}</summary><p>{{ctx.Locale.TrString "slithub.saml.guide_pingone"}}</p></details>
+	<details class="slithub-saml-guide" id="slithub-saml-guide-shibboleth"><summary>{{ctx.Locale.TrString "slithub.saml.idp_shibboleth"}}</summary><p>{{ctx.Locale.TrString "slithub.saml.guide_shibboleth"}}</p></details>
+	<details class="slithub-saml-guide" id="slithub-saml-guide-google"><summary>{{ctx.Locale.TrString "slithub.saml.idp_google"}}</summary><p>{{ctx.Locale.TrString "slithub.saml.guide_google"}}</p></details>
+	<details class="slithub-saml-guide" id="slithub-saml-guide-keycloak"><summary>{{ctx.Locale.TrString "slithub.saml.idp_keycloak"}}</summary><p>{{ctx.Locale.TrString "slithub.saml.guide_keycloak"}}</p></details>
+	<details class="slithub-saml-guide" id="slithub-saml-guide-aws"><summary>{{ctx.Locale.TrString "slithub.saml.idp_aws"}}</summary><p>{{ctx.Locale.TrString "slithub.saml.guide_aws"}}</p></details>
+	<p id="slithub-saml-guides-other">{{ctx.Locale.TrString "slithub.saml.guides_other"}}</p>
+</section>

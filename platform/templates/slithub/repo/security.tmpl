@@ -1,0 +1,32 @@
+{{/* slithub: BR-IAM-04-003 BR-IAM-04-009 the repository Security page (contract S37 section 4) */}}
+{{template "base/head" .}}
+<div role="main" aria-label="{{.Title}}" class="page-content repository">
+	{{template "repo/header" .}}
+	<div class="ui container">
+		{{template "base/alert" .}}
+		<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.security.title"}}</h4>
+		<div class="ui attached segment">
+			{{if .SlithubSecurityRefusal}}
+				<div class="ui negative message">{{ctx.Locale.Tr "slithub.security.no_access"}} {{.SlithubSecurityRefusal}}</div>
+			{{else}}
+				<p><a href="{{.RepoLink}}/security/secret_alerts">{{ctx.Locale.Tr "slithub.security.secret_alerts"}}</a></p>
+				{{if .SlithubSecurityManage}}
+					<form class="ui form" method="post" action="{{.RepoLink}}/security/settings">
+						{{.CsrfTokenHtml}}
+						<div class="inline field">
+							<div class="ui checkbox">
+								<input id="slithub-secret-scanning" name="secret_scanning" type="checkbox" {{if .SlithubSecretScanning}}checked{{end}}>
+								<label for="slithub-secret-scanning">{{ctx.Locale.Tr "slithub.security.secret_scanning"}}</label>
+							</div>
+						</div>
+						<button class="ui primary button">{{ctx.Locale.Tr "slithub.security.save"}}</button>
+					</form>
+				{{else}}
+					<p>{{ctx.Locale.Tr "slithub.security.secret_scanning"}}: {{if .SlithubSecretScanning}}{{ctx.Locale.Tr "slithub.security.on"}}{{else}}{{ctx.Locale.Tr "slithub.security.off"}}{{end}}</p>
+				{{end}}
+			{{end}}
+			<p class="text grey">{{ctx.Locale.Tr "slithub.security.phase3"}}</p>
+		</div>
+	</div>
+</div>
+{{template "base/footer" .}}

@@ -1,0 +1,22 @@
+<p class="help">{{ctx.Locale.Tr "slithub.directory.ldap_host_list_help"}}</p>
+<p class="help">{{ctx.Locale.Tr "slithub.directory.ldap_attribute_list_help"}}</p>
+<div class="field">
+	<label for="attribute_display_name">{{ctx.Locale.Tr "slithub.directory.ldap_display_name_attribute"}}</label>
+	<input id="attribute_display_name" name="attribute_display_name" value="{{.DisplayName}}" placeholder="displayName">
+</div>
+<div class="field">
+	<label for="ldap_timeout">{{ctx.Locale.Tr "slithub.directory.ldap_timeout"}}</label>
+	<input id="ldap_timeout" name="ldap_timeout" type="number" min="0" value="{{.Timeout}}">
+</div>
+<div class="inline field">
+	<div class="ui checkbox">
+		<label for="lowercase_username"><strong>{{ctx.Locale.Tr "slithub.directory.ldap_lowercase_username"}}</strong></label>
+		<input id="lowercase_username" name="lowercase_username" type="checkbox" {{if .Lowercase}}checked{{end}}>
+	</div>
+</div>
+<div class="inline field">
+	<div class="ui checkbox">
+		<label for="nested_groups"><strong>{{ctx.Locale.Tr "slithub.directory.ldap_nested_groups"}}</strong></label>
+		<input id="nested_groups" name="nested_groups" type="checkbox" {{if .Nested}}checked{{end}}>
+	</div>
+</div>

@@ -1,0 +1,6 @@
+{{template "org/settings/layout_head" (dict)}}
+<div class="org-setting-content">
+{{template "slithub/org/ci_policy" .}}{{/* slithub: BR-ORG-03-008 */}}
+	{{template "shared/actions/owner_general_settings" .}}
+</div>
+{{template "org/settings/layout_footer" .}}

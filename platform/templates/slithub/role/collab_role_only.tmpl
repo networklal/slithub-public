@@ -1,0 +1,26 @@
+{{/* slithub: BR-IAM-04-001 users holding a role on the repository without a collaboration row (contract S29 section 4) */}}
+{{if .SlithubRoleOnly}}
+<div class="ui attached segment">
+	<div class="flex-divided-list items-with-main">
+		{{range .SlithubRoleOnly}}
+		<div class="item tw-items-center">
+			<div class="item-leading"><a href="{{.User.HomeLink}}">{{ctx.AvatarUtils.Avatar .User 32}}</a></div>
+			<div class="item-main"><div class="item-title">{{template "shared/user/name" .User}}</div></div>
+			<div class="item-trailing">
+				<div class="flex-text-block">
+					{{svg "octicon-shield-lock"}}
+					<div class="ui dropdown custom access-mode" data-url="{{$.Link}}/access_mode" data-uid="{{.User.ID}}" data-last-value="{{.Role}}">
+						<div class="text">{{index $.SlithubCollabRoles .User.ID}}</div>
+						{{svg "octicon-triangle-down" 14 "dropdown icon"}}
+						<div class="menu">{{template "slithub/role/collab_menu" $}}</div>
+					</div>
+				</div>
+				<button type="button" class="ui red tiny button link-action" data-modal-confirm="#repo-collaborator-delete-modal" data-url="{{$.Link}}/delete?id={{.User.ID}}">
+					{{ctx.Locale.Tr "repo.settings.delete_collaborator"}}
+				</button>
+			</div>
+		</div>
+		{{end}}
+	</div>
+</div>
+{{end}}

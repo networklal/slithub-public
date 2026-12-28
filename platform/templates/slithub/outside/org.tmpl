@@ -1,0 +1,40 @@
+{{/* slithub: BR-IAM-04-024 outside collaborators and former members of an organisation (contract S32 section 4.6) */}}
+{{template "org/settings/layout_head" (dict "ctxData" . "pageClass" "organization settings")}}
+<div class="org-setting-content">
+	<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.outside.title"}}</h4>
+	<div class="ui attached segment">
+		<div class="flex-divided-list">
+		{{range .SlithubOutside}}
+			<div class="item">
+				<form class="ui form" method="post" action="{{$.OrgLink}}/settings/outside_collaborators">
+					<input type="hidden" name="user" value="{{.User.UserName}}">
+					<strong>{{.User.UserName}}</strong>
+					{{range .Repositories}}<span class="ui small basic label">{{.}}</span>{{end}}
+					<div class="inline fields">
+						{{range $.SlithubTeams}}
+						<div class="field"><label><input type="checkbox" name="team" value="{{.ID}}"> {{.Name}}</label></div>
+						{{end}}
+					</div>
+					<button class="ui primary tiny button">{{ctx.Locale.Tr "slithub.outside.to_member"}}</button>
+				</form>
+			</div>
+		{{end}}
+		</div>
+	</div>
+	<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.outside.former_members"}}</h4>
+	<div class="ui attached segment">
+		<div class="flex-divided-list">
+		{{range .SlithubFormerMembers}}
+			<div class="item tw-flex tw-items-center tw-gap-2">
+				<strong>{{.User.UserName}}</strong>
+				{{range .Teams}}<span class="ui small label">{{.}}</span>{{end}}
+				<form class="tw-ml-auto" method="post" action="{{$.OrgLink}}/settings/former_members/reinstate">
+					<input type="hidden" name="user" value="{{.User.UserName}}">
+					<button class="ui primary tiny button">{{ctx.Locale.Tr "slithub.outside.reinstate"}}</button>
+				</form>
+			</div>
+		{{end}}
+		</div>
+	</div>
+</div>
+{{template "org/settings/layout_footer" .}}

@@ -1,0 +1,16 @@
+{{if .SlithubAccessList}}
+<div class="ui attached segment">
+	<h5>{{ctx.Locale.Tr "slithub.collab.access_list"}}</h5>
+	<table class="ui table" id="slithub-access-list">
+		<tbody>
+		{{range .SlithubAccessList}}
+			<tr>
+				<td>{{.User.UserName}}</td>
+				<td>{{.Permission}}</td>
+				<td>{{range $i, $s := .Sources}}{{if $i}}, {{end}}{{if eq $s.Kind "direct"}}{{ctx.Locale.Tr "slithub.collab.source_direct"}}{{else if eq $s.Kind "team"}}{{ctx.Locale.Tr "slithub.collab.source_team" $s.Name}}{{else if eq $s.Kind "parent_team"}}{{ctx.Locale.Tr "slithub.collab.source_parent_team" $s.Name}}{{else if eq $s.Kind "org_base"}}{{ctx.Locale.Tr "slithub.collab.source_org_base"}}{{else if eq $s.Kind "all_repo_role"}}{{ctx.Locale.Tr "slithub.collab.source_all_repo_role"}}{{else if eq $s.Kind "owner"}}{{ctx.Locale.Tr "slithub.collab.source_owner"}}{{else if eq $s.Kind "role"}}{{ctx.Locale.Tr "slithub.collab.source_role"}}{{else if eq $s.Kind "share"}}{{ctx.Locale.Tr "slithub.collab.source_share"}}{{else}}{{ctx.Locale.Tr "slithub.collab.source_group" $s.Name}}{{end}}{{end}}</td>
+			</tr>
+		{{end}}
+		</tbody>
+	</table>
+</div>
+{{end}}

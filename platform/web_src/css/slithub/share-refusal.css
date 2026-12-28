@@ -1,0 +1,10 @@
+/* BR-ORG-02-027: the link in a share refusal, in the toast and in the message of the next page (contract X17, A-276).
+   The plain link colour has 3.5:1 on --color-error-bg, this mix has more than 5:1 in every theme. The page message loses
+   its classes in the sanitizer, so the underline and the height of the toast link are repeated here. */
+.toast-body a[data-slithub-resolve],
+#slithub-share-refusal a {
+  display: inline-block;
+  padding-block: 4px;
+  color: color-mix(in srgb, var(--color-primary) 60%, var(--color-text));
+  text-decoration-line: underline;
+}

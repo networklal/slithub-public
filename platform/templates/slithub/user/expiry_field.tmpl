@@ -1,0 +1,5 @@
+<div class="field">
+	<label for="slithub-expires-at">{{ctx.Locale.Tr "slithub.identity.expires_at"}}</label>
+	<input id="slithub-expires-at" name="expires_at" type="date" value="{{.SlithubExpiryDefault}}"{{if .SlithubExpiryHelp}} aria-describedby="slithub-expiry-help"{{end}}>
+	{{with .SlithubExpiryHelp}}<span class="help" id="slithub-expiry-help">{{.}}</span>{{end}}
+</div>

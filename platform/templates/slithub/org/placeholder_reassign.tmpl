@@ -1,0 +1,15 @@
+{{/* slithub: BR-MIG-04-007 name the user who takes a placeholder's activity (contract W18-MIG04a D8) */}}
+{{template "org/settings/layout_head" (dict "ctxData" . "pageClass" "organization settings")}}
+<div class="org-setting-content">
+	<h4 class="ui top attached header">{{.SlithubPlaceholder.Login}}</h4>
+	<div class="ui attached segment">
+		<form class="ui form" method="post" action="{{.SlithubPlaceholderLink}}/{{.SlithubPlaceholder.ID}}/reassign">
+			<div class="required field">
+				<label for="target">{{ctx.Locale.Tr "slithub.placeholder.target_user"}}</label>
+				<input id="target" name="target" maxlength="255" autocomplete="off" required>
+			</div>
+			<button class="ui primary button">{{ctx.Locale.Tr "slithub.placeholder.reassign"}}</button>
+		</form>
+	</div>
+</div>
+{{template "org/settings/layout_footer" .}}

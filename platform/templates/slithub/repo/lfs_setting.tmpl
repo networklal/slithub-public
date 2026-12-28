@@ -1,0 +1,10 @@
+{{if .LFSStartServer}}{{with .SlithubLFS}}
+<div class="inline field">
+	{{if not (or .Locked .UserOff)}}<input type="hidden" name="slithub_lfs_form" value="1">{{end}}
+	<div class="ui checkbox">
+		<input type="checkbox" name="slithub_lfs_enabled" {{if .Checked}}checked{{end}} {{if or .Locked .UserOff}}disabled{{end}}>
+		<label>{{ctx.Locale.Tr "slithub.lfs.repo_enable"}}</label>
+	</div>
+	{{if .UserOff}}<p class="help">{{ctx.Locale.Tr "slithub.lfs.user_off"}}</p>{{else if .Locked}}<p class="help">{{ctx.Locale.Tr "slithub.lfs.locked"}}</p>{{end}}
+</div>
+{{end}}{{end}}

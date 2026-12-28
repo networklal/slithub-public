@@ -1,0 +1,8 @@
+{{/* slithub: BR-ORG-02-027 "prevent sharing" inside the organisation settings form (contract S31 section 4.4) */}}
+<div class="divider"></div>
+<input type="hidden" name="slithub_share_policy" value="1">
+<div class="field">
+	<input id="slithub_prevent_sharing" name="prevent_sharing" type="checkbox" value="true" {{if .SlithubPreventSharing}}checked{{end}}>
+	<label for="slithub_prevent_sharing">{{ctx.Locale.Tr "slithub.share.prevent"}}</label>
+	<p class="help">{{ctx.Locale.Tr "slithub.share.prevent_help"}}</p>
+</div>

@@ -1,0 +1,30 @@
+{{/* slithub: BR-IAM-04-001 roles of a team on the organisation or its repositories (contract S29 section 4) */}}
+<div class="ui top attached header">{{ctx.Locale.Tr "slithub.role.assignments"}}</div>
+<div class="ui attached segment">
+	{{range .SlithubTeamRoles}}
+	<div class="item"><span class="ui small label">{{.Role}}</span> {{if eq .TargetType "org"}}{{ctx.Locale.Tr "slithub.role.target_org"}}{{else}}{{.TargetName}}{{end}}</div>
+	{{end}}
+	{{if .IsOrganizationOwner}}
+	<form class="ui form inline fields tw-mt-2" method="post" action="{{.OrgLink}}/teams/{{PathEscape .Team.LowerName}}/roles">
+		<div class="field">
+			<label for="slithub-team-role-role">{{ctx.Locale.Tr "slithub.role.field_role"}}</label>
+			<select id="slithub-team-role-role" name="role">
+				{{range .SlithubTeamRoleChoices}}<option value="{{.Value}}">{{if .LocaleKey}}{{ctx.Locale.Tr .LocaleKey}}{{else}}{{.Name}}{{end}}</option>{{end}}
+			</select>
+		</div>
+		<div class="field">
+			<label for="slithub-team-role-scope">{{ctx.Locale.Tr "slithub.role.field_scope"}}</label>
+			<input id="slithub-team-role-scope" name="repo" aria-describedby="slithub-team-role-scope-help">
+			<span class="help" id="slithub-team-role-scope-help">{{ctx.Locale.Tr "slithub.role.scope_help"}}</span>
+		</div>
+		<div class="field">
+			<label for="slithub-team-role-action">{{ctx.Locale.Tr "slithub.role.field_action"}}</label>
+			<select id="slithub-team-role-action" name="action">
+				<option value="assign">{{ctx.Locale.Tr "slithub.role.assign"}}</option>
+				<option value="unassign">{{ctx.Locale.Tr "slithub.role.unassign"}}</option>
+			</select>
+		</div>
+		<button class="ui primary button">{{ctx.Locale.Tr "slithub.role.apply"}}</button>
+	</form>
+	{{end}}
+</div>

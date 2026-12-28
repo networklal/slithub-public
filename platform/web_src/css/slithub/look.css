@@ -1,0 +1,210 @@
+/* slithub look outside the theme variables (contract X29, design-system.md section 6); --color-logo is the vermilion of the slit */
+
+/* the slit: the one current thing of a region, and the first reason that blocks a merge */
+#navbar .item.active,
+.ui.secondary.pointing.menu .active.item,
+.ui.pull.tabular.menu .active.item,
+.ui.vertical.menu .active.item,
+.item-file.selected,
+.tree-item.selected,
+.pull-merge-box .merge-section > .item:has(> .flex-text-block > .octicon-x):not(.item:has(> .flex-text-block > .octicon-x) ~ .item) {
+  box-shadow: inset 3px 0 0 var(--color-logo);
+  border-radius: 0 !important; /* menu.css:273 is !important; a rounded slit reads as a bracket */
+}
+
+.ui.secondary.pointing.menu .active.item {
+  border-color: transparent; /* the slit replaces the underline */
+}
+
+/* the current tab is folded into this button on a narrow screen */
+overflow-menu.ui.secondary.pointing.menu .overflow-menu-button.active {
+  border-bottom-color: transparent;
+  box-shadow: inset 3px 0 0 var(--color-logo);
+}
+
+/* square identifier chips */
+.ui .sha.label,
+.ui.label.commit-id-short,
+.ui.label.commit-sign-badge,
+.repository.view.issue .pull-desc code {
+  border-radius: 0;
+}
+
+.repository.view.issue .pull-desc code {
+  display: inline-block; /* a wrapped name stays one box */
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--color-secondary);
+  background: var(--color-box-body);
+}
+
+/* ruled rows of 44px with the time in the mono column */
+#repo-files-table .repo-file-line,
+#repo-files-table .repo-file-cell {
+  min-height: 44px;
+  align-content: center;
+}
+
+#repo-files-table .repo-file-cell.age,
+#repo-files-table .repo-file-last-commit > div:last-child {
+  font-family: var(--fonts-monospace);
+}
+
+/* focus: 2px in the slit colour; outside a button, because the ring does not show on its fill */
+a:focus-visible,
+button:focus-visible,
+.ui.button:focus-visible,
+[role="button"]:focus-visible,
+.ui.dropdown.keyboard-nav .menu .selected.item {
+  outline-color: var(--color-logo);
+}
+
+.ui.button:focus-visible {
+  outline-offset: 2px;
+}
+
+:is(.ui.input > input, .ui.form input:not([type="checkbox"], [type="radio"]), .ui.form textarea, .ui.form select):focus-visible {
+  border-color: var(--color-logo);
+  outline: 1px solid var(--color-logo);
+}
+
+/* the two bare controls; their own rule, because an ID inside :is() above would lift every field there */
+#slithub-search-form input:focus-visible,
+.slithub-pull-versions select:focus-visible {
+  border-color: var(--color-logo);
+  outline: 1px solid var(--color-logo);
+}
+
+/* the selection lies on the current search hit; two layers of the primary colour take the text below 4.5 */
+.code-editor-container .cm-editor .cm-searchMatch-selected {
+  background-color: transparent;
+}
+
+/* old Markdown editor: further selections put text on this ground; easymde.css loads later with up to three classes */
+.EasyMDEContainer.EasyMDEContainer.EasyMDEContainer .CodeMirror-selected {
+  background: var(--color-primary-alpha-30);
+}
+
+/* these two put text on a step of the primary colour that is too close to it; component styles come after this file, so the first needs more classes than DiffCommitSelector.vue:328 */
+.ui.ui.ui.dropdown.diff-commit-selector .menu > .item.selected {
+  background-color: var(--color-small-accent);
+}
+
+#review-box .review-comments-counter.review-comments-counter {
+  background-color: var(--color-primary-hover);
+}
+
+/* the badge of a plain review has no fill of its own; --color-white does not show on the timeline ground, and the utility is !important */
+.repository.view.issue .comment-list .timeline-item .badge.tw-text-white:not([class*="tw-bg-"]) {
+  color: var(--color-text) !important;
+}
+
+/* form.css:355 takes a step of the border colour, which is below 4.5 */
+.form .help {
+  color: var(--color-text-light-2);
+}
+
+/* bare controls of slithub: these have no visible edge or a browser default */
+#slithub-search-form {
+  gap: 0.5em; /* between the search icon and the field */
+}
+
+#slithub-switcher {
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+
+#slithub-search-form input,
+.slithub-pull-versions select {
+  min-height: 32px;
+  max-width: 100%;
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--border-radius);
+  background: var(--color-input-background);
+  color: var(--color-input-text);
+}
+
+/* corrections of the built look (design-review-built.md B2, B4, B5, B6) */
+
+/* the tab row shows the same numbers; in the narrower toolbar the line wraps into the box below */
+@media (max-width: 1439.98px) {
+  .repository.view.issue.pull.files .diff-detail-stats {
+    display: none !important;
+  }
+}
+
+.native-select > select {
+  border-color: var(--color-input-border) !important;
+}
+
+/* 24px between the centres of "dismiss" and "request again" (WCAG 2.5.8) */
+.issue-sidebar-combo .flex-items-block > .item > .flex-text-inline + .flex-text-inline,
+.slithub-uncounted-approvals .item > .flex-text-inline + .flex-text-inline {
+  gap: 8px;
+}
+
+/* a link inside a sentence needs more than colour (WCAG 1.4.1) */
+.issue-title-meta :is(.flex-text-block, .pull-desc, .time-desc) > a {
+  text-decoration-line: underline;
+}
+
+/* narrow screens: the status word, the tabs, the merge button and the files toolbar stay whole and inside the page */
+.slithub-merge-status {
+  flex-shrink: 0;
+}
+
+@media (max-width: 767.98px) {
+  .repository.view.issue .pull.tabular.menu,
+  .issue-title-meta {
+    flex-wrap: wrap;
+  }
+  .repository.view.issue .pull.tabular.menu .active.item {
+    margin-bottom: 0; /* closed at the bottom, because a second row may stand below it */
+    border-bottom: 1px solid var(--color-secondary);
+  }
+  /* the state of a check stays whole; the !important beats the padding and the ellipsis utility */
+  .commit-status-item {
+    height: auto;
+    min-height: 40px;
+    padding-block: 8px !important;
+  }
+  .commit-status-item .gt-ellipsis {
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+  .ui.merge-button {
+    max-width: 100%;
+  }
+  .ui.merge-button > .ui.button:first-child {
+    flex-shrink: 1;
+  }
+}
+
+/* the state of a check stands beside the ellipsis; above the phone widths it stays on one line */
+@media (min-width: 768px) {
+  .commit-status-item .slithub-check-state {
+    white-space: nowrap;
+  }
+}
+
+/* the files toolbar is about 877px wide, so it needs a second line well above the phone widths */
+@media (max-width: 959.98px) {
+  .diff-detail-actions,
+  .slithub-pull-versions {
+    flex-wrap: wrap;
+    justify-content: end;
+  }
+  .repository .diff-detail-box {
+    position: static;
+    height: auto;
+  }
+  .ui.attached.header.diff-file-header.sticky-2nd-row {
+    top: 0; /* nothing sticks above it any more */
+  }
+}
+
+/* NFR-030 the file filter of the diff tree has a step of the border colour; its scoped style needs one class more, and focus keeps its own colour */
+.diff-file-tree-search-row .diff-file-search-input:not(:focus) {
+  border-color: var(--color-input-border);
+}

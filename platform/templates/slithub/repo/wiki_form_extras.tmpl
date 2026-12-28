@@ -1,0 +1,22 @@
+<div class="field">
+	<label for="slithub-wiki-format">{{ctx.Locale.Tr "slithub.wiki.format"}}</label>
+	<select id="slithub-wiki-format" name="format">
+		{{range .SlithubWikiFormats}}
+			<option value="{{.Name}}" {{if eq .Name $.SlithubWikiFormat}}selected{{end}}>{{.Label}}</option>
+		{{end}}
+	</select>
+</div>
+{{if and (not .PageIsWikiEdit) .SlithubWikiTemplates}}
+	<div class="field slithub-wiki-templates">
+		{{ctx.Locale.Tr "slithub.wiki.templates"}}
+		{{range .SlithubWikiTemplates}}
+			<a class="tw-ml-2" href="?action=_new&template={{.SubURL}}">{{.Name}}</a>
+		{{end}}
+	</div>
+{{end}}
+{{if .SlithubWikiAttachmentsEnabled}}
+	<div class="field">
+		<label for="slithub-wiki-attachments">{{ctx.Locale.Tr "slithub.wiki.attachments"}}</label>
+		<input id="slithub-wiki-attachments" type="file" name="attachments" multiple>
+	</div>
+{{end}}

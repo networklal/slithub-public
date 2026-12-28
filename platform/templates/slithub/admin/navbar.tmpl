@@ -1,0 +1,29 @@
+<details class="item" {{if or .PageIsAdminSlithubSSHHostKeys .PageIsAdminSlithubTLS .PageIsAdminSlithubServiceAccounts .PageIsAdminSlithubCredentials .PageIsAdminSlithubRoles .PageIsAdminSlithubIPAllow}}open{{end}}>
+	<summary>{{ctx.Locale.Tr "slithub.admin.nav_security"}}</summary>
+	<div class="menu">
+		<a class="{{if .PageIsAdminSlithubSSHHostKeys}}active {{end}}item" href="{{AppSubUrl}}/-/admin/ssh-host-keys">
+			{{ctx.Locale.Tr "slithub.admin.ssh_host_keys"}}
+		</a>
+		<a class="{{if .PageIsAdminSlithubTLS}}active {{end}}item" href="{{AppSubUrl}}/-/admin/tls">{{ctx.Locale.Tr "slithub.tls.title"}}</a>{{/* slithub: BR-ADMIN-08-001 */}}
+		<a class="{{if .PageIsAdminSlithubServiceAccounts}}active {{end}}item" href="{{AppSubUrl}}/-/admin/service_accounts">{{ctx.Locale.Tr "slithub.token.sa_title"}}</a>
+		<a class="{{if .PageIsAdminSlithubCredentials}}active {{end}}item" href="{{AppSubUrl}}/-/admin/credentials">{{ctx.Locale.Tr "slithub.credential.title"}}</a>
+		<a class="{{if .PageIsAdminSlithubRoles}}active {{end}}item" href="{{AppSubUrl}}/-/admin/roles">{{ctx.Locale.Tr "slithub.role.title"}}</a>{{/* slithub: BR-IAM-04-013 */}}
+		<a class="{{if .PageIsAdminSlithubIPAllow}}active {{end}}item" href="{{AppSubUrl}}/-/admin/ip_allowlist">{{ctx.Locale.Tr "slithub.admin.ip_allowlist"}}</a>{{/* slithub: BR-ORG-04-018 */}}
+	</div>
+</details>
+<details class="item" {{if or .PageIsAdminSlithubGitHooks .PageIsAdminSlithubIntegrations .PageIsAdminSlithubLogs .PageIsAdminSlithubErasures .PageIsAdminSlithubBackup .PageIsAdminSlithubImportSources .PageIsAdminSlithubCompanyLinks}}open{{end}}{{/* slithub: BR-MIG-01-001 BR-PLANS-01-014 */}}>
+	<summary>{{ctx.Locale.Tr "slithub.admin.nav_platform"}}</summary>
+	<div class="menu">
+		<a class="{{if .PageIsAdminSlithubGitHooks}}active {{end}}item" href="{{AppSubUrl}}/-/admin/git-hooks">
+			{{ctx.Locale.Tr "slithub.admin.git_hooks"}}
+		</a>
+		<a class="{{if .PageIsAdminSlithubIntegrations}}active {{end}}item" href="{{AppSubUrl}}/-/admin/integrations">
+			{{ctx.Locale.Tr "slithub.admin.integrations_allowlist"}}
+		</a>
+		<a class="{{if .PageIsAdminSlithubLogs}}active {{end}}item" href="{{AppSubUrl}}/-/admin/slithub/logs">{{ctx.Locale.Tr "slithub.obs.logs_nav"}}</a>
+		<a class="{{if .PageIsAdminSlithubErasures}}active {{end}}item" href="{{AppSubUrl}}/-/admin/erasures">{{ctx.Locale.Tr "slithub.erasure.title"}}</a>
+		<a class="{{if .PageIsAdminSlithubBackup}}active {{end}}item" href="{{AppSubUrl}}/-/admin/backup">{{ctx.Locale.Tr "slithub.backup.nav"}}</a>{{/* slithub: BR-ADMIN-06-007 */}}
+		<a class="{{if .PageIsAdminSlithubImportSources}}active {{end}}item" href="{{AppSubUrl}}/-/admin/import_sources">{{ctx.Locale.Tr "slithub.import.sources_nav"}}</a>{{/* slithub: BR-MIG-01-001 */}}
+		<a class="{{if .PageIsAdminSlithubCompanyLinks}}active {{end}}item" href="{{AppSubUrl}}/-/admin/company_links">{{ctx.Locale.Tr "slithub.company_links.title"}}</a>{{/* slithub: BR-PLANS-01-014 */}}
+	</div>
+</details>

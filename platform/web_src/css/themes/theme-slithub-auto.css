@@ -1,0 +1,9 @@
+@import "./theme-slithub-light.css" (prefers-color-scheme: light);
+@import "./theme-slithub-dark.css" (prefers-color-scheme: dark);
+
+/* slithub: NFR-030 the slithub look by the browser's colour scheme */
+
+gitea-theme-meta-info {
+  --theme-display-name: "slithub auto";
+  --theme-color-scheme: "auto";
+}

@@ -1,0 +1,20 @@
+{{/* slithub: BR-PLANS-01-014 form of the company links settings pages (contract W18-PLANS01b 4.3) */}}
+	<div class="ui attached segment">
+		<p>{{ctx.Locale.Tr "slithub.company_links.help"}}</p>
+		<form class="ui form" method="post" action="{{.SlithubCompanyLinksLink}}">
+			{{.CsrfTokenHtml}}
+			{{range $i, $row := .SlithubCompanyLinkRows}}
+				<div class="two fields">
+					<div class="field">
+						<label for="company-link-name-{{$i}}">{{ctx.Locale.Tr "slithub.company_links.name"}}</label>
+						<input id="company-link-name-{{$i}}" name="link_name" type="text" maxlength="50" value="{{$row.Name}}">
+					</div>
+					<div class="field">
+						<label for="company-link-url-{{$i}}">{{ctx.Locale.Tr "slithub.company_links.url"}}</label>
+						<input id="company-link-url-{{$i}}" name="link_url" type="url" maxlength="512" value="{{$row.URL}}">
+					</div>
+				</div>
+			{{end}}
+			<button class="ui primary button">{{ctx.Locale.Tr "slithub.company_links.save"}}</button>
+		</form>
+	</div>

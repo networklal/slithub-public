@@ -1,0 +1,23 @@
+{{/* slithub: BR-ORG-01-028 the banner of a group pending deletion, with restore and permanent delete for its owners */}}
+{{with .SlithubGroupDeletion}}
+<div class="ui container">
+	<div class="ui warning message">
+		<div class="header">{{ctx.Locale.Tr "slithub.groups.pending_deletion_title"}}</div>
+		<p>{{ctx.Locale.Tr "slithub.groups.pending_deletion_due" (DateUtils.AbsoluteShort .Due)}}</p>
+		{{if and .CanManage .Own}}
+		<form class="ui form" method="post" action="{{AppSubUrl}}/org/{{$.Org.Name}}/deletion/restore">
+			{{$.CsrfTokenHtml}}
+			<button class="ui primary button">{{ctx.Locale.Tr "slithub.groups.restore"}}</button>
+		</form>
+		<form class="ui form tw-mt-4" method="post" action="{{AppSubUrl}}/org/{{$.Org.Name}}/deletion/purge">
+			{{$.CsrfTokenHtml}}
+			<div class="field">
+				<label for="confirm_path">{{ctx.Locale.Tr "slithub.groups.purge_confirm" .Path}}</label>
+				<input id="confirm_path" name="confirm_path" required autocomplete="off">
+			</div>
+			<button class="ui red button">{{ctx.Locale.Tr "slithub.groups.purge"}}</button>
+		</form>
+		{{end}}
+	</div>
+</div>
+{{end}}

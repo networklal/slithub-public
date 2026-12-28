@@ -1,0 +1,50 @@
+{{/* slithub: BR-IAM-05-015 member request for an OAuth application approval (contract S42 section 4.6) */}}
+{{template "base/head" .}}
+<div role="main" class="page-content organization">
+	{{template "org/header" .}}
+	<div class="ui container">
+		{{template "base/alert" .}}
+		{{if .SlithubUnrestricted}}<div id="slithub-oauth-unrestricted" class="ui small message">{{ctx.Locale.Tr "slithub.oauth_access.unrestricted"}}</div>{{end}}
+		{{if .SlithubNotMember}}
+		<div id="slithub-oauth-members-only" class="ui small message">{{ctx.Locale.Tr "slithub.oauth_access.members_only"}}</div>
+		{{else}}
+		<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.oauth_access.own_title"}}</h4>
+		<div id="slithub-own-apps" class="ui attached segment">
+			<ul class="tw-list-none tw-p-0 tw-m-0">
+				{{range .SlithubOwnApplications}}
+				<li class="tw-py-1"><strong>{{.Name}}</strong>:
+					{{if eq .State "approved"}}{{ctx.Locale.Tr "slithub.oauth_access.own_approved"}}{{else if eq .State "denied"}}{{ctx.Locale.Tr "slithub.oauth_access.own_denied"}}{{else}}{{ctx.Locale.Tr "slithub.oauth_access.own_undecided"}}{{end}}
+					{{if .Waiting}}<span class="ui small basic label">{{ctx.Locale.Tr "slithub.oauth_access.own_waiting"}}</span>{{end}}
+				</li>
+				{{end}}
+			</ul>
+		</div>
+		{{if .SlithubRequestableApps}}
+		<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.oauth_access.request_title"}}</h4>
+		<div class="ui attached segment">
+			<form class="ui form" method="post" action="{{.OrgLink}}/oauth_access/request">
+				<div class="field">
+					<label for="slithub-oauth-request-app">{{ctx.Locale.Tr "slithub.oauth_access.request_app"}}</label>
+					<select id="slithub-oauth-request-app" name="app_id">
+						{{range .SlithubRequestableApps}}<option value="{{.ID}}" {{if eq .ID $.SlithubSelectedApp}}selected{{end}}>{{.Name}}</option>{{end}}
+					</select>
+				</div>
+				<div class="field">
+					<label for="slithub-oauth-request-reason">{{ctx.Locale.Tr "slithub.oauth_access.request_reason"}}</label>
+					<textarea id="slithub-oauth-request-reason" name="reason" maxlength="255" rows="3"></textarea>
+				</div>
+				<div class="field">
+					<button type="submit" class="ui primary button">{{ctx.Locale.Tr "slithub.oauth_access.request_submit"}}</button>
+				</div>
+			</form>
+		</div>
+		{{else}}
+		<div class="ui attached segment">
+			{{if .SlithubOwnApplications}}{{ctx.Locale.Tr "slithub.oauth_access.all_approved"}}
+			{{else}}{{ctx.Locale.Tr "slithub.oauth_access.none_authorised"}} <a href="{{AppSubUrl}}/user/settings/applications">{{ctx.Locale.Tr "slithub.oauth_access.applications_link"}}</a>.{{end}}
+		</div>
+		{{end}}
+		{{end}}
+	</div>
+</div>
+{{template "base/footer" .}}

@@ -1,0 +1,14 @@
+{{/* slithub: BR-SEARCH-04-027 access requests and the grouping toggle of the to-do list (inside #notification_div, which the page replaces) */}}
+{{if and (ne .PageType "read") .SlithubTodoRequests}}
+	<div id="slithub-todo-requests" class="tw-mb-4">
+		{{range .SlithubTodoRequests}}
+			<div class="slithub-todo-request flex-text-block tw-py-1">
+				{{svg "octicon-shield"}}
+				<a href="{{AppSubUrl}}/org/{{.Org}}/settings/oauth_access">{{ctx.Locale.Tr "slithub.todo.access_request" .Member .App .Org}}</a>
+			</div>
+		{{end}}
+	</div>
+{{end}}
+<div class="flex-text-block tw-mb-2">
+	<button type="button" id="slithub-todo-group" class="ui mini button" aria-pressed="false" data-global-init="initSlithubTodoGroup">{{ctx.Locale.Tr "slithub.todo.group"}}</button>
+</div>

@@ -1,0 +1,37 @@
+{{/* slithub: BR-PLANS-01-011 the read-only environments page (contract W18-PLANS01 4.4) */}}
+{{template "repo/settings/layout_head" (dict "pageClass" "repository settings")}}
+	<div class="repo-setting-content">
+		<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.environment.title"}}</h4>
+		<div class="ui attached segment">
+			{{if .SlithubEnvironments}}
+				<table class="ui table">
+					<thead>
+						<tr>
+							<th scope="col">{{ctx.Locale.Tr "slithub.environment.name"}}</th>
+							<th scope="col">{{ctx.Locale.Tr "slithub.environment.reviewers"}}</th>
+							<th scope="col">{{ctx.Locale.Tr "slithub.environment.branches"}}</th>
+							<th scope="col">{{ctx.Locale.Tr "slithub.environment.secrets"}}</th>
+						</tr>
+					</thead>
+					<tbody>
+						{{range .SlithubEnvironments}}
+							<tr>
+								<td class="tw-break-anywhere">{{.Name}}</td>
+								<td class="tw-break-anywhere">{{range .Reviewers}}<div>{{.}}</div>{{else}}{{if not .RequireReviewers}}{{ctx.Locale.Tr "slithub.environment.no_reviewers"}}{{end}}{{end}}</td>
+								<td class="tw-break-anywhere">
+									{{if eq .Policy "protected"}}{{ctx.Locale.Tr "slithub.environment.branches_protected"}}
+									{{else if eq .Policy "custom"}}{{range .Branches}}<div>{{.}}</div>{{end}}
+									{{else}}{{ctx.Locale.Tr "slithub.environment.branches_all"}}{{end}}
+								</td>
+								<td class="tw-break-anywhere">{{range .Names}}<div>{{.}}</div>{{end}}</td>
+							</tr>
+						{{end}}
+					</tbody>
+				</table>
+			{{else}}
+				<p>{{ctx.Locale.Tr "slithub.environment.none"}}</p>
+			{{end}}
+			<p class="text grey">{{ctx.Locale.Tr "slithub.environment.api_hint"}}</p>
+		</div>
+	</div>
+{{template "repo/settings/layout_footer" .}}

@@ -1,0 +1,43 @@
+{{template "base/head" .}}
+<div role="main" aria-label="{{.Title}}" class="page-content">
+	<div class="ui container">
+		{{template "base/alert" .}}
+		{{if .SnippetError}}<div class="ui negative message" role="alert">{{.SnippetError}}</div>{{end}}
+		<h1 class="ui header tw-break-anywhere">{{.Snippet.Title}}</h1>
+		<p id="snippet-description" class="tw-break-anywhere">{{.Snippet.Description}}</p>
+		<p>
+			<a id="snippet-owner" href="{{.Owner.HomeLink}}">{{.Owner.Name}}</a>
+			<span id="snippet-visibility" class="ui basic label">{{ctx.Locale.Tr (print "slithub.snippet.level_" .Snippet.Visibility)}}</span>
+		</p>
+		{{template "slithub/snippet/findings" .}}
+		<div class="flex-text-block tw-flex-wrap">
+			<a href="{{.Snippet.URLPath}}/history">{{ctx.Locale.Tr "slithub.snippet.history"}}</a>
+			<form action="{{.Snippet.URLPath}}/fork" method="post">
+				<button class="ui small button" type="submit">{{ctx.Locale.Tr "slithub.snippet.fork"}}</button>
+			</form>
+			{{if .Targets}}
+				<form class="flex-text-block" action="{{.Snippet.URLPath}}/visibility" method="post">
+					<select class="tw-w-auto" name="visibility" aria-label="{{ctx.Locale.TrString "slithub.snippet.change_visibility"}}">
+						{{range .Targets}}
+							<option value="{{.}}"{{if eq . $.Snippet.Visibility}} selected{{end}}>{{ctx.Locale.Tr (print "slithub.snippet.level_" .)}}</option>
+						{{end}}
+					</select>
+					<button class="ui small button" type="submit">{{ctx.Locale.Tr "slithub.snippet.change_visibility"}}</button>
+				</form>
+			{{end}}
+		</div>
+		<p class="tw-break-anywhere">{{ctx.Locale.Tr "slithub.snippet.clone"}}: <a href="{{.CloneURL}}">{{.CloneURL}}</a></p>
+		{{range .Files}}
+			<div class="slithub-snippet-file" data-path="{{.Path}}">
+				<h4 class="ui top attached header tw-break-anywhere">{{.Path}}</h4>
+				<div class="ui attached segment">
+					{{if .Binary}}{{ctx.Locale.Tr "slithub.snippet.binary"}}{{else if .TooLarge}}{{ctx.Locale.Tr "slithub.snippet.too_large"}}{{else}}<pre class="tw-overflow-auto">
+{{.Content}}</pre>{{end}}
+				</div>
+			</div>
+		{{end}}
+		{{if .More}}<p>{{ctx.Locale.Tr "slithub.snippet.more_files" .More}}</p>{{end}}
+		{{if .Capped}}<p>{{ctx.Locale.Tr "slithub.snippet.more_uncounted"}}</p>{{end}}
+	</div>
+</div>
+{{template "base/footer" .}}

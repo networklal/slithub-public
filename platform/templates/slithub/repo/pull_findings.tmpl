@@ -1,0 +1,32 @@
+{{/* slithub: BR-CR-02-001, BR-CR-02-019 findings view of a change request: the scan results of its head commit */}}
+{{template "base/head" .}}
+<div role="main" aria-label="{{.Title}}" class="page-content repository view issue pull findings">
+	{{template "repo/header" .}}
+	<div class="ui container">
+		{{template "repo/issue/view_title" .}}
+		{{template "repo/pulls/tab_menu" .}}
+		<div class="slithub-pull-findings ui segment">
+			<div class="ui relaxed divided list">
+				{{range .SlithubFindings}}
+					<div class="item slithub-finding-detail">
+						<div class="flex-text-block tw-flex-wrap">
+							{{svg "octicon-shield"}}
+							<span class="ui small label">{{ctx.Locale.Tr (print "slithub.scan.level_" .Level)}}</span>
+							<strong class="tw-break-anywhere">{{.Tool}}</strong>
+							<code class="tw-break-anywhere">{{.RuleID}}</code>
+						</div>
+						<div class="tw-break-anywhere">
+							<a href="{{$.RepoLink}}/src/commit/{{.CommitSHA}}/{{PathEscapeSegments .Path}}{{if .StartLine}}#L{{.StartLine}}{{end}}">{{.Path}}{{if .StartLine}}:{{.StartLine}}{{end}}</a>
+							{{if gt .EndLine .StartLine}}({{ctx.Locale.Tr "slithub.scan.lines" .StartLine .EndLine}}){{end}}
+						</div>
+						<div class="tw-whitespace-pre-wrap tw-break-anywhere">{{.Message}}</div>
+						{{if .Description}}<div class="tw-whitespace-pre-wrap tw-break-anywhere text grey">{{.Description}}</div>{{end}}
+						<a href="{{$.Issue.Link}}/findings/{{.ID}}">{{ctx.Locale.Tr "slithub.scan.details"}}</a>
+					</div>
+				{{end}}
+			</div>
+		</div>
+		{{if .Page}}{{template "base/paginate" .}}{{end}}
+	</div>
+</div>
+{{template "base/footer" .}}

@@ -1,0 +1,85 @@
+{{$slithubError := and .Flash.ErrorMsg (or (not .LinkAccountMode) .LinkAccountModeSignIn)}}{{/* slithub: BR-IAM-03-023 */}}
+{{$showExternalAuthMethods := or .OAuth2Providers .EnableOpenIDSignIn .EnableSSPI .SlithubSamlSources}} {{/* slithub: BR-IAM-03-001 */}}
+{{$slithubCardBody := or .EnablePasswordSignInForm $showExternalAuthMethods .LinkAccountMode}}{{/* slithub: BR-IAM-01-005 */}}
+<div class="ui container fluid">
+	{{if or (not .LinkAccountMode) (and .LinkAccountMode .LinkAccountModeSignIn)}}
+	{{if $slithubError}}<div id="slithub-signin-alert" role="alert" tabindex="-1" autofocus data-slithub-result>{{end}}{{/* slithub: BR-IAM-03-023 */}}
+	{{template "base/alert" .}}
+	{{if $slithubError}}</div>{{end}}{{/* slithub: BR-IAM-03-023 */}}
+	{{end}}
+	{{if .LinkAccountMode}}{{/* slithub: BR-IAM-03-023 */}}
+	<h4 class="ui top attached header center">{{/* slithub: BR-IAM-03-023 */}}
+		{{ctx.Locale.Tr "auth.oauth_signin_title"}}{{/* slithub: BR-IAM-03-023 */}}
+	</h4>{{/* slithub: BR-IAM-03-023 */}}
+	{{else}}{{/* slithub: BR-IAM-03-023 */}}
+	<h1 class="ui {{if $slithubCardBody}}top attached {{end}}header center slithub-size-h4">{{/* slithub: BR-IAM-03-023 */}}
+		{{ctx.Locale.Tr "auth.login_userpass"}}{{/* slithub: BR-IAM-03-023 */}}
+	</h1>{{/* slithub: BR-IAM-03-023 */}}
+	{{end}}{{/* slithub: BR-IAM-03-023 */}}
+	{{if $slithubCardBody}}{{/* slithub: BR-IAM-01-005 */}}
+	<div class="ui attached segment">
+		{{if .EnablePasswordSignInForm}}
+		<form class="ui form" action="{{.SignInLink}}" method="post"{{if $slithubError}} aria-describedby="slithub-signin-alert"{{end}}>{{/* slithub: BR-IAM-03-023 */}}
+			<div class="required field {{if and (.Err_UserName) (or (not .LinkAccountMode) (and .LinkAccountMode .LinkAccountModeSignIn))}}error{{end}}">
+				<label for="user_name">{{ctx.Locale.Tr "home.uname_holder"}}</label>
+				<input id="user_name" type="text" name="user_name" value="{{.user_name}}"{{if .LinkAccountMode}} autofocus{{end}} required{{if $slithubError}} aria-describedby="slithub-signin-alert"{{end}}>{{/* slithub: BR-IAM-03-023 */}}
+			</div>
+			{{template "slithub/auth/ldap_sources" .}}{{/* slithub: BR-IAM-02-003 */}}
+			{{if or (not .DisablePassword) .LinkAccountMode}}
+			<div class="required field {{if and (.Err_Password) (or (not .LinkAccountMode) (and .LinkAccountMode .LinkAccountModeSignIn))}}error{{end}}">
+				<div class="tw-flex tw-mb-1">{{/* slithub: BR-IAM-03-023 */}}
+					<label for="password" class="tw-flex-1">{{ctx.Locale.Tr "password"}}</label>{{/* slithub: BR-IAM-03-023 */}}
+				</div>{{/* slithub: BR-IAM-03-023 */}}
+				<input id="password" name="password" type="password" value="{{.password}}" autocomplete="current-password" required{{if $slithubError}} aria-describedby="slithub-signin-alert"{{end}}>{{/* slithub: BR-IAM-03-023 */}}
+				<div class="tw-text-right tw-mt-1"><a href="{{AppSubUrl}}/user/forgot_password">{{ctx.Locale.Tr "auth.forgot_password"}}</a></div>{{/* slithub: BR-IAM-03-023 */}}
+			</div>
+			{{end}}
+			{{if and (not .LinkAccountMode) .SlithubRememberMe}}{{/* slithub: BR-ADMIN-01-020 */}}
+			<div class="inline field">
+				<div class="ui checkbox">
+					<label>{{ctx.Locale.Tr "auth.remember_me"}}</label>
+					<input name="remember" type="checkbox">{{/* slithub: BR-IAM-03-023 */}}
+				</div>
+			</div>
+			{{end}}
+
+			{{template "user/auth/captcha" .}}
+
+			<div class="field">
+				<button type="submit" class="ui primary button tw-w-full">{{/* slithub: BR-IAM-03-023 */}}
+					{{if .LinkAccountMode}}
+						{{ctx.Locale.Tr "auth.oauth_signin_submit"}}
+					{{else}}
+						{{ctx.Locale.Tr "sign_in"}}
+					{{end}}
+				</button>
+			</div>
+		</form>
+		{{end}}{{/*end if .EnablePasswordSignInForm*/}}
+		{{if and $showExternalAuthMethods .EnablePasswordSignInForm}}
+			<div class="divider divider-text">{{ctx.Locale.Tr "sign_in_or"}}</div>
+		{{end}}
+		{{if $showExternalAuthMethods}}
+			{{template "user/auth/external_auth_methods" .}}
+		{{end}}
+	</div>
+	{{end}}{{/* slithub: BR-IAM-01-005 */}}
+</div>
+
+{{if or .EnablePasskeyAuth .ShowRegistrationButton}}
+<div class="ui container fluid">
+	<div class="ui attached segment header top tw-max-w-2xl tw-m-auto tw-flex tw-flex-col tw-items-center">
+		{{if .EnablePasskeyAuth}}
+			{{template "user/auth/webauthn_error" .}}
+			<button type="button" class="signin-passkey">{{ctx.Locale.Tr "auth.signin_passkey"}}</button>{{/* slithub: BR-IAM-03-023 */}}
+		{{end}}
+
+		{{if .ShowRegistrationButton}}
+			<div class="field">
+				<span>{{ctx.Locale.Tr "auth.need_account"}}</span>
+				<a href="{{AppSubUrl}}/user/sign_up">{{ctx.Locale.Tr "auth.sign_up_now"}}</a>
+			</div>
+		{{end}}
+	</div>
+</div>
+{{end}}

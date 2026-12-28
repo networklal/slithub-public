@@ -1,0 +1,19 @@
+{{/* slithub: BR-IAM-05-008 organisation token policy fields inside the settings form (contract S26 section 4) */}}
+{{with .SlithubTokenPolicy}}
+<div class="divider"></div>
+<h5 class="ui header">{{ctx.Locale.Tr "slithub.token_policy.title"}}</h5>
+{{$options := .Options}}
+{{range .Rows}}
+<div class="field">
+	<label for="{{.Field}}">{{ctx.Locale.Tr .Label}}</label>
+	<select id="{{.Field}}" name="{{.Field}}">
+		{{$v := .Value}}{{range $options}}<option value="{{.}}" {{if eq . $v}}selected{{end}}>{{ctx.Locale.Tr (print "slithub.token_policy." .)}}</option>{{end}}
+	</select>
+	{{if .Above}}<p class="help">{{ctx.Locale.Tr "slithub.token_policy.set_above" (ctx.Locale.Tr (print "slithub.token_policy." .Above))}}</p>{{end}}
+</div>
+{{end}}
+<div class="field">
+	<input id="slithub-token-managed" name="slithub_token_managed" type="checkbox" value="true" {{if .Managed}}checked{{end}}>
+	<label for="slithub-token-managed">{{ctx.Locale.Tr "slithub.token_policy.managed_org"}}</label>
+</div>
+{{end}}

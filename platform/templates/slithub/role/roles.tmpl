@@ -1,0 +1,82 @@
+{{/* slithub: BR-IAM-04-013 role page of the instance, an organisation or a repository (contract S29 section 4) */}}
+{{if eq .SlithubRoleKind "org"}}{{template "org/settings/layout_head" (dict "ctxData" . "pageClass" "organization settings")}}<div class="org-setting-content">
+{{else if eq .SlithubRoleKind "repo"}}{{template "repo/settings/layout_head" (dict "pageClass" "repository settings")}}<div class="repo-setting-content">
+{{else}}{{template "admin/layout_head" (dict "pageClass" "admin roles")}}<div class="admin-setting-content">{{end}}
+	{{template "slithub/role/matrix" .}}
+	<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.role.custom"}}</h4>
+	<div class="ui attached segment">
+		{{if .SlithubOwnRoles}}
+		<div class="flex-divided-list">
+			{{range .SlithubOwnRoles}}
+			<div class="item tw-flex tw-items-center tw-gap-2">
+				<strong>{{.Name}}</strong>
+				<span class="ui small label">{{ctx.Locale.Tr (print "slithub.role." .BaseRole)}}</span>
+				{{range .PermissionList}}<span class="ui small basic label">{{.}}</span>{{end}}
+				<a href="{{$.SlithubRoleLink}}/{{.ID}}/assignments">{{ctx.Locale.Tr "slithub.role.assignments_link"}}</a>
+				{{if $.SlithubCanManageRoles}}
+				<form class="tw-ml-auto" method="post" action="{{$.SlithubRoleLink}}">
+					<input type="hidden" name="action" value="delete">
+					<input type="hidden" name="id" value="{{.ID}}">
+					<button class="ui red tiny button">{{ctx.Locale.Tr "slithub.role.delete"}}</button>
+				</form>
+				{{end}}
+			</div>
+			{{end}}
+		</div>
+		{{end}}
+		{{if .SlithubCanManageRoles}}
+		<form class="ui form" method="post" action="{{.SlithubRoleLink}}">
+			<input type="hidden" name="action" value="create">
+			<div class="inline fields">
+				<div class="field">
+					<label for="slithub-role-name">{{ctx.Locale.Tr "slithub.role.name"}}</label>
+					<input id="slithub-role-name" name="name" maxlength="50" required>
+				</div>
+				<div class="field">
+					<label for="slithub-role-base">{{ctx.Locale.Tr "slithub.role.base_role"}}</label>
+					<select id="slithub-role-base" name="base_role">
+						{{range .SlithubRoleMatrix}}<option value="{{.Key}}">{{ctx.Locale.Tr (print "slithub.role." .Key)}}</option>{{end}}
+					</select>
+				</div>
+			</div>
+			<div class="inline fields">
+				<label>{{ctx.Locale.Tr "slithub.role.permissions"}}</label>
+				{{range .SlithubRolePermissions}}
+				<div class="field">
+					<input id="slithub-role-perm-{{.}}" type="checkbox" name="permissions" value="{{.}}">
+					<label for="slithub-role-perm-{{.}}">{{ctx.Locale.Tr (print "slithub.role.perm_" .)}}</label>
+				</div>
+				{{end}}
+			</div>
+			<button class="ui primary button">{{ctx.Locale.Tr "slithub.role.create"}}</button>
+		</form>
+		{{end}}
+	</div>
+	{{if eq .SlithubRoleKind "org"}}
+	<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.role.assignments"}}</h4>
+	<div class="ui attached segment">
+		{{range .SlithubRoleAssignments}}
+		<div class="item tw-flex tw-items-center tw-gap-2">
+			{{template "shared/user/name" .User}} <span class="ui small label">{{.Role}}</span>
+			<form class="tw-ml-auto" method="post" action="{{$.SlithubRoleLink}}">
+				<input type="hidden" name="action" value="unassign">
+				<input type="hidden" name="user" value="{{.User.Name}}">
+				<input type="hidden" name="role" value="{{.Ref}}">
+				<button class="ui red tiny button">{{ctx.Locale.Tr "slithub.role.unassign"}}</button>
+			</form>
+		</div>
+		{{end}}
+		<form class="ui form inline fields" method="post" action="{{.SlithubRoleLink}}">
+			<input type="hidden" name="action" value="assign">
+			<div class="field"><input name="user" placeholder="{{ctx.Locale.Tr "search.user_kind"}}" required></div>
+			<div class="field">
+				<select name="role">
+					{{range .SlithubRoleChoices}}<option value="{{.Value}}">{{if .LocaleKey}}{{ctx.Locale.Tr .LocaleKey}}{{else}}{{.Name}}{{end}}</option>{{end}}
+				</select>
+			</div>
+			<button class="ui primary button">{{ctx.Locale.Tr "slithub.role.assign"}}</button>
+		</form>
+	</div>
+	{{end}}
+</div>
+{{if eq .SlithubRoleKind "org"}}{{template "org/settings/layout_footer" .}}{{else if eq .SlithubRoleKind "repo"}}{{template "repo/settings/layout_footer" .}}{{else}}{{template "admin/layout_footer" .}}{{end}}

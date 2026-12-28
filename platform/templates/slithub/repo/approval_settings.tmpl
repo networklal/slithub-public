@@ -1,0 +1,19 @@
+{{/* slithub: BR-CR-04-017 approval settings of all branches of the repository (contract W18-CR04a D11) */}}
+<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.approval.settings_heading"}}</h4>
+<div class="ui attached segment">
+	<form class="ui form slithub-approval-settings" method="post" action="{{.RepoLink}}/settings/branches/slithub_approvals">
+		{{.CsrfTokenHtml}}
+		<input type="hidden" name="rule_name" value="{{.Rule.RuleName}}">
+		{{range .SlithubApprovalSettings}}
+			<div class="inline field">
+				<div class="ui checkbox">
+					<input id="approval-{{.Key}}" name="{{.Key}}" type="checkbox" {{if .On}}checked{{end}} {{if .Disabled}}disabled{{end}}>
+					<label for="approval-{{.Key}}">{{ctx.Locale.Tr .Label}}</label>
+				</div>
+				{{if .LockedBy}}<span class="text grey">{{ctx.Locale.Tr "slithub.approval.locked" .LockedBy}}</span>{{end}}
+			</div>
+		{{end}}
+		<button class="ui primary button">{{ctx.Locale.Tr "slithub.approval.settings_save"}}</button>
+		<a class="slithub-approval-rules-link" href="{{.RepoLink}}/settings/branches/slithub_approval_rules">{{ctx.Locale.Tr "slithub.approval.rules_link"}}</a>
+	</form>
+</div>

@@ -1,0 +1,117 @@
+schema { query: Query  mutation: Mutation }
+type Query {
+  "Repository by owner and name; null when it does not exist or the caller may not read it."
+  repository(owner: String!, name: String!): Repository
+}
+type Mutation {
+  "Create an issue. Needs write:issue and read access to the issues of the repository."
+  createIssue(input: CreateIssueInput!): CreateIssuePayload
+  "Open a change request from a branch of the repository. Needs write:repository."
+  createPullRequest(input: CreatePullRequestInput!): CreatePullRequestPayload
+  "Change the title, body or state. Writes are applied in that order; a refusal found while writing can follow an earlier write."
+  updatePullRequest(input: UpdatePullRequestInput!): UpdatePullRequestPayload
+  "Merge or rebase the base branch into the head branch."
+  updatePullRequestBranch(input: UpdatePullRequestBranchInput!): UpdatePullRequestBranchPayload
+  "Merge a change request. No force merge, no auto-merge; the head branch is kept."
+  mergePullRequest(input: MergePullRequestInput!): MergePullRequestPayload
+}
+type Repository {
+  id: ID!
+  name: String!
+  nameWithOwner: String!
+  description: String!
+  isPrivate: Boolean!
+  isArchived: Boolean!
+  url: String!
+  "Null when it does not exist or the caller may not read change requests."
+  pullRequest(number: Int!): PullRequest
+  "Null when the caller may not read change requests."
+  pullRequests(first: Int!, after: String): PullRequestConnection
+}
+type PullRequest {
+  id: ID!
+  number: Int!
+  title: String!
+  body: String!
+  state: PullRequestState!
+  merged: Boolean!
+  baseRefName: String!
+  headRefName: String!
+  "Head commit; right after a branch update it can be the previous head for a moment."
+  headRefOid: String!
+  url: String!
+}
+enum PullRequestState { OPEN CLOSED MERGED }
+enum PullRequestUpdateState { OPEN CLOSED }
+enum PullRequestMergeMethod { MERGE SQUASH REBASE }
+enum PullRequestBranchUpdateMethod { MERGE REBASE }
+type PullRequestConnection {
+  nodes: [PullRequest!]!
+  totalCount: Int!
+  pageInfo: PageInfo!
+}
+type PageInfo {
+  hasNextPage: Boolean!
+  endCursor: String
+}
+type Issue {
+  id: ID!
+  number: Int!
+  title: String!
+  body: String!
+  url: String!
+}
+input CreateIssueInput {
+  repositoryId: ID!
+  title: String!
+  body: String
+  clientMutationId: String
+}
+type CreateIssuePayload {
+  issue: Issue
+  clientMutationId: String
+}
+input CreatePullRequestInput {
+  repositoryId: ID!
+  baseRefName: String!
+  headRefName: String!
+  title: String!
+  body: String
+  clientMutationId: String
+}
+type CreatePullRequestPayload {
+  pullRequest: PullRequest
+  clientMutationId: String
+}
+input UpdatePullRequestInput {
+  pullRequestId: ID!
+  title: String
+  body: String
+  state: PullRequestUpdateState
+  clientMutationId: String
+}
+type UpdatePullRequestPayload {
+  pullRequest: PullRequest
+  clientMutationId: String
+}
+input UpdatePullRequestBranchInput {
+  pullRequestId: ID!
+  updateMethod: PullRequestBranchUpdateMethod
+  clientMutationId: String
+}
+type UpdatePullRequestBranchPayload {
+  pullRequest: PullRequest
+  clientMutationId: String
+}
+input MergePullRequestInput {
+  pullRequestId: ID!
+  mergeMethod: PullRequestMergeMethod
+  commitHeadline: String
+  commitBody: String
+  expectedHeadOid: String
+  clientMutationId: String
+}
+type MergePullRequestPayload {
+  pullRequest: PullRequest
+  clientMutationId: String
+}

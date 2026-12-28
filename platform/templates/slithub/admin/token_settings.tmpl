@@ -1,0 +1,28 @@
+<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.token.settings_title"}}</h4>
+<div class="ui attached segment">
+	<form class="ui form ignore-dirty" method="post" action="{{AppSubUrl}}/-/admin/config/settings/tokens">
+		<div class="field">
+			<input id="slithub-token-expiry-required" name="expiry_required" type="checkbox" {{if .SlithubTokens.ExpiryRequired}}checked{{end}}>
+			<label for="slithub-token-expiry-required">{{ctx.Locale.Tr "slithub.token.expiry_required"}}</label>
+		</div>
+		<div class="field">
+			<label for="slithub-token-max-lifetime">{{ctx.Locale.Tr "slithub.token.max_lifetime_days"}}</label>
+			<input id="slithub-token-max-lifetime" name="max_lifetime_days" type="number" min="0" value="{{.SlithubTokens.MaxLifetimeDays}}">
+		</div>
+		<div class="field">
+			<label for="slithub-token-sa-max-lifetime">{{ctx.Locale.Tr "slithub.token.sa_max_lifetime_days"}}</label>
+			<input id="slithub-token-sa-max-lifetime" name="sa_max_lifetime_days" type="number" min="0" value="{{.SlithubTokens.SAMaxLifetimeDays}}">
+		</div>
+		<div class="field">
+			<input id="slithub-token-sa-no-expiry" name="sa_no_expiry" type="checkbox" {{if .SlithubTokens.SANoExpiry}}checked{{end}}>
+			<label for="slithub-token-sa-no-expiry">{{ctx.Locale.Tr "slithub.token.sa_no_expiry"}}</label>
+		</div>
+		<div class="field">
+			<input id="slithub-token-owner-create" name="owner_create" type="checkbox" {{if .SlithubTokens.OwnerCreate}}checked{{end}}>
+			<label for="slithub-token-owner-create">{{ctx.Locale.Tr "slithub.token.owner_create"}}</label>
+		</div>
+		<div class="field">
+			<button type="submit" class="ui primary button">{{ctx.Locale.Tr "slithub.token.save"}}</button>
+		</div>
+	</form>
+</div>

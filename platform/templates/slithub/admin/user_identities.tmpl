@@ -1,0 +1,12 @@
+<div class="item-body">
+	<b>{{ctx.Locale.Tr "slithub.identity.linked_identities"}}:</b>
+	{{if .SlithubIdentities}}
+	<ul>
+		{{range .SlithubIdentities}}
+		<li>{{.SourceName}}: {{.Email}} ({{if .Name}}{{.Name}}, {{end}}{{if .Username}}{{.Username}}, {{end}}{{.ExternalID}})</li>
+		{{end}}
+	</ul>
+	{{else}}
+	{{ctx.Locale.Tr "slithub.identity.no_linked_identities"}}
+	{{end}}
+</div>

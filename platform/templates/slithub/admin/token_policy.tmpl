@@ -1,0 +1,28 @@
+{{/* slithub: BR-IAM-05-008 instance access token policy (contract S26 section 4) */}}
+{{with .SlithubTokenPolicy}}
+<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.token_policy.title"}}</h4>
+<div class="ui attached segment">
+	<form class="ui form ignore-dirty" method="post" action="{{AppSubUrl}}/-/admin/config/settings/token_policy">
+		<div class="field">
+			<input id="slithub-token-auth-disabled" name="auth_disabled" type="checkbox" value="true" {{if .AuthDisabled}}checked{{end}}>
+			<label for="slithub-token-auth-disabled">{{ctx.Locale.Tr "slithub.token_policy.auth_disabled"}}</label>
+		</div>
+		{{$options := .Options}}
+		{{range .Rows}}
+		<div class="field">
+			<label for="slithub-instance-{{.Field}}">{{ctx.Locale.Tr .Label}}</label>
+			<select id="slithub-instance-{{.Field}}" name="{{.Field}}">
+				{{$v := .Value}}{{range $options}}<option value="{{.}}" {{if eq . $v}}selected{{end}}>{{ctx.Locale.Tr (print "slithub.token_policy." .)}}</option>{{end}}
+			</select>
+		</div>
+		{{end}}
+		<div class="field">
+			<input id="slithub-token-managed-instance" name="managed_users" type="checkbox" value="true" {{if .Managed}}checked{{end}}>
+			<label for="slithub-token-managed-instance">{{ctx.Locale.Tr "slithub.token_policy.managed_instance"}}</label>
+		</div>
+		<div class="field">
+			<button type="submit" class="ui primary button">{{ctx.Locale.Tr "slithub.token_policy.save"}}</button>
+		</div>
+	</form>
+</div>
+{{end}}

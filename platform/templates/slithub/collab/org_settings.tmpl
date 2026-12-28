@@ -1,0 +1,15 @@
+<div class="field">
+	<label for="base_permission">{{ctx.Locale.Tr "slithub.collab.base_permission"}}</label>
+	<select id="base_permission" name="base_permission">
+		{{range $v := StringUtils.Split "none,read,write,admin" ","}}
+		<option value="{{$v}}" {{if eq $v $.SlithubBasePermission}}selected{{end}}>{{$v}}</option>
+		{{end}}
+	</select>
+</div>
+<div class="field">
+	<label for="teams_creation">{{ctx.Locale.Tr "slithub.collab.teams_creation"}}</label>
+	<select id="teams_creation" name="teams_creation">
+		<option value="owners" {{if eq .SlithubTeamsCreation "owners"}}selected{{end}}>{{ctx.Locale.Tr "slithub.collab.teams_creation_owners"}}</option>
+		<option value="members" {{if eq .SlithubTeamsCreation "members"}}selected{{end}}>{{ctx.Locale.Tr "slithub.collab.teams_creation_members"}}</option>
+	</select>
+</div>

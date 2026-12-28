@@ -1,0 +1,8 @@
+{{/* slithub: BR-ORG-01-030 the Recreate button of a group_purge event on the administrator audit page */}}
+{{if eq (print .Event.Action) "group_purge"}}
+<form class="tw-inline" method="post" action="{{AppSubUrl}}/-/admin/groups/recreate">
+	{{.CsrfTokenHtml}}
+	<input type="hidden" name="event_id" value="{{.Event.ID}}">
+	<button class="ui tiny primary button">{{ctx.Locale.Tr "slithub.groups.recreate"}}</button>
+</form>
+{{end}}

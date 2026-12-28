@@ -1,0 +1,32 @@
+{{/* slithub: BR-API-04-005 app install requests of an organisation (contract S34 section 4) */}}
+{{template "org/settings/layout_head" (dict "ctxData" . "pageClass" "organization settings")}}
+<div class="org-setting-content">
+	<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.apps.requests_title"}}</h4>
+	<div class="ui attached segment">
+		{{if .SlithubAppRequests}}
+		<table class="ui very basic table">
+			<thead><tr>
+				<th>{{ctx.Locale.Tr "slithub.apps.app"}}</th><th>{{ctx.Locale.Tr "slithub.apps.requester"}}</th>
+				<th>{{ctx.Locale.Tr "slithub.apps.repositories"}}</th><th>{{ctx.Locale.Tr "slithub.apps.date"}}</th><th>{{ctx.Locale.Tr "slithub.apps.decision"}}</th>
+			</tr></thead>
+			<tbody>
+			{{range .SlithubAppRequests}}
+			<tr>
+				<td>{{.AppName}}</td>
+				<td>{{.Requester.Login}}</td>
+				<td>{{range $i, $r := .Repositories}}{{if $i}}, {{end}}{{$r}}{{end}}</td>
+				<td>{{.Created.Format "2006-01-02"}}</td>
+				<td class="tw-flex tw-gap-2">
+					<form method="post" action="{{$.OrgLink}}/settings/app_requests/{{.ID}}/approve"><button class="ui primary tiny button">{{ctx.Locale.Tr "slithub.apps.approve"}}</button></form>
+					<form method="post" action="{{$.OrgLink}}/settings/app_requests/{{.ID}}/deny"><button class="ui red tiny button">{{ctx.Locale.Tr "slithub.apps.deny"}}</button></form>
+				</td>
+			</tr>
+			{{end}}
+			</tbody>
+		</table>
+		{{else}}
+		<span class="tw-text-text-light tw-italic">{{ctx.Locale.Tr "slithub.apps.no_requests"}}</span>
+		{{end}}
+	</div>
+</div>
+{{template "org/settings/layout_footer" .}}

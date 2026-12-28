@@ -1,0 +1,17 @@
+{{/* slithub: BR-CR-02-019 scan findings under their diff line */}}
+<tr class="slithub-finding-row">
+	<td colspan="{{.Colspan}}">
+		{{range .Line.Findings}}
+			<div class="slithub-finding tw-p-2 tw-whitespace-normal tw-break-anywhere" role="note">
+				{{svg "octicon-shield"}}
+				<span class="ui small label">{{ctx.Locale.Tr (print "slithub.scan.level_" .Level)}}</span>
+				<strong>{{.Tool}}</strong>
+				<code>{{.RuleID}}</code>
+				{{if gt .EndLine .StartLine}}<span>{{ctx.Locale.Tr "slithub.scan.lines" .StartLine .EndLine}}</span>{{end}}
+				<span>{{StringUtils.EllipsisString .Message 200}}</span>
+				<a href="{{$.IssueLink}}/findings/{{.ID}}">{{ctx.Locale.Tr "slithub.scan.details"}}</a>
+			</div>
+		{{end}}
+		{{if .Line.More}}<div class="tw-p-2"><a href="{{.IssueLink}}/findings">{{ctx.Locale.Tr "slithub.scan.more" .Line.More}}</a></div>{{end}}
+	</td>
+</tr>

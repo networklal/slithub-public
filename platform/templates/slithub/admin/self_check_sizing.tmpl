@@ -1,0 +1,37 @@
+{{with .SlithubSizing}}
+<div class="ui attached segment{{if .Problem}} self-check-problem{{end}}">
+	<h4 class="ui header">{{ctx.Locale.Tr "slithub.sizing.title" .Size}}</h4>
+	{{$resource := ctx.Locale.Tr "slithub.sizing.resource"}}
+	{{$measured := ctx.Locale.Tr "slithub.sizing.measured"}}
+	{{$minimum := ctx.Locale.Tr "slithub.sizing.minimum" .Size}}
+	{{$status := ctx.Locale.Tr "slithub.sizing.status"}}
+	<table class="ui very basic table slithub-stack-table" role="table">
+		<thead role="rowgroup">
+			<tr role="row">
+				<th scope="col" role="columnheader">{{$resource}}</th>
+				<th scope="col" role="columnheader">{{$measured}}</th>
+				<th scope="col" role="columnheader">{{$minimum}}</th>
+				<th scope="col" role="columnheader">{{$status}}</th>
+			</tr>
+		</thead>
+		<tbody role="rowgroup">
+			{{range .Rows}}
+			<tr role="row">
+				<td role="rowheader" class="tw-font-semibold" data-label="{{$resource}}">{{ctx.Locale.Tr (printf "slithub.sizing.%s" .Resource)}}</td>
+				<td role="cell" data-label="{{$measured}}">{{.Measured}}</td>
+				<td role="cell" data-label="{{$minimum}}">{{.Minimum}}</td>
+				<td role="cell" data-label="{{$status}}">
+					{{if .NotMeasured}}{{ctx.Locale.Tr "slithub.sizing.not_measured"}}
+					{{else if .NoMinimum}}{{ctx.Locale.Tr "slithub.sizing.no_minimum"}}
+					{{else if .Below}}<div class="ui warning message">{{ctx.Locale.Tr "slithub.sizing.below"}}</div>
+					{{else}}{{ctx.Locale.Tr "slithub.sizing.ok"}}{{end}}
+				</td>
+			</tr>
+			{{end}}
+		</tbody>
+	</table>
+	<p><a href="{{AppSubUrl}}/-/docs">{{ctx.Locale.Tr "slithub.opsdocs.link"}}</a></p>
+	{{if not .IOPSAt.IsZero}}<p>{{ctx.Locale.Tr "slithub.sizing.iops_note" (DateUtils.FullTime .IOPSAt)}}</p>{{end}}
+</div>
+{{end}}
+{{if .SlithubSizingError}}<div class="ui attached segment self-check-problem"><div class="ui red message">{{.SlithubSizingError}}</div></div>{{end}}

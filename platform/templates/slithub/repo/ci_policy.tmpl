@@ -1,0 +1,3 @@
+{{/* slithub: BR-ORG-03-008 BR-ORG-03-027 notices of the organisation CI policy on the repository Actions general page (contract S28 section 4.3) */}}
+{{if .SlithubWorkflowsDisabled}}<div class="ui warning message">{{ctx.Locale.Tr "slithub.actions.repo_workflows_disabled"}}</div>{{end}}
+{{if .SlithubVariablesDisabled}}<div class="ui warning message">{{ctx.Locale.Tr "slithub.actions.repo_variables_disabled"}}</div>{{end}}

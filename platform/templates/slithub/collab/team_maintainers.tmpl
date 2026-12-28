@@ -1,0 +1,24 @@
+<div class="ui attached segment">
+	<h4>{{ctx.Locale.Tr "slithub.collab.maintainers"}}</h4>
+	{{if .Team.Members}}
+	<form class="ui form ignore-dirty" action="{{$.OrgLink}}/teams/{{$.Team.LowerName | PathEscape}}/maintainers" method="post">
+		<table class="ui table" id="slithub-team-maintainers">
+			<tbody>
+			{{range .Team.Members}}
+				<tr>
+					<td>{{if $.SlithubCanAdminTeam}}<input type="checkbox" name="uid" value="{{.ID}}" aria-label="{{.Name}}">{{end}}</td>
+					<td>{{.Name}}</td>
+					<td>{{if index $.SlithubMaintainers .ID}}<span class="ui basic small label">{{ctx.Locale.Tr "slithub.collab.maintainer"}}</span>{{end}}</td>
+				</tr>
+			{{end}}
+			</tbody>
+		</table>
+		{{if $.SlithubCanAdminTeam}}
+		<button type="submit" class="ui primary small button" name="action" value="promote">{{ctx.Locale.Tr "slithub.collab.make_maintainer"}}</button>
+		<button type="submit" class="ui small button" name="action" value="demote">{{ctx.Locale.Tr "slithub.collab.remove_maintainer"}}</button>
+		{{end}}
+	</form>
+	{{else}}
+	<p class="slithub-team-maintainers-empty">{{ctx.Locale.Tr "slithub.collab.no_members"}}</p>
+	{{end}}
+</div>

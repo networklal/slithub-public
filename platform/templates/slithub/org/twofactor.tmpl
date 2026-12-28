@@ -1,0 +1,16 @@
+<div class="field">
+	<label><input type="checkbox" name="slithub_twofactor_required" {{if .SlithubTwofactorRequired}}checked{{end}}> {{ctx.Locale.Tr "slithub.org.twofactor_required"}}</label>
+</div>
+<div class="field">
+	<label><input type="checkbox" name="slithub_twofactor_secure_only" {{if .SlithubTwofactorSecureOnly}}checked{{end}}> {{ctx.Locale.Tr "slithub.org.twofactor_secure_only"}}</label>
+</div>
+<div class="field">
+	<label for="slithub_twofactor_noncompliance">{{ctx.Locale.Tr "slithub.org.noncompliance"}}</label>
+	<select id="slithub_twofactor_noncompliance" name="slithub_twofactor_noncompliance">
+		<option value="block" {{if ne .SlithubTwofactorNoncompliance "remove"}}selected{{end}}>{{ctx.Locale.Tr "slithub.org.noncompliance_block"}}</option>
+		<option value="remove" {{if eq .SlithubTwofactorNoncompliance "remove"}}selected{{end}}>{{ctx.Locale.Tr "slithub.org.noncompliance_remove"}}</option>
+	</select>
+</div>
+{{if .SlithubTwofactorInherited}}
+<p class="help">{{ctx.Locale.Tr "slithub.org.twofactor_inherited" .SlithubTwofactorInherited}}</p>
+{{end}}

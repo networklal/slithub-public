@@ -1,0 +1,15 @@
+{{template "admin/layout_head" (dict "pageClass" "admin import-sources")}}
+	<div class="admin-setting-content">
+		<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.import.sources_title"}}</h4>
+		<div class="ui attached segment">
+			<form class="ui form" action="{{AppSubUrl}}/-/admin/import_sources" method="post">
+				{{range .Sources}}
+					<div class="field">
+						<label><input type="checkbox" name="source_{{.Key}}" {{if .Enabled}}checked{{end}}> {{.Title}}</label>
+					</div>
+				{{end}}
+				<button class="ui primary button">{{ctx.Locale.Tr "slithub.import.save"}}</button>
+			</form>
+		</div>
+	</div>
+{{template "admin/layout_footer" .}}

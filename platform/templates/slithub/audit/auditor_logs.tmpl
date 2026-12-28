@@ -1,0 +1,11 @@
+{{template "base/head" .}}
+<div role="main" aria-label="{{.Title}}" class="page-content"{{if or .PageIsAdmin .PageIsLogin}} id="slithub-main" tabindex="-1"{{end}}>{{/* slithub: BR-IAM-03-023 */}}
+	<div class="ui container">
+		<h4 class="ui top attached header">{{ctx.Locale.Tr "audit.title"}}</h4>
+		{{if not .AuditRecordEnabled}}
+			<div class="ui warning message">{{ctx.Locale.Tr "audit.disabled"}}</div>
+		{{end}}
+		{{template "shared/audit/list" .}}
+	</div>
+</div>
+{{template "base/footer" .}}

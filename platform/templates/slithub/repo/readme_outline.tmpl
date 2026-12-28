@@ -1,0 +1,10 @@
+{{if .SlithubReadmeOutline}}
+<details class="slithub-readme-outline">
+	<summary role="button">{{ctx.Locale.Tr "slithub.readme.outline"}}</summary>
+	<ul>
+		{{range .SlithubReadmeOutline}}
+		<li class="slithub-outline-{{.HeadingLevel}}"><a href="#{{.AnchorID}}">{{.InnerText}}</a></li>
+		{{end}}
+	</ul>
+</details>
+{{end}}

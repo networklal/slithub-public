@@ -1,0 +1,21 @@
+{{template "admin/layout_head" (dict "pageClass" "admin ssh-host-keys")}}
+	<div class="admin-setting-content">
+		<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.admin.ssh_host_keys"}}</h4>
+		<div class="ui attached segment">
+			{{if .HostKeys.BuiltinServer}}
+			<table class="ui very basic table">
+				<thead><tr><th>{{ctx.Locale.Tr "slithub.hostkey.type"}}</th><th>{{ctx.Locale.Tr "slithub.hostkey.fingerprint"}}</th></tr></thead>
+				<tbody>
+					{{range .HostKeys.Keys}}<tr><td>{{.Type}}</td><td><code>{{.Fingerprint}}</code></td></tr>{{end}}
+				</tbody>
+			</table>
+			<div class="ui warning message">{{ctx.Locale.Tr "slithub.hostkey.rotate_warning"}}</div>
+			<form class="ui form" method="post" action="{{AppSubUrl}}/-/admin/ssh-host-keys/rotate">
+				<button type="submit" class="ui red button">{{ctx.Locale.Tr "slithub.hostkey.rotate"}}</button>
+			</form>
+			{{else}}
+			<p>{{ctx.Locale.Tr "slithub.hostkey.not_builtin"}}</p>
+			{{end}}
+		</div>
+	</div>
+{{template "admin/layout_footer" .}}

@@ -1,0 +1,30 @@
+{{template "base/head" .}}
+<div role="main" aria-label="{{.Title}}" class="page-content organization new org">
+	<div class="ui container medium-width">
+		{{template "base/alert" .}}
+		<h3 class="ui top attached header">
+			{{ctx.Locale.Tr "slithub.groups.new_subgroup"}}
+		</h3>
+		<div class="ui attached segment">
+			<form class="ui form left-right-form" action="{{.Link}}" method="post">
+				<div class="inline required field">
+					<label for="segment">{{ctx.Locale.Tr "slithub.groups.subgroup_name"}}</label>
+					<input id="segment" name="segment" value="{{.segment}}" autofocus required maxlength="{{.SlithubSegmentMaxLen}}">
+				</div>
+				<div class="inline field">
+					<label for="visibility">{{ctx.Locale.Tr "org.settings.visibility"}}</label>
+					<select id="visibility" name="visibility">
+						<option value="public" {{if eq .visibility "public"}}selected{{end}} {{if .SlithubNoPublic}}disabled{{end}}>{{ctx.Locale.Tr "org.settings.visibility.public"}}</option>
+						<option value="limited" {{if eq .visibility "limited"}}selected{{end}} {{if .SlithubNoLimited}}disabled{{end}}>{{ctx.Locale.Tr "org.settings.visibility.limited"}}</option>
+						<option value="private" {{if eq .visibility "private"}}selected{{end}} {{if .SlithubNoPrivate}}disabled{{end}}>{{ctx.Locale.Tr "org.settings.visibility.private"}}</option>
+					</select>
+				</div>
+				<div class="inline field">
+					<label></label>
+					<button class="ui primary button">{{ctx.Locale.Tr "slithub.groups.create_subgroup"}}</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+{{template "base/footer" .}}

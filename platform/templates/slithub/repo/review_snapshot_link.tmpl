@@ -1,0 +1,2 @@
+{{/* slithub: BR-CR-02-012 link of a review entry to the files as the reviewer saw them */}}
+{{if .Link}}<a class="ui label comment-text-label slithub-review-snapshot" href="{{.Link}}">{{ctx.Locale.Tr "slithub.pull.view_reviewed_changes"}}</a>{{end}}

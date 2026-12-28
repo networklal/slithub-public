@@ -1,0 +1,5 @@
+<td class="slithub-inline-blame tw-whitespace-nowrap"{{if .Cell.SHA}} data-commit="{{.Cell.SHA}}" title="{{.Cell.Title}}"{{end}}>
+	{{- if .Cell.Start -}}
+		{{ctx.AvatarUtils.AvatarByEmail .Cell.AuthorEmail .Cell.AuthorName 20 "slithub-inline-blame-avatar"}} <a href="{{.RepoLink}}/commit/{{.Cell.SHA}}">{{.Cell.Short}}</a>{{if not .Cell.When.IsZero}} {{DateUtils.TimeSince .Cell.When}}{{end}}
+	{{- end -}}
+</td>

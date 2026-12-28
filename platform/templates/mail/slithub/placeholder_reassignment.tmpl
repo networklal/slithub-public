@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+	{{template "mail/base/head" (.locale.Tr "slithub.mail.placeholder_reassignment" .Organization)}}
+</head>
+<body>
+	<p>{{.locale.Tr "slithub.mail.placeholder_reassignment" .Organization}}</p>
+	<p>{{.Placeholder}}: {{.Username}} ({{.Host}})</p>
+	<p><a href="{{.Link}}">{{.locale.Tr "slithub.reassignment.title"}}</a></p>
+	<p><a href="{{.Link}}&action=reject">{{.locale.Tr "slithub.reassignment.reject"}}</a></p>
+	<p><a href="{{.Link}}&action=report">{{.locale.Tr "slithub.reassignment.report"}}</a></p>
+
+	{{template "mail/base/footer"}}
+</body>
+</html>

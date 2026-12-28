@@ -1,0 +1,4 @@
+deploy/.env
+backups
+.DS_Store
+Thumbs.db

@@ -1,0 +1,7 @@
+{{template "org/settings/layout_head" (dict "ctxData" . "pageClass" "organization settings")}}
+<div class="org-setting-content">
+	<h4 class="ui top attached header">{{if .SlithubAuditOwnOnly}}{{ctx.Locale.Tr "slithub.audit.own_events_title"}}{{else}}{{ctx.Locale.Tr "audit.title"}}{{end}}</h4>{{/* slithub: BR-GOV-02-004 */}}
+	{{if .SlithubAuditOwnOnly}}<p class="ui attached segment slithub-audit-own-note">{{ctx.Locale.Tr "slithub.audit.own_events_note"}}</p>{{end}}{{/* slithub: BR-GOV-02-004 */}}
+	{{template "shared/audit/list" .}}
+</div>
+{{template "org/settings/layout_footer" .}}

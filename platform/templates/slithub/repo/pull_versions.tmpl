@@ -1,0 +1,6 @@
+{{/* slithub: BR-CR-02-012 compare two versions of the change request; the versions route answers with a redirect */}}
+<form class="slithub-pull-versions tw-flex tw-items-center tw-gap-2 tw-mr-1" method="get" action="{{.Issue.Link}}/versions">
+	<select name="from" aria-label="{{ctx.Locale.Tr "slithub.pull.compare_from"}}">{{range .SlithubPullVersions}}<option value="{{.Number}}"{{if .FromDefault}} selected{{end}}>{{if .Latest}}{{ctx.Locale.Tr "slithub.pull.version_latest" .Number}}{{else}}{{ctx.Locale.Tr "slithub.pull.version_n" .Number}}{{end}}</option>{{end}}</select>
+	<select name="to" aria-label="{{ctx.Locale.Tr "slithub.pull.compare_to"}}">{{range .SlithubPullVersions}}<option value="{{.Number}}"{{if .Latest}} selected{{end}}>{{if .Latest}}{{ctx.Locale.Tr "slithub.pull.version_latest" .Number}}{{else}}{{ctx.Locale.Tr "slithub.pull.version_n" .Number}}{{end}}</option>{{end}}</select>
+	<button type="submit" class="ui tiny basic button">{{ctx.Locale.Tr "slithub.pull.compare_versions"}}</button>
+</form>

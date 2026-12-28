@@ -1,0 +1,16 @@
+<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.defaultbranch.admin_title"}}</h4>
+<div class="ui attached segment">
+	<form class="ui form ignore-dirty" method="post" action="{{AppSubUrl}}/-/admin/config/settings/default-branch">
+		<div class="field">
+			<label for="slithub-default-branch">{{ctx.Locale.Tr "slithub.defaultbranch.admin_label"}}</label>
+			<input id="slithub-default-branch" name="default_branch" value="{{.SlithubDefaultBranchAdmin.Value}}" placeholder="{{.SlithubDefaultBranchAdmin.Ini}}" maxlength="100">
+		</div>
+		<div class="field">
+			<input type="checkbox" id="slithub-default-branch-enforce" name="enforce" {{if .SlithubDefaultBranchAdmin.Enforced}}checked{{end}}>
+			<label for="slithub-default-branch-enforce">{{ctx.Locale.Tr "slithub.defaultbranch.enforce_label"}}</label>
+		</div>
+		<div class="field">
+			<button type="submit" class="ui primary button">{{ctx.Locale.Tr "slithub.defaultbranch.save"}}</button>
+		</div>
+	</form>
+</div>

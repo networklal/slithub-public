@@ -1,0 +1,42 @@
+{{/* slithub: BR-ORG-02-027 share a project or group with groups (contract S31 section 4.3) */}}
+{{if eq .SlithubShareKind "org"}}{{template "org/settings/layout_head" (dict "ctxData" . "pageClass" "organization settings")}}<div class="org-setting-content">
+{{else}}{{template "repo/settings/layout_head" (dict "pageClass" "repository settings")}}<div class="repo-setting-content">{{end}}
+	<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.share.title"}}</h4>
+	<div class="ui attached segment">
+		<form class="ui form" method="post" action="{{.SlithubShareLink}}">
+			<div class="field">
+				<label for="slithub_share_group">{{ctx.Locale.Tr "slithub.share.group"}}</label>
+				<input id="slithub_share_group" name="group" required autocomplete="off">
+			</div>
+			<div class="field">
+				<label for="slithub_share_max_role">{{ctx.Locale.Tr "slithub.share.max_role"}}</label>
+				<select id="slithub_share_max_role" name="max_role">
+					{{range .SlithubRoleOptions}}<option value="{{.Value}}">{{ctx.Locale.Tr .LocaleKey}}</option>{{end}}
+				</select>
+			</div>
+			<div class="field">
+				<label for="slithub_expires_at">{{ctx.Locale.Tr "slithub.invite.expiry"}}</label>
+				<input type="date" id="slithub_expires_at" name="expires_at">
+			</div>
+			<button class="ui primary button">{{ctx.Locale.Tr "slithub.share.share"}}</button>
+		</form>
+	</div>
+	<div class="ui attached segment">
+		<div class="flex-divided-list">
+			{{range .SlithubShares}}
+			<div class="item tw-flex tw-items-center tw-gap-2">
+				<strong>{{if .Group}}{{.Group}}{{else}}{{ctx.Locale.Tr "slithub.share.private_group"}}{{end}}</strong>
+				<span class="ui small label">{{ctx.Locale.Tr (print "slithub.role." .MaxRole)}}</span>
+				{{if .ExpiresAt}}<span class="tw-text-text-light">{{ctx.Locale.Tr "slithub.invite.expires_on" (.ExpiresAt.Format "2006-01-02")}}</span>{{end}}
+				<form class="tw-ml-auto" method="post" action="{{$.SlithubShareLink}}/delete">
+					<input type="hidden" name="group_id" value="{{.GroupID}}">
+					<button class="ui red tiny button">{{ctx.Locale.Tr "slithub.share.remove"}}</button>
+				</form>
+			</div>
+			{{else}}
+			<div class="item"><span class="tw-text-text-light tw-italic">{{ctx.Locale.Tr "slithub.share.none"}}</span></div>
+			{{end}}
+		</div>
+	</div>
+</div>
+{{if eq .SlithubShareKind "org"}}{{template "org/settings/layout_footer" .}}{{else}}{{template "repo/settings/layout_footer" .}}{{end}}

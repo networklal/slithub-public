@@ -1,0 +1,7 @@
+#!/bin/bash
+[ "$(bash ./switch)" = on ] && { s6-svc -d . ; exit 0 ; } # slithub: BR-ADMIN-08-005
+[[ -f ./setup ]] && source ./setup
+
+pushd /root >/dev/null
+exec su-exec root /usr/sbin/sshd -D -e 2>&1
+popd

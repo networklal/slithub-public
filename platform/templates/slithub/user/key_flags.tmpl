@@ -1,0 +1,9 @@
+{{$f := index .Flags .ID}}
+{{if or $f.Compromised $f.BelowMinimum (eq $f.Usage "signing") (eq $f.Usage "authentication")}}
+<div class="item-body flex-text-inline">
+	{{if $f.Compromised}}<span class="ui red label">{{ctx.Locale.Tr "slithub.sshkey.label_compromised"}}</span>{{end}}
+	{{if $f.BelowMinimum}}<span class="ui red label">{{ctx.Locale.Tr "slithub.sshkey.label_below_minimum"}}</span>{{end}}
+	{{if eq $f.Usage "signing"}}<span class="ui grey label">{{ctx.Locale.Tr "slithub.sshkey.label_signing_only"}}</span>{{end}}
+	{{if eq $f.Usage "authentication"}}<span class="ui grey label">{{ctx.Locale.Tr "slithub.sshkey.label_authentication_only"}}</span>{{end}}
+</div>
+{{end}}

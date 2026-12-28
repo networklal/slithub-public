@@ -1,0 +1,10 @@
+{{/* slithub: BR-ORG-01-034 state of the newest transfer job of the group (X16g H-05) */}}
+{{with .SlithubTransferState}}
+<div id="slithub-transfer-state" role="status" class="ui small message tw-mt-2">
+	{{if eq .Status "queued"}}{{ctx.Locale.Tr "slithub.groups.transfer_state_queued" .NewPath}}
+	{{else if eq .Status "running"}}{{ctx.Locale.Tr "slithub.groups.transfer_state_running" .NewPath}}
+	{{else if eq .Status "done"}}{{ctx.Locale.Tr "slithub.groups.transfer_state_done" (DateUtils.AbsoluteShort .Updated)}} <a href="{{AppSubUrl}}/{{.NewPath}}">{{.NewPath}}</a>
+	{{else if eq .Status "failed"}}{{ctx.Locale.Tr "slithub.groups.transfer_state_failed" .JobID}}
+	{{else if eq .Status "cancelled"}}{{ctx.Locale.Tr "slithub.groups.transfer_state_cancelled" .NewPath}}{{end}}
+</div>
+{{end}}

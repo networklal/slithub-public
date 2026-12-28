@@ -1,0 +1,31 @@
+<div class="field">
+	<label for="repos_visibility_change">{{ctx.Locale.Tr "slithub.repos.visibility_change"}}</label>
+	<select id="repos_visibility_change" name="repos_visibility_change" {{if .SlithubReposVisibilityChangeLocked}}disabled{{end}}>
+		<option value="owners" {{if eq .SlithubReposVisibilityChange "owners"}}selected{{end}}>{{ctx.Locale.Tr "slithub.repos.owners_only"}}</option>
+		<option value="owners_repo_admins" {{if eq .SlithubReposVisibilityChange "owners_repo_admins"}}selected{{end}}>{{ctx.Locale.Tr "slithub.repos.owners_repo_admins"}}</option>
+	</select>
+	{{if .SlithubReposVisibilityChangeLocked}}<p class="help">{{ctx.Locale.Tr "slithub.repos.locked"}}</p>{{end}}
+</div>
+<div class="field">
+	<label for="repos_delete_transfer">{{ctx.Locale.Tr "slithub.repos.delete_transfer"}}</label>
+	<select id="repos_delete_transfer" name="repos_delete_transfer" {{if .SlithubReposDeleteTransferLocked}}disabled{{end}}>
+		<option value="owners" {{if eq .SlithubReposDeleteTransfer "owners"}}selected{{end}}>{{ctx.Locale.Tr "slithub.repos.owners_admins"}}</option>
+		<option value="repo_admins" {{if eq .SlithubReposDeleteTransfer "repo_admins"}}selected{{end}}>{{ctx.Locale.Tr "slithub.repos.repo_admins"}}</option>
+	</select>
+	{{if .SlithubReposDeleteTransferLocked}}<p class="help">{{ctx.Locale.Tr "slithub.repos.locked"}}</p>{{end}}
+</div>
+{{/* BR-REPO-01-009: built-in templates for new repositories, and the lock for subgroups */}}
+<input type="hidden" name="repos_builtin_templates_form" value="1">
+<div class="inline field">
+	<div class="ui checkbox">
+		<input type="checkbox" id="repos_builtin_templates" name="repos_builtin_templates" {{if .SlithubReposBuiltinTemplates}}checked{{end}} {{if .SlithubReposBuiltinTemplatesLocked}}disabled{{end}}>
+		<label for="repos_builtin_templates">{{ctx.Locale.Tr "slithub.repos.builtin_templates"}}</label>
+	</div>
+</div>
+<div class="inline field">
+	<div class="ui checkbox">
+		<input type="checkbox" id="repos_builtin_templates_enforce" name="repos_builtin_templates_enforce" {{if .SlithubReposBuiltinTemplatesEnforce}}checked{{end}} {{if .SlithubReposBuiltinTemplatesLocked}}disabled{{end}}>
+		<label for="repos_builtin_templates_enforce">{{ctx.Locale.Tr "slithub.repos.builtin_templates_enforce"}}</label>
+	</div>
+	{{if .SlithubReposBuiltinTemplatesLocked}}<p class="help">{{ctx.Locale.Tr "slithub.repos.locked"}}</p>{{end}}
+</div>

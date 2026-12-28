@@ -1,0 +1,13 @@
+{{if and .SignedUser.IsAdmin .SlithubMirrorInstanceOff}}
+<div class="ui segment">
+	<form class="ui form" method="post">
+		<input type="hidden" name="action" value="slithub-mirror-enable">
+		<div class="field">
+			<input type="checkbox" id="slithub_mirror_enabled" name="slithub_mirror_enabled" {{if .SlithubMirrorRepoEnabled}}checked{{end}}>
+			<label for="slithub_mirror_enabled">{{ctx.Locale.Tr "slithub.mirror.repo_enable"}}</label>
+			<p class="help">{{ctx.Locale.Tr "slithub.mirror.repo_enable_help"}}</p>
+		</div>
+		<button type="submit" class="ui primary button">{{ctx.Locale.Tr "slithub.mirror.repo_enable_save"}}</button>
+	</form>
+</div>
+{{end}}

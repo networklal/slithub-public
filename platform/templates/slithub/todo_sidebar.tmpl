@@ -1,0 +1,12 @@
+{{/* slithub: BR-SEARCH-04-027 manual to-do of an issue or change request; the route is refused on an archived repository */}}
+{{if and .IsSigned (not .Repository.IsArchived)}}
+	<div class="divider"></div>
+	<form method="post" action="{{.Issue.Link}}/todo">
+		{{.CsrfTokenHtml}}
+		{{if .SlithubTodoPending}}
+			<button type="submit" class="fluid ui button" name="action" value="done">{{svg "octicon-check" 16}} {{ctx.Locale.Tr "slithub.todo.done_one"}}</button>
+		{{else}}
+			<button type="submit" class="fluid ui button" name="action" value="add">{{svg "octicon-checklist" 16}} {{ctx.Locale.Tr "slithub.todo.add"}}</button>
+		{{end}}
+	</form>
+{{end}}

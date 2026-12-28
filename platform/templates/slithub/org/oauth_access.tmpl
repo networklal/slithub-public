@@ -1,0 +1,51 @@
+{{/* slithub: BR-IAM-05-015 OAuth application access of an organisation (contract S42 sections 4.1, 4.4) */}}
+{{template "org/settings/layout_head" (dict "ctxData" . "pageClass" "organization settings")}}
+<div class="org-setting-content">
+	<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.oauth_access.title"}}</h4>
+	<div class="ui attached segment">
+		<form class="ui form ignore-dirty" method="post" action="{{.OrgLink}}/settings/oauth_access">
+			<div class="field">
+				<input id="slithub-oauth-restricted" name="restricted" type="checkbox" value="true" {{if .SlithubRestricted}}checked{{end}} {{if .SlithubInherited}}disabled{{end}}>
+				<label for="slithub-oauth-restricted">{{ctx.Locale.Tr "slithub.oauth_access.restrict"}}</label>
+				<p class="help">{{ctx.Locale.Tr "slithub.oauth_access.restrict_help"}}</p>
+				{{if .SlithubInherited}}<p class="help">{{ctx.Locale.Tr "slithub.oauth_access.inherited" .SlithubInheritedBy}}</p>{{end}}
+			</div>
+			<div class="field">
+				<button type="submit" class="ui primary button">{{ctx.Locale.Tr "slithub.oauth_access.save"}}</button>
+			</div>
+		</form>
+	</div>
+	<div class="ui attached segment">
+		{{if .SlithubOAuthQueue}}
+		<table class="ui very basic table slithub-stack-table">
+			<thead><tr>
+				<th>{{ctx.Locale.Tr "slithub.oauth_access.app"}}</th><th>{{ctx.Locale.Tr "slithub.oauth_access.owner"}}</th>
+				<th>{{ctx.Locale.Tr "slithub.oauth_access.members"}}</th><th>{{ctx.Locale.Tr "slithub.oauth_access.state"}}</th>
+				<th>{{ctx.Locale.Tr "slithub.oauth_access.requests"}}</th><th></th>
+			</tr></thead>
+			<tbody>
+			{{range .SlithubOAuthQueue}}
+			<tr>
+				<td data-label="{{ctx.Locale.Tr "slithub.oauth_access.app"}}">{{.Name}}</td>
+				<td data-label="{{ctx.Locale.Tr "slithub.oauth_access.owner"}}">{{.Owner}}</td>
+				<td data-label="{{ctx.Locale.Tr "slithub.oauth_access.members"}}">{{.Members}}</td>
+				<td data-label="{{ctx.Locale.Tr "slithub.oauth_access.state"}}">{{if eq .State "approved"}}{{ctx.Locale.Tr "slithub.oauth_access.state_approved"}}{{else if eq .State "denied"}}{{ctx.Locale.Tr "slithub.oauth_access.state_denied"}}{{else}}{{ctx.Locale.Tr "slithub.oauth_access.state_pending"}}{{end}}</td>
+				<td data-label="{{ctx.Locale.Tr "slithub.oauth_access.requests"}}">{{range .Requests}}<div>{{.Requester}}: {{.Reason}} ({{.Created.Format "2006-01-02 15:04"}})</div>{{end}}</td>
+				<td class="tw-flex tw-gap-2">
+					{{if eq .State "approved"}}
+					<form method="post" action="{{$.OrgLink}}/settings/oauth_access/{{.AppID}}/revoke"><button class="ui red tiny button">{{ctx.Locale.Tr "slithub.oauth_access.revoke"}}</button></form>
+					{{else}}
+					<form method="post" action="{{$.OrgLink}}/settings/oauth_access/{{.AppID}}/approve"><button class="ui primary tiny button">{{ctx.Locale.Tr "slithub.oauth_access.approve"}}</button></form>
+					{{if ne .State "denied"}}<form method="post" action="{{$.OrgLink}}/settings/oauth_access/{{.AppID}}/deny"><button class="ui red tiny button">{{ctx.Locale.Tr "slithub.oauth_access.deny"}}</button></form>{{end}}
+					{{end}}
+				</td>
+			</tr>
+			{{end}}
+			</tbody>
+		</table>
+		{{else}}
+		<span class="tw-text-text-light tw-italic">{{ctx.Locale.Tr "slithub.oauth_access.empty"}}</span>
+		{{end}}
+	</div>
+</div>
+{{template "org/settings/layout_footer" .}}

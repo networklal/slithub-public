@@ -1,0 +1,23 @@
+<div class="slithub-suggestion">
+	<table class="slithub-suggestion-diff">
+		{{range .Old}}<tr class="slithub-suggestion-removed"><td>- {{.}}</td></tr>{{end}}
+		{{range .New}}<tr class="slithub-suggestion-added"><td>+ {{.}}</td></tr>{{end}}
+	</table>
+	<div class="slithub-suggestion-actions flex-text-block tw-flex-wrap tw-my-2">
+		{{$offerApply := and .CanApply (not .Rejected) (not .Stale)}}
+		{{if $offerApply}}<button type="button" class="ui tiny primary button slithub-suggestion-apply">{{ctx.Locale.Tr "slithub.suggestion.apply"}}</button>{{end}}
+		{{if .CanReject}}
+			<form class="form-fetch-action" method="post" action="{{.ActionLink}}{{if .Rejected}}reopen{{else}}reject{{end}}">
+				<button class="ui tiny basic button">{{if .Rejected}}{{ctx.Locale.Tr "slithub.suggestion.reopen"}}{{else}}{{ctx.Locale.Tr "slithub.suggestion.reject"}}{{end}}</button>
+			</form>
+		{{end}}
+		{{if .Rejected}}<span class="slithub-suggestion-state">{{ctx.Locale.Tr "slithub.suggestion.rejected_by" .RejectedBy.Name}}</span>{{end}}
+		{{if $offerApply}}
+			<form class="form-fetch-action slithub-suggestion-commit flex-text-block tw-flex-wrap tw-hidden" method="post" action="{{.ActionLink}}apply">
+				<input type="hidden" name="content_version" value="{{.ContentVersion}}">
+				<input type="text" name="message" value="{{.DefaultMessage}}" aria-label="{{ctx.Locale.Tr "slithub.suggestion.message"}}">
+				<button class="ui tiny primary button">{{ctx.Locale.Tr "slithub.suggestion.commit"}}</button>
+			</form>
+		{{end}}
+	</div>
+</div>

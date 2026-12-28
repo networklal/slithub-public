@@ -1,0 +1,8 @@
+<div class="item slithub-conflict-box">
+	<div class="flex-text-block">{{svg "octicon-alert"}} <span class="slithub-conflict-notice">{{ctx.Locale.Tr "slithub.conflict.notice"}}</span></div>
+	<div class="tw-my-2">
+		{{if .ShowMerge}}<button type="button" class="ui button slithub-conflict-merge" disabled aria-disabled="true">{{ctx.Locale.Tr "slithub.conflict.merge"}}</button>{{end}}
+		{{if .ResolveLink}}<a class="ui primary button slithub-conflict-resolve" href="{{.ResolveLink}}">{{ctx.Locale.Tr "slithub.conflict.resolve"}}</a>{{end}}
+	</div>
+	{{template "slithub/repo/conflict_cli" (dict "Steps" .Steps "Open" false)}}
+</div>

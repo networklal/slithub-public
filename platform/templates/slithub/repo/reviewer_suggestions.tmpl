@@ -1,0 +1,14 @@
+{{/* slithub: BR-CR-03-014 */}}
+{{$pageMeta := .}}
+{{$data := .ReviewersData}}
+{{if and $data.CanChooseReviewer $data.SlithubSuggestions $pageMeta.Issue}}
+<div class="slithub-suggested-reviewers">
+	<div class="text small grey">{{ctx.Locale.Tr "slithub.reviewer.suggested"}}</div>
+	{{range $data.SlithubSuggestions}}
+		<div class="slithub-suggested-row flex-text-block" data-username="{{.Name}}">
+			<div class="flex-text-inline tw-flex-1">{{ctx.AvatarUtils.Avatar . 20}} {{.GetDisplayName}}</div>
+			<a href="#" class="ui link-action slithub-request-link" data-url="{{$pageMeta.RepoLink}}/issues/request_review?action=attach&issue_ids={{$pageMeta.Issue.ID}}&id={{.ID}}">{{ctx.Locale.Tr "slithub.reviewer.request"}}</a>
+		</div>
+	{{end}}
+</div>
+{{end}}

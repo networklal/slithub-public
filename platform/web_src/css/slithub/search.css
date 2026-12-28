@@ -1,0 +1,18 @@
+/* BR-SEARCH-01-001: the navbar search field gives way instead of widening a narrow desktop page (768 px) */
+#navbar .navbar-left > #slithub-search-form {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+#slithub-search-form input {
+  width: 100%;
+  min-width: 0;
+}
+
+/* narrow desktop: tighter navbar items leave the search field a usable width */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  #navbar .navbar-left > .item,
+  #navbar .navbar-right > .item {
+    padding-inline: 5px;
+  }
+}

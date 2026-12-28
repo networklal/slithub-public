@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+	{{template "mail/base/head" (.locale.Tr "slithub.mail.account_restored")}}
+</head>
+<body>
+	<p>{{.locale.Tr "mail.hi_user_x" (.DisplayName|DotEscape)}}</p>
+	{{if eq .Kind "unlock"}}
+	<p>{{.locale.Tr "slithub.mail.account_unlocked_body"}}</p>
+	{{else}}
+	<p>{{.locale.Tr "slithub.mail.account_restored_body"}}</p>
+	{{end}}
+	<p><a href="{{AppUrl}}user/settings/security">{{AppUrl}}user/settings/security</a></p>
+
+	{{template "mail/base/footer"}}
+</body>
+</html>

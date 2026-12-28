@@ -1,0 +1,4 @@
+/* BR-CR-02-005: "Hide comments" in the diff options menu hides every conversation of the diff. */
+#diff-file-boxes.slithub-comments-hidden .conversation-holder {
+  display: none;
+}

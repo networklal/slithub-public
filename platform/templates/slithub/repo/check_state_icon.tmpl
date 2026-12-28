@@ -1,0 +1,23 @@
+{{/* slithub: BR-CR-06-002 icons of the check states upstream has no branch for; the label is the accessible name */}}
+{{$label := ctx.Locale.Tr (printf "slithub.checks.state_%s" .State)}}
+{{if eq .State "queued"}}
+	<span class="tw-inline-flex" role="img" aria-label="{{$label}}">{{svg "octicon-clock" 18 "commit-status icon tw-text-text-light"}}</span>
+{{end}}
+{{if eq .State "in_progress"}}
+	<span class="tw-inline-flex" role="img" aria-label="{{$label}}">{{svg "octicon-sync" 18 "commit-status icon tw-text-yellow"}}</span>
+{{end}}
+{{if eq .State "neutral"}}
+	<span class="tw-inline-flex" role="img" aria-label="{{$label}}">{{svg "octicon-dot" 18 "commit-status icon tw-text-text-light"}}</span>
+{{end}}
+{{if eq .State "cancelled"}}
+	<span class="tw-inline-flex" role="img" aria-label="{{$label}}">{{svg "octicon-circle-slash" 18 "commit-status icon tw-text-text-light"}}</span>
+{{end}}
+{{if eq .State "timed_out"}}
+	<span class="tw-inline-flex" role="img" aria-label="{{$label}}">{{svg "octicon-stopwatch" 18 "commit-status icon tw-text-red"}}</span>
+{{end}}
+{{if eq .State "action_required"}}
+	<span class="tw-inline-flex" role="img" aria-label="{{$label}}">{{svg "octicon-alert" 18 "commit-status icon tw-text-yellow"}}</span>
+{{end}}
+{{if eq .State "stale"}}
+	<span class="tw-inline-flex" role="img" aria-label="{{$label}}">{{svg "octicon-history" 18 "commit-status icon tw-text-text-light"}}</span>
+{{end}}

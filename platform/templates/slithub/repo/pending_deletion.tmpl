@@ -1,0 +1,34 @@
+{{template "base/head" .}}
+<div role="main" aria-label="{{.Title}}" class="page-content repository">
+	{{template "repo/header" .}}
+	<div class="ui container">
+		{{template "base/alert" .}}
+		<div id="slithub-pending-deletion" class="ui segment">
+			<h2 class="ui header">{{ctx.Locale.Tr "slithub.repo_deletion.page_title"}}</h2>
+			<p>{{ctx.Locale.Tr "slithub.repo_deletion.page_text" .SlithubDueAt}}</p>
+			{{if .SlithubPendingOwner}}
+				<form class="tw-inline-block" action="{{.RepoLink}}/settings/restore" method="post">
+					{{.CsrfTokenHtml}}
+					<button type="submit" class="ui primary button">{{ctx.Locale.Tr "slithub.repo_deletion.restore"}}</button>
+				</form>
+				<button type="button" class="ui basic red show-modal button" data-modal="#delete-repo-modal">{{ctx.Locale.Tr "slithub.repo_deletion.delete_now"}}</button>
+				<div class="ui small modal" id="delete-repo-modal">
+					<div class="header">{{ctx.Locale.Tr "slithub.repo_deletion.delete_now"}}</div>
+					<div class="content">
+						<div class="ui warning message">
+							{{ctx.Locale.Tr "repo.settings.delete_notices_1"}}<br>
+							{{ctx.Locale.Tr "repo.settings.delete_notices_2" .Repository.FullName}}
+						</div>
+						{{template "repo/settings/dangerous_operation_form" (dict
+							"RepoFullName" .Repository.FullName
+							"RepoOperationLink" (print .RepoLink "/settings?purge=1")
+							"RepoOperationAction" "delete"
+							"RepoOperationText" (ctx.Locale.Tr "repo.settings.confirm_delete")
+						)}}
+					</div>
+				</div>
+			{{end}}
+		</div>
+	</div>
+</div>
+{{template "base/footer" .}}

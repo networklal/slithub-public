@@ -1,0 +1,100 @@
+# slithub: 0004 egress switches on for the integration server (F4 contract 6)
+-
+  id: 1
+  scope_kind: instance
+  scope_id: 0
+  setting_key: egress.webhook_enabled
+  value: "true"
+  locked: false
+  updated_by: 1
+  updated_unix: 0
+
+-
+  id: 2
+  scope_kind: instance
+  scope_id: 0
+  setting_key: egress.migration_enabled
+  value: "true"
+  locked: false
+  updated_by: 1
+  updated_unix: 0
+
+-
+  id: 3
+  scope_kind: instance
+  scope_id: 0
+  setting_key: egress.lfs_enabled
+  value: "true"
+  locked: false
+  updated_by: 1
+  updated_unix: 0
+
+-
+  id: 4
+  scope_kind: instance
+  scope_id: 0
+  setting_key: egress.git_enabled
+  value: "true"
+  locked: false
+  updated_by: 1
+  updated_unix: 0
+
+-
+  id: 5
+  scope_kind: instance
+  scope_id: 0
+  setting_key: egress.openid_enabled
+  value: "true"
+  locked: false
+  updated_by: 1
+  updated_unix: 0
+
+-
+  id: 6
+  scope_kind: instance
+  scope_id: 0
+  setting_key: egress.oauth2_enabled
+  value: "true"
+  locked: false
+  updated_by: 1
+  updated_unix: 0
+
+-
+  id: 7
+  scope_kind: instance
+  scope_id: 0
+  setting_key: egress.avatar_enabled
+  value: "true"
+  locked: false
+  updated_by: 1
+  updated_unix: 0
+
+-
+  id: 8
+  scope_kind: instance
+  scope_id: 0
+  setting_key: egress.ldap_enabled
+  value: "true"
+  locked: false
+  updated_by: 1
+  updated_unix: 0
+
+-
+  id: 9
+  scope_kind: instance
+  scope_id: 0
+  setting_key: egress.smtp_enabled
+  value: "true"
+  locked: false
+  updated_by: 1
+  updated_unix: 0
+
+-
+  id: 10
+  scope_kind: instance
+  scope_id: 0
+  setting_key: egress.mailer_enabled
+  value: "true"
+  locked: false
+  updated_by: 1
+  updated_unix: 0

@@ -1,0 +1,40 @@
+{{/* BR-REPO-01-031: each change lists its own side effects and needs the confirm click, going private the typed name */}}
+{{with .SlithubVisibility}}
+{{range .Targets}}
+<div class="ui small modal" id="{{.ModalID}}">
+	<div class="header">{{ctx.Locale.Tr "repo.visibility"}}</div>
+	<div class="content">
+		<p>{{ctx.Locale.Tr (print "slithub.visibility.meaning_" .Level)}}</p>
+		<ul>
+			{{if .Restrictive}}
+				<li>{{ctx.Locale.Tr "slithub.visibility.effect_detach_forks"}}</li>
+				<li>{{ctx.Locale.Tr "slithub.visibility.effect_stars" $.Repository.NumStars $.Repository.NumWatches}}</li>
+				<li>{{ctx.Locale.Tr "slithub.visibility.effect_hosting"}}</li>
+			{{else}}
+				<li>{{ctx.Locale.Tr "slithub.visibility.effect_private_forks"}}</li>
+				<li>{{ctx.Locale.Tr "slithub.visibility.effect_pipelines"}}</li>
+				<li>{{ctx.Locale.Tr "slithub.visibility.effect_stars" $.Repository.NumStars $.Repository.NumWatches}}</li>
+			{{end}}
+			<li>{{ctx.Locale.Tr "slithub.visibility.effect_audit"}}</li>
+		</ul>
+		<form class="ui form tw-mt-5 form-fetch-action" action="{{$.Link}}" method="post">
+			<input type="hidden" name="action" value="visibility">
+			<input type="hidden" name="level" value="{{.Level}}">
+			{{if eq .Level "private"}}
+				<div class="field">
+					<label>
+						{{ctx.Locale.Tr "repo.settings.enter_repo_full_name_to_confirm"}}
+						<span class="tw-text-red">{{$.Repository.FullName}}</span>
+					</label>
+				</div>
+				<div class="required field">
+					<label for="{{.ModalID}}-name">{{ctx.Locale.Tr "repo.repo_name"}}</label>
+					<input id="{{.ModalID}}-name" name="confirm_repo_name" required maxlength="200">
+				</div>
+			{{end}}
+			{{template "base/modal_actions_confirm" (dict "ModalButtonDangerText" (ctx.Locale.Tr (print "slithub.visibility.make_" .Level)))}}
+		</form>
+	</div>
+</div>
+{{end}}
+{{end}}

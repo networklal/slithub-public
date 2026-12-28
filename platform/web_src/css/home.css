@@ -1,0 +1,160 @@
+.home .logo {
+  max-width: 220px;
+}
+
+@media (max-width: 767.98px) {
+  .home .hero h1 {
+    font-size: 3.5em;
+  }
+  .home .hero h2 {
+    font-size: 2em;
+  }
+}
+
+@media (min-width: 768px) {
+  .home .hero h1 {
+    font-size: 5.5em;
+  }
+  .home .hero h2 {
+    font-size: 3em;
+  }
+}
+
+.home .hero .svg {
+  color: var(--color-logo);
+  height: 40px;
+  width: 50px;
+  vertical-align: bottom;
+}
+
+.home .hero.header {
+  font-size: 20px;
+}
+
+.home p.large {
+  font-size: 16px;
+}
+
+.home .stackable {
+  padding-top: 30px;
+}
+
+.home a {
+  color: var(--color-logo);
+}
+
+.page-footer {
+  display: flex;
+  justify-content: space-between;
+  background-color: var(--color-footer);
+  border-top: 1px solid var(--color-secondary);
+  padding: 8px 20px;
+}
+
+.page-footer .left-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+}
+
+.page-footer .right-links {
+  min-width: 180px; /* make sure the menu dropdown doesn't overflow horizontally when language name is short */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+}
+
+.page-footer .right-links > a {
+  border-left: 1px solid var(--color-secondary-dark-1);
+  padding-left: 1em;
+}
+
+/* the theme item is also used for the menu's "default text" display */
+.page-footer .ui.dropdown .theme-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+/* Fomantic UI dropdown "remote items by API" can't change parent "item" element,
+so we use "theme-menu-item" in the "item" and add tooltip to the inner one.
+Then the inner one needs to get padding and parent "item" padding needs to be removed */
+.page-footer .menu.theme-menu > .item {
+  padding: 0 !important;
+}
+
+.page-footer .menu.theme-menu > .item > .theme-menu-item {
+  padding: 11px 16px;
+}
+
+.page-footer .ui.dropdown .menu.language-menu,
+.page-footer .ui.dropdown .menu.theme-menu {
+  max-height: min(500px, calc(100vh - 60px));
+  overflow-y: auto;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 880px) {
+  .page-footer {
+    flex-direction: column;
+    gap: 0.5em;
+  }
+}
+/* sign-in and administration: skip link, contrast and heading sizes (contract X17e); slithub: BR-IAM-03-023 */
+.slithub-skip-link { /* slithub: BR-IAM-03-023 */
+  position: absolute; /* slithub: BR-IAM-03-023 */
+  left: -999em; /* slithub: BR-IAM-03-023 */
+  color: var(--color-text); /* slithub: BR-IAM-03-023 */
+} /* slithub: BR-IAM-03-023 */
+.slithub-skip-link:focus { /* slithub: BR-IAM-03-023 */
+  left: 8px; /* slithub: BR-IAM-03-023 */
+  top: 8px; /* slithub: BR-IAM-03-023 */
+  z-index: 1000; /* slithub: BR-IAM-03-023 */
+  min-height: 24px; /* slithub: BR-IAM-03-023 */
+  padding: 6px 12px; /* slithub: BR-IAM-03-023 */
+  border-radius: 4px; /* slithub: BR-IAM-03-023 */
+  background: var(--color-body); /* slithub: BR-IAM-03-023 */
+  color: var(--color-text); /* slithub: BR-IAM-03-023 */
+  outline: 2px solid var(--color-primary); /* slithub: BR-IAM-03-023 */
+} /* slithub: BR-IAM-03-023 */
+.page-content.user.signin .ui.primary.button { /* slithub: BR-IAM-03-023 */
+  background: var(--color-primary-hover); /* slithub: NFR-030 */
+} /* slithub: BR-IAM-03-023 */
+.page-content.user.signin .ui.primary.button:hover, /* slithub: BR-IAM-03-023 */
+.page-content.user.signin .ui.primary.button:active { /* slithub: BR-IAM-03-023 */
+  background: var(--color-primary-active); /* slithub: NFR-030 */
+} /* slithub: BR-IAM-03-023 */
+.page-content.user.signin .ui.primary.button:focus-visible { /* slithub: BR-IAM-03-023 */
+  outline-offset: 2px; /* slithub: BR-IAM-03-023 */
+} /* slithub: BR-IAM-03-023 */
+.page-content.user.signin a[href$="/user/forgot_password"], /* slithub: BR-IAM-03-023 */
+.page-content.user.signin a[href$="/user/forgot_password"]:hover, /* slithub: BR-IAM-03-023 */
+.page-content.user.signin button.signin-passkey, /* slithub: BR-IAM-03-023 */
+.page-content.user.signin button.signin-passkey:hover { /* slithub: BR-IAM-03-023 */
+  color: color-mix(in srgb, var(--color-primary) 75%, var(--color-text)); /* slithub: BR-IAM-03-023 */
+} /* slithub: BR-IAM-03-023 */
+.page-footer a, /* slithub: BR-IAM-03-023 */
+.page-footer a:hover { /* slithub: BR-IAM-03-023 */
+  color: color-mix(in srgb, var(--color-primary) 75%, var(--color-text)); /* slithub: BR-IAM-03-023 */
+} /* slithub: BR-IAM-03-023 */
+/* the passkey control is a native button that keeps the look of a link (A-234); slithub: BR-IAM-03-023 */
+.page-content.user.signin button.signin-passkey { /* slithub: BR-IAM-03-023 */
+  min-height: 24px; /* slithub: BR-IAM-03-023 */
+  padding: 0; /* slithub: BR-IAM-03-023 */
+  border: 0; /* slithub: BR-IAM-03-023 */
+  background: none; /* slithub: BR-IAM-03-023 */
+  font: inherit; /* slithub: BR-IAM-03-023 */
+} /* slithub: BR-IAM-03-023 */
+.page-content.user.signin button.signin-passkey:hover { /* slithub: BR-IAM-03-023 */
+  text-decoration-line: underline; /* slithub: BR-IAM-03-023 */
+} /* slithub: BR-IAM-03-023 */
+.ui.header.slithub-size-h4 { /* slithub: BR-IAM-03-023 */
+  font-size: 1.07142857rem; /* slithub: BR-IAM-03-023 */
+} /* slithub: BR-IAM-03-023 */
+.ui.header.slithub-size-h5 { /* slithub: BR-IAM-03-023 */
+  font-size: 1rem; /* slithub: BR-IAM-03-023 */
+} /* slithub: BR-IAM-03-023 */

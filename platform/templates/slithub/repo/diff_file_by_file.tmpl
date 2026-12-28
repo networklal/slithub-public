@@ -1,0 +1,3 @@
+{{/* slithub: BR-CR-02-005 one file at a time toggle of the diff toolbar */}}
+<a class="ui tiny basic button slithub-file-by-file" href="?file-by-file={{if .SlithubFileByFile}}false{{else}}true{{end}}&style={{if .IsSplitStyle}}split{{else}}unified{{end}}&whitespace={{.WhitespaceBehavior}}{{if .Issue.Index}}&show-outdated={{.ShowOutdatedComments}}{{end}}">{{if .SlithubFileByFile}}{{ctx.Locale.Tr "slithub.diff.all_files"}}{{else}}{{ctx.Locale.Tr "slithub.diff.file_by_file"}}{{end}}</a>
+<span id="slithub-file-by-file" data-on="{{if .SlithubFileByFile}}true{{else}}false{{end}}" class="tw-hidden"></span>

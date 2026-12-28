@@ -1,0 +1,38 @@
+{{with .Row}}
+<tr>
+	<td colspan="4" class="tw-break-anywhere">
+		<p>{{ctx.Locale.Tr "slithub.mirror.public_key"}}: <code class="slithub-mirror-pubkey">{{.PublicKey}}</code></p>
+		<p>
+			{{ctx.Locale.Tr "slithub.mirror.fingerprint"}}:
+			{{if .Fingerprint}}
+				<code class="slithub-mirror-fingerprint">{{.Fingerprint}}</code>
+				<span class="ui label">{{if eq .Source "manual"}}{{ctx.Locale.Tr "slithub.mirror.state_manual"}}{{else if .AcceptedUnix}}{{ctx.Locale.Tr "slithub.mirror.state_accepted"}}{{else}}{{ctx.Locale.Tr "slithub.mirror.state_not_accepted"}}{{end}}</span>
+			{{else}}
+				{{ctx.Locale.Tr "slithub.mirror.not_detected"}}
+			{{end}}
+		</p>
+		{{if and .Fingerprint (not .AcceptedUnix)}}
+			<form method="post" class="tw-inline-block">
+				<input type="hidden" name="action" value="slithub-mirror-hostkey-accept">
+				<input type="hidden" name="push_mirror_id" value="{{.PushMirrorID}}">
+				<input type="hidden" name="fingerprint" value="{{.Fingerprint}}">
+				<button type="submit" class="ui primary tiny button">{{ctx.Locale.Tr "slithub.mirror.accept"}}</button>
+			</form>
+		{{end}}
+		<form method="post" class="tw-inline-block">
+			<input type="hidden" name="action" value="slithub-mirror-hostkey-detect">
+			<input type="hidden" name="push_mirror_id" value="{{.PushMirrorID}}">
+			<button type="submit" class="ui tiny button">{{ctx.Locale.Tr "slithub.mirror.detect"}}</button>
+		</form>
+		<form method="post" class="ui form tw-mt-2">
+			<input type="hidden" name="action" value="slithub-mirror-hostkey-manual">
+			<input type="hidden" name="push_mirror_id" value="{{.PushMirrorID}}">
+			<div class="field">
+				<label for="slithub_host_key_{{.PushMirrorID}}">{{ctx.Locale.Tr "slithub.mirror.manual_label"}}</label>
+				<input id="slithub_host_key_{{.PushMirrorID}}" name="slithub_host_key" required maxlength="8192">
+			</div>
+			<button type="submit" class="ui tiny button">{{ctx.Locale.Tr "slithub.mirror.manual_save"}}</button>
+		</form>
+	</td>
+</tr>
+{{end}}

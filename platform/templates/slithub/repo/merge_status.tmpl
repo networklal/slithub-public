@@ -1,0 +1,7 @@
+{{/* slithub: BR-CR-02-001 merge status word of the change request page header; the reasons stay in the merge area */}}
+<div class="ui label slithub-merge-status {{if eq .State "ready"}}green{{else if eq .State "checking"}}grey{{else}}red{{end}}">
+	{{if eq .State "ready"}}{{ctx.Locale.Tr "slithub.pull.merge_ready"}}
+	{{else if eq .State "blocked"}}{{ctx.Locale.Tr "slithub.pull.merge_blocked"}}
+	{{else if eq .State "conflict"}}{{ctx.Locale.Tr "slithub.pull.merge_conflict"}}
+	{{else}}{{ctx.Locale.Tr "slithub.pull.merge_checking"}}{{end}}
+</div>

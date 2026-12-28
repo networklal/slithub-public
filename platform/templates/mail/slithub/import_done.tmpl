@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head>
+	{{template "mail/base/head" (.locale.Tr (Iif .Failed "slithub.mail.import_failed" "slithub.mail.import_finished") .Name)}}
+</head>
+<body>
+	<p>{{.locale.Tr "mail.hi_user_x" (.DisplayName|DotEscape)}}</p>
+	<p>{{.locale.Tr (Iif .Failed "slithub.mail.import_failed" "slithub.mail.import_finished") .Name}}</p>
+	{{if .Message}}<p>{{.Message}}</p>{{end}}
+	<p><a href="{{.Link}}">{{.Link}}</a></p>
+
+	{{template "mail/base/footer"}}
+</body>
+</html>

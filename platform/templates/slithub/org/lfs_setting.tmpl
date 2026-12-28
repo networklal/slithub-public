@@ -1,0 +1,16 @@
+{{with .SlithubLFS}}
+<div class="field">
+	{{if not .Locked}}<input type="hidden" name="slithub_lfs_form" value="1">{{end}}
+	<div class="ui checkbox">
+		<input type="checkbox" name="slithub_lfs_enabled" {{if .Checked}}checked{{end}} {{if .Locked}}disabled{{end}}>
+		<label>{{ctx.Locale.Tr "slithub.lfs.org_enable"}}</label>
+	</div>
+</div>
+<div class="field">
+	<div class="ui checkbox">
+		<input type="checkbox" name="slithub_lfs_enforce" {{if .Enforced}}checked{{end}} {{if .Locked}}disabled{{end}}>
+		<label>{{ctx.Locale.Tr "slithub.lfs.enforce"}}</label>
+	</div>
+	{{if .Locked}}<p class="help">{{ctx.Locale.Tr "slithub.lfs.locked_group"}}</p>{{end}}
+</div>
+{{end}}

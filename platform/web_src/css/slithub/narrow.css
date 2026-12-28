@@ -1,0 +1,78 @@
+/* slithub narrow-screen rules (contract X16c 4.2, 4.6, 4.11); 767.98px mirrors flexcontainer.css */
+.slithub-section-picker {
+  display: none !important;
+}
+
+.slithub-audit-more {
+  display: none;
+}
+
+/* long values wrap so a message never widens the page (BR-GOV-02-003 X16g, RX-16) */
+#slithub-audit-range-error,
+#slithub-transfer-state,
+#slithub-oidc-discovery-error,
+#slithub-own-apps {
+  overflow-wrap: anywhere;
+}
+
+/* BR-GOV-02-003 X16g (A-363): the From and To label never collapses; the date field sizes to its content and stays inside the card */
+.ui.form .ui.input:has(> input[type="date"]) {
+  max-width: 100%;
+}
+.ui.form .ui.input:has(> input[type="date"]) > label {
+  flex-shrink: 0;
+}
+.ui.form .ui.input > input[type="date"] {
+  width: auto;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+@media (max-width: 767.98px) {
+  /* BR-GOV-02-003 X16g: at 390 each date field takes a line of its own rather than shrinking to a sliver */
+  .ui.form .ui.input:has(> input[type="date"]) {
+    flex: 1 1 11rem;
+    min-width: 0;
+  }
+  .slithub-section-picker {
+    display: flex !important;
+    order: -1;
+  }
+  .slithub-section-picker ~ .flex-container-nav:not(.slithub-nav-open) {
+    display: none;
+  }
+  .ui.segment.choose.branch .ui.dropdown.select-branch > .menu {
+    position: static;
+    max-width: 100%;
+  }
+  .slithub-audit-table thead {
+    display: none;
+  }
+  .slithub-audit-table tr,
+  .slithub-audit-table td {
+    display: block;
+  }
+  .slithub-audit-table td:nth-child(4),
+  .slithub-audit-table td:nth-child(5),
+  .slithub-audit-table td:nth-child(6) {
+    display: none;
+  }
+  .slithub-audit-table td.slithub-audit-more {
+    display: block;
+  }
+}
+
+/* operations documentation and self check sizing (BR-ADMIN-04-009): stacked cells carry their column name */
+@media (max-width: 767.98px) {
+  .ui.table.slithub-stack-table > thead {
+    position: absolute;
+    width: 1px !important;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .slithub-stack-table > tbody > tr > [data-label]::before {
+    content: attr(data-label) ": ";
+    font-weight: var(--font-weight-semibold);
+  }
+}

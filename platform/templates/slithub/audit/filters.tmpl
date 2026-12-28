@@ -1,0 +1,19 @@
+{{if eq .SlithubAuditView "instance"}}
+<div class="ui small input">
+	<input type="text" name="group" value="{{.SlithubAuditGroup}}" placeholder="{{ctx.Locale.Tr "slithub.audit.filter_group"}}" aria-label="{{ctx.Locale.Tr "slithub.audit.filter_group"}}">
+</div>
+<div class="ui small input">
+	<input type="text" name="repo" value="{{.SlithubAuditRepo}}" placeholder="{{ctx.Locale.Tr "slithub.audit.filter_repo"}}" aria-label="{{ctx.Locale.Tr "slithub.audit.filter_repo"}}">
+</div>
+{{end}}
+{{if .SlithubAuditView}}
+<div class="ui small input tw-items-center tw-gap-1">
+	<label for="slithub-audit-since">{{ctx.Locale.Tr "slithub.audit.filter_since"}}</label>
+	<input type="date" id="slithub-audit-since" name="since" value="{{.SlithubAuditSince}}">
+</div>
+<div class="ui small input tw-items-center tw-gap-1">
+	<label for="slithub-audit-until">{{ctx.Locale.Tr "slithub.audit.filter_until"}}</label>
+	<input type="date" id="slithub-audit-until" name="until" value="{{.SlithubAuditUntil}}"{{if .SlithubAuditRangeError}} aria-invalid="true" aria-describedby="slithub-audit-range-error"{{end}}>
+</div>
+{{with .SlithubAuditRangeError}}<div id="slithub-audit-range-error" class="help tw-text-red tw-w-full">{{.}}</div>{{end}}
+{{end}}

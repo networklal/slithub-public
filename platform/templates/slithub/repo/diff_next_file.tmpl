@@ -1,0 +1,2 @@
+{{/* slithub: BR-CR-02-005 next file link of the one-file mode */}}
+<a class="ui basic tiny button slithub-next-file" href="?file-by-file=true&skip-to={{QueryEscape .Diff.End}}&style={{if .IsSplitStyle}}split{{else}}unified{{end}}&whitespace={{.WhitespaceBehavior}}{{if .Issue.Index}}&show-outdated={{.ShowOutdatedComments}}{{end}}">{{ctx.Locale.Tr "slithub.diff.next_file"}}</a>

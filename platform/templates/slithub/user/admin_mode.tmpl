@@ -1,0 +1,27 @@
+{{template "user/settings/layout_head" (dict "pageClass" "user settings admin-mode")}}
+	<div class="user-setting-content">
+		<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.adminmode.title"}}</h4>
+		<div class="ui attached segment">
+			<form class="ui form" action="{{AppSubUrl}}/user/settings/admin_mode" method="post">
+				<div class="inline field">
+					<div class="ui checkbox">
+						<input id="slithub_admin_mode" name="enabled" type="checkbox" {{if .SlithubAdminModeEnabled}}checked{{end}}>
+						<label for="slithub_admin_mode">{{ctx.Locale.Tr "slithub.adminmode.enabled"}}</label>
+					</div>
+					<p class="help">{{ctx.Locale.Tr "slithub.adminmode.help"}}</p>
+				</div>
+				<div class="field">
+					<button class="ui primary button">{{ctx.Locale.Tr "slithub.adminmode.save"}}</button>
+				</div>
+			</form>
+			{{if .SlithubAdminModeEnabled}}
+			<div class="divider"></div>
+			{{if .SlithubAdminSessionEnd}}
+			<p>{{ctx.Locale.Tr "slithub.adminmode.session_open" (DateUtils.AbsoluteShort .SlithubAdminSessionEnd)}}</p>
+			{{else}}
+			<p>{{ctx.Locale.Tr "slithub.adminmode.session_closed"}} <a href="{{AppSubUrl}}/user/reauth?redirect_to={{AppSubUrl}}/-/admin">{{ctx.Locale.Tr "slithub.adminmode.enter"}}</a></p>
+			{{end}}
+			{{end}}
+		</div>
+	</div>
+{{template "user/settings/layout_footer" .}}

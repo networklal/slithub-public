@@ -1,0 +1,24 @@
+<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.identity.settings_title"}}</h4>
+<div class="ui attached segment">
+	<form class="ui form ignore-dirty" method="post" action="{{AppSubUrl}}/-/admin/config/settings/identity">
+		<div class="field">
+			<label for="slithub-user-cap">{{ctx.Locale.Tr "slithub.identity.user_cap"}}</label>
+			<input id="slithub-user-cap" name="user_cap" type="number" min="0" value="{{if .SlithubIdentity.UserCap}}{{.SlithubIdentity.UserCap}}{{end}}">
+		</div>
+		<div class="field">
+			<input id="slithub-remember-me" name="remember_me" type="checkbox" {{if .SlithubIdentity.RememberMe}}checked{{end}}>
+			<label for="slithub-remember-me">{{ctx.Locale.Tr "slithub.identity.remember_me"}}</label>
+		</div>
+		<div class="field">
+			<input id="slithub-git-twofactor" name="git_twofactor_required" type="checkbox" {{if .SlithubIdentity.GitTwofactor}}checked{{end}}>
+			<label for="slithub-git-twofactor">{{ctx.Locale.Tr "slithub.identity.git_twofactor_required"}}</label>
+		</div>
+		<div class="field">
+			<label for="slithub-git-minutes">{{ctx.Locale.Tr "slithub.identity.git_session_minutes"}}</label>
+			<input id="slithub-git-minutes" name="git_session_minutes" type="number" min="1" value="{{.SlithubIdentity.GitTwofactorMinutes}}">
+		</div>
+		<div class="field">
+			<button type="submit" class="ui primary button">{{ctx.Locale.Tr "slithub.identity.save"}}</button>
+		</div>
+	</form>
+</div>

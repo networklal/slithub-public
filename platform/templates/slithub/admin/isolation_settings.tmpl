@@ -1,0 +1,26 @@
+<div id="slithub-isolation">
+<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.isolation.title"}}</h4>
+<div class="ui attached segment">
+	<form class="ui form ignore-dirty" method="post" action="{{AppSubUrl}}/-/admin/config/settings/isolation">
+		<div class="field">
+			<input id="slithub-isolation-on" name="on" type="checkbox" {{if .SlithubIsolationOn}}checked{{end}}>
+			<label for="slithub-isolation-on">{{ctx.Locale.Tr "slithub.isolation.label"}}</label>
+			<p class="help">{{if .SlithubContentBase}}{{ctx.Locale.Tr "slithub.isolation.host" .SlithubContentBase}}{{else}}{{ctx.Locale.Tr "slithub.isolation.host_unset"}}{{end}}</p>
+			<p class="help">{{ctx.Locale.Tr "slithub.isolation.recommended"}}</p>
+			<p class="help">{{if .SlithubRegistryBase}}{{ctx.Locale.Tr "slithub.isolation.registry" .SlithubRegistryBase}}{{else}}{{ctx.Locale.Tr "slithub.isolation.registry_none"}}{{end}}</p>
+			{{with .SlithubCargo}}
+				<p class="help">{{ctx.Locale.Tr "slithub.isolation.cargo_done" .Updated}} {{DateUtils.TimeSince .At}}</p>
+				{{if .FailedCount}}
+					<div class="ui warning message tw-block">
+						<p>{{ctx.Locale.Tr "slithub.isolation.cargo_failed" .FailedCount}} <a href="{{AppSubUrl}}/-/admin/monitor/cron">{{ctx.Locale.Tr "admin.monitor.cron"}}</a></p>
+						<ul>{{range .Failed}}<li>{{.}}</li>{{end}}</ul>
+					</div>
+				{{end}}
+			{{end}}
+		</div>
+		<div class="field">
+			<button type="submit" class="ui primary button">{{ctx.Locale.Tr "save"}}</button>
+		</div>
+	</form>
+</div>
+</div>

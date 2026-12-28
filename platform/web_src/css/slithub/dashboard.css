@@ -1,0 +1,56 @@
+/* slithub: BR-REPO-04-001, BR-REPO-04-008: the dashboard filter menus and the README outline (contract W18-REPO0407). */
+.slithub-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 8px;
+}
+
+.slithub-filters select {
+  width: auto !important;
+  max-width: 100%;
+  min-height: 30px;
+}
+
+.slithub-menu {
+  position: relative;
+}
+
+.slithub-menu [role="menu"] {
+  position: absolute;
+  z-index: 20;
+  top: 100%;
+  left: 0;
+  min-width: 160px;
+  background: var(--color-menu);
+  border: 1px solid var(--color-secondary);
+  border-radius: var(--border-radius);
+  box-shadow: 0 4px 12px var(--color-shadow);
+}
+
+.slithub-menu [role="menuitem"] {
+  display: block;
+  width: 100%;
+  padding: 8px 12px;
+  text-align: left;
+  color: var(--color-text);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.slithub-menu [role="menuitem"]:hover,
+.slithub-menu [role="menuitem"]:focus-visible {
+  background: var(--color-hover);
+}
+
+.slithub-readme-outline ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.slithub-readme-outline .slithub-outline-2 { padding-left: 1em; }
+.slithub-readme-outline .slithub-outline-3 { padding-left: 2em; }
+.slithub-readme-outline .slithub-outline-4 { padding-left: 3em; }
+.slithub-readme-outline .slithub-outline-5 { padding-left: 4em; }
+.slithub-readme-outline .slithub-outline-6 { padding-left: 5em; }

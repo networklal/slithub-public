@@ -1,0 +1,8 @@
+{{/* slithub: BR-CR-04-005 override entry of a merged change request (contract W18-CR04a D3) */}}
+<div class="timeline-item event slithub-merge-override">
+	<span class="badge">{{svg "octicon-shield"}}</span>
+	<span class="text"><strong>{{ctx.Locale.Tr "slithub.approval.override_added"}}</strong>: {{ctx.Locale.Tr "slithub.approval.override_text" (HTMLFormat `<a href="%s">%s</a>` .Doer.HomeLink .Doer.Name)}}</span>
+	<ul>
+		{{range .Reasons}}<li>{{ctx.Locale.Tr .}}</li>{{end}}
+	</ul>
+</div>

@@ -1,0 +1,8 @@
+{{/* slithub: BR-CR-04-013 approve and revoke on the change request page (contract W18-CR04a D10) */}}
+{{$a := $.SlithubApprovalActions}}
+<form class="ui form form-fetch-action slithub-approval-actions" method="post" action="{{$.Issue.Link}}/files/reviews/submit">
+	{{$.CsrfTokenHtml}}
+	<input type="hidden" name="commit_id" value="{{$a.HeadCommitID}}">
+	{{if $a.Approve}}<button class="ui primary tiny button" name="type" value="approve">{{if $a.ApproveAdditionally}}{{ctx.Locale.Tr "slithub.approval.approve_additionally"}}{{else}}{{ctx.Locale.Tr "slithub.approval.approve"}}{{end}}</button>{{end}}
+	{{if $a.Revoke}}<button class="ui tiny basic button" name="type" value="revoke">{{ctx.Locale.Tr "slithub.approval.revoke"}}</button>{{end}}
+</form>

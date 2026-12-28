@@ -1,0 +1,3 @@
+{{if .SlithubLdapSources}}
+<p class="help">{{ctx.Locale.Tr "slithub.directory.ldap_sources" (StringUtils.Join .SlithubLdapSources ", ")}}</p>
+{{end}}

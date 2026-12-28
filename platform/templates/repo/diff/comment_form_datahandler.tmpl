@@ -1,0 +1,7 @@
+{{if $.comment}}
+	{{template "repo/diff/comment_form" dict "root" $.root "hidden" $.hidden "reply" $.reply "Line" $.comment.UnsignedLine "File" $.comment.TreePath "Side" $.comment.DiffSide "HasComments" true "SlithubResolved" $.comment.IsResolved "SlithubResolveOption" (and $.root.CanMarkConversation $.comment.Review (ne $.comment.Review.Type 0))}}{{/* slithub: BR-CR-03-010 */}}
+{{else if $.root}}
+	{{template "repo/diff/comment_form" $}}
+{{else}}
+	{{template "repo/diff/comment_form" dict "root" $}}
+{{end}}

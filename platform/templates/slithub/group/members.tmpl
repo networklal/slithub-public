@@ -1,0 +1,53 @@
+{{template "base/head" .}}
+<div role="main" class="page-content organization members">
+	<div class="ui container">
+		{{template "base/alert" .}}
+		{{template "slithub/company_links" (dict "Links" (SlithubCompanyLinks "org" .Org.ID) "Label" "slithub.company_links.group")}}{{/* slithub: BR-PLANS-01-014 */}}
+		<h3 class="ui top attached header">{{ctx.Locale.Tr "slithub.members.title"}}</h3>
+		<div class="ui attached segment">
+			{{if .SlithubCanAddMember}}
+			<form class="ui form" action="{{.SlithubMembersLink}}" method="post">
+				{{.CsrfTokenHtml}}
+				<div class="inline fields">
+					<div class="field">
+						<label for="slithub-member-user">{{ctx.Locale.Tr "slithub.members.user_name"}}</label>
+						<input id="slithub-member-user" name="user_name" required>
+					</div>
+					<div class="field">
+						<label for="slithub-member-role">{{ctx.Locale.Tr "slithub.members.role"}}</label>
+						<select id="slithub-member-role" name="role">
+							<option value="member">{{ctx.Locale.Tr "slithub.members.role_member"}}</option>
+							<option value="owner">{{ctx.Locale.Tr "slithub.members.role_owner"}}</option>
+						</select>
+					</div>
+					<div class="field">
+						<button class="ui primary button">{{ctx.Locale.Tr "slithub.members.add"}}</button>
+					</div>
+				</div>
+			</form>
+			{{end}}
+			<table class="ui table" id="slithub-group-members">
+				<thead>
+					<tr>
+						<th>{{ctx.Locale.Tr "slithub.members.user"}}</th>
+						<th>{{ctx.Locale.Tr "slithub.members.role"}}</th>
+						<th>{{ctx.Locale.Tr "slithub.members.source"}}</th>
+					</tr>
+				</thead>
+				<tbody>
+					{{range .SlithubMemberships}}
+					<tr>
+						<td><a href="{{AppSubUrl}}/{{PathEscape .User.UserName}}">{{.User.UserName}}</a></td>
+						<td>{{if or (eq .Source "shared") (eq .Source "inherited_shared")}}{{ctx.Locale.Tr (printf "slithub.role.%s" .Role)}}{{else}}{{ctx.Locale.Tr (printf "slithub.members.role_%s" .Role)}}{{end}}</td>
+						<td>{{if eq .Source "direct"}}{{ctx.Locale.Tr "slithub.members.source_direct"}}{{else if and (ne .Source "inherited") (not .SourceGroup)}}{{ctx.Locale.Tr (printf "slithub.members.source_%s" .Source) (ctx.Locale.Tr "slithub.share.private_group")}}{{else}}{{ctx.Locale.Tr (printf "slithub.members.source_%s" .Source) .SourceGroup}}{{end}}</td>
+					</tr>
+					{{else}}
+					<tr><td colspan="3">{{ctx.Locale.Tr "slithub.members.none"}}</td></tr>
+					{{end}}
+				</tbody>
+			</table>
+			{{template "base/paginate" .}}
+		</div>
+	</div>
+</div>
+{{template "base/footer" .}}

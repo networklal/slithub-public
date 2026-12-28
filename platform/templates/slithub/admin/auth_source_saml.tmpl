@@ -1,0 +1,28 @@
+{{/* slithub: BR-IAM-03-001 SAML source fields of the admin form (contract S19 D4, 001 #1); the SP key and certificate are never rendered */}}
+{{$sso := .saml_sso_url}}{{$cert := .saml_certificate}}{{$entity := .saml_idp_entity_id}}{{$meta := .saml_metadata_xml}}{{$enc := .saml_require_encrypted_assertions}}
+{{if .Source}}{{$cfg := .Source.Cfg}}{{$sso = $cfg.SSOURL}}{{$cert = $cfg.CertificatePEM}}{{$entity = $cfg.IdPEntityID}}{{$meta = $cfg.IdPMetadataXML}}{{$enc = $cfg.RequireEncryptedAssertions}}{{end}}
+<div class="saml {{if and (not .Source) (not (eq .type 64))}}tw-hidden{{end}}">
+	<div class="inline field">
+		<label for="saml_sso_url">{{ctx.Locale.Tr "slithub.saml.sso_url"}}</label>
+		<input id="saml_sso_url" name="saml_sso_url" value="{{$sso}}">
+	</div>
+	<div class="field">
+		<label for="saml_certificate">{{ctx.Locale.Tr "slithub.saml.certificate"}}</label>
+		<textarea id="saml_certificate" name="saml_certificate" rows="6">{{$cert}}</textarea>
+	</div>
+	<div class="inline field">
+		<label for="saml_idp_entity_id">{{ctx.Locale.Tr "slithub.saml.idp_entity_id"}}</label>
+		<input id="saml_idp_entity_id" name="saml_idp_entity_id" value="{{$entity}}">
+	</div>
+	<div class="field">
+		<label for="saml_metadata_xml">{{ctx.Locale.Tr "slithub.saml.metadata_xml"}}</label>
+		<textarea id="saml_metadata_xml" name="saml_metadata_xml" rows="6">{{$meta}}</textarea>
+	</div>
+	<div class="inline field">
+		<div class="ui checkbox">
+			<label for="saml_require_encrypted_assertions"><strong>{{ctx.Locale.Tr "slithub.saml.require_encrypted"}}</strong></label>
+			<input id="saml_require_encrypted_assertions" name="saml_require_encrypted_assertions" type="checkbox" {{if $enc}}checked{{end}}>
+		</div>
+	</div>
+	{{template "slithub/saml/setup_guides" (dict)}}
+</div>

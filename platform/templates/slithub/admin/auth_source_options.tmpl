@@ -1,0 +1,25 @@
+{{/* slithub: BR-IAM-02-033 per-source sign-in switch and BR-IAM-02-026 auto-registration list (contract S17) */}}
+<div class="inline field">
+	<div class="ui checkbox">
+		<label><strong>{{ctx.Locale.Tr "slithub.directory.signin_enabled"}}</strong></label>
+		<input name="slithub_signin_enabled" type="checkbox" {{if or (not .SlithubSourceOptions) .SlithubSourceOptions.SigninEnabled}}checked{{end}}>
+	</div>
+	<p class="help">{{ctx.Locale.Tr "slithub.directory.signin_enabled_help"}}</p>
+</div>
+{{if .Source}}
+	{{if or .Source.IsOAuth2 .Source.IsSAML}}
+	<div class="inline field">
+		<div class="ui checkbox">
+			<label><strong>{{ctx.Locale.Tr "slithub.directory.auto_register"}}</strong></label>
+			<input name="slithub_auto_register" type="checkbox" {{if and .SlithubSourceOptions .SlithubSourceOptions.AutoRegister}}checked{{end}}>
+		</div>
+	</div>
+	{{end}}
+{{else}}
+	<div class="oauth2 saml inline field {{if not (or (eq .type 6) (eq .type 64))}}tw-hidden{{end}}">
+		<div class="ui checkbox">
+			<label><strong>{{ctx.Locale.Tr "slithub.directory.auto_register"}}</strong></label>
+			<input name="slithub_auto_register" type="checkbox" {{if and .SlithubSourceOptions .SlithubSourceOptions.AutoRegister}}checked{{end}}>
+		</div>
+	</div>
+{{end}}

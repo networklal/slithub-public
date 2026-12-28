@@ -1,0 +1,34 @@
+{{/* slithub: BR-REPO-06-005 the repository push-rules page (contract W18-REPO06a D5) */}}
+{{template "repo/settings/layout_head" (dict "pageClass" "repository settings")}}
+	<div class="repo-setting-content">
+		<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.push_rule.title"}}</h4>
+		<div class="ui attached segment">
+			{{if .SlithubPushRulesManagedBy}}
+				<p class="text grey">{{ctx.Locale.Tr "slithub.push_rule.managed" .SlithubPushRulesManagedBy}}</p>
+			{{end}}
+			<form class="ui form" method="post" action="{{.RepoLink}}/settings/push_rules">
+				{{.CsrfTokenHtml}}
+				{{range .SlithubPushRules}}
+					{{if .Switch}}
+						<div class="inline field">
+							<div class="ui checkbox">
+								<input id="push-rule-{{.Key}}" name="{{.Key}}" type="checkbox" {{if .On}}checked{{end}} {{if .Disabled}}disabled{{end}}>
+								<label for="push-rule-{{.Key}}">{{ctx.Locale.Tr .Label}}</label>
+							</div>
+							{{if .LockedBy}}<span class="text grey">{{ctx.Locale.Tr "slithub.push_rule.locked" .LockedBy}}</span>{{end}}
+						</div>
+					{{else}}
+						<div class="field">
+							<label for="push-rule-{{.Key}}">{{ctx.Locale.Tr .Label}}</label>
+							<input id="push-rule-{{.Key}}" name="{{.Key}}" type="text" value="{{.Text}}" {{if .Disabled}}disabled{{end}}>
+							{{if .LockedBy}}<span class="text grey">{{ctx.Locale.Tr "slithub.push_rule.locked" .LockedBy}}</span>{{end}}
+						</div>
+					{{end}}
+				{{end}}
+				{{if not .SlithubPushRulesManagedBy}}
+					<button class="ui primary button">{{ctx.Locale.Tr "slithub.push_rule.save"}}</button>
+				{{end}}
+			</form>
+		</div>
+	</div>
+{{template "repo/settings/layout_footer" .}}

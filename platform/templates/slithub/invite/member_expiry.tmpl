@@ -1,0 +1,2 @@
+{{/* slithub: BR-ORG-02-005 access expiry date of a member or an invitation; dict Expiry (map of ID to date) and ID */}}
+{{if .Expiry}}{{$d := index .Expiry .ID}}{{if $d}}<span class="tw-text-text-light tw-ml-2">{{ctx.Locale.Tr "slithub.invite.expires_on" $d}}</span>{{end}}{{end}}

@@ -1,0 +1,18 @@
+{{/* slithub: BR-SEARCH-04-027 repository filter and sort label of the to-do list; outside #notification_div, because the page replaces that element after every connect (contract W18-SEARCH0405 4.4) */}}
+<div class="page-content user">
+	<div class="ui container">
+	<div class="flex-text-block tw-flex-wrap tw-mb-2">
+		<form id="slithub-todo-filter" method="get" action="{{AppSubUrl}}/notifications" class="flex-text-block">
+			<input type="hidden" name="type" value="{{if eq .PageType "read"}}read{{else}}unread{{end}}">
+			<select name="repo" aria-label="{{ctx.Locale.Tr "slithub.todo.filter_repo"}}">
+				<option value="">{{ctx.Locale.Tr "slithub.todo.all_repos"}}</option>
+				{{range .SlithubTodoRepos}}
+					<option value="{{.}}"{{if eq . $.SlithubTodoRepo}} selected{{end}}>{{.}}</option>
+				{{end}}
+			</select>
+			<button type="submit" class="ui mini button">{{ctx.Locale.Tr "slithub.todo.apply_filter"}}</button>
+		</form>
+		<span class="tw-text-text-light-2">{{ctx.Locale.Tr "slithub.todo.sorted"}}</span>
+	</div>
+	</div>
+</div>

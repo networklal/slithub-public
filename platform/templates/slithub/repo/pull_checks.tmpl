@@ -1,0 +1,19 @@
+{{/* slithub: BR-CR-02-001 checks view of a change request: the statuses of its head commit */}}
+{{template "base/head" .}}
+<div role="main" aria-label="{{.Title}}" class="page-content repository view issue pull checks">
+	{{template "repo/header" .}}
+	<div class="ui container">
+		{{template "repo/issue/view_title" .}}
+		{{template "repo/pulls/tab_menu" .}}
+		<div class="slithub-pull-checks ui segment">
+			{{if .CommitStatuses}}
+				<div class="ui relaxed list commit-status-panel">
+					{{template "repo/pulls/status_items" (dict "CommitStatuses" .CommitStatuses)}}
+				</div>
+			{{else}}
+				{{ctx.Locale.Tr "slithub.pull.checks_empty"}}
+			{{end}}
+		</div>
+	</div>
+</div>
+{{template "base/footer" .}}

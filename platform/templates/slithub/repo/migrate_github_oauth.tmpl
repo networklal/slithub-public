@@ -1,0 +1,12 @@
+{{/* slithub: BR-MIG-01-007 */}}
+{{if .SlithubGithubOAuthHost}}
+<div class="inline field">
+	<label></label>
+	{{if .SlithubGithubOAuthGranted}}
+		<span data-slithub-github-granted>{{ctx.Locale.Tr "slithub.migrate.github_oauth_granted" .SlithubGithubOAuthHost}}</span>
+	{{else}}
+		<a href="{{AppSubUrl}}/repo/migrate/github/authorize?org={{.ContextUser.ID}}">{{ctx.Locale.Tr "slithub.migrate.github_oauth_authorise"}}</a>
+		<span class="help">{{.SlithubGithubOAuthHost}}</span>
+	{{end}}
+</div>
+{{end}}

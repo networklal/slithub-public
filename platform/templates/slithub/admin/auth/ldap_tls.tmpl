@@ -1,0 +1,39 @@
+<div class="has-tls field {{if not .HasTLS}}tw-hidden{{end}}">
+	{{if .Skip}}<div class="ui warning message" data-tls-warning>{{ctx.Locale.Tr "slithub.directory.ldap_tls_validation_off"}}</div>{{end}}
+	<div class="field">
+		<label for="tls_ca_file">{{ctx.Locale.Tr "slithub.directory.ldap_tls_ca_file"}}</label>
+		<input id="tls_ca_file" name="tls_ca_file" value="{{.CAFile}}" placeholder="/etc/slithub-ldaptls/ca.pem">
+	</div>
+	<div class="field">
+		<label for="tls_min_version">{{ctx.Locale.Tr "slithub.directory.ldap_tls_min_version"}}</label>
+		<div class="native-select tw-w-fit">
+			<select id="tls_min_version" name="tls_min_version">
+				<option value="">{{ctx.Locale.Tr "slithub.directory.ldap_tls_version_default"}}</option>
+				<option value="1.2" {{if eq .MinVersion "1.2"}}selected{{end}}>TLS 1.2</option>
+				<option value="1.3" {{if eq .MinVersion "1.3"}}selected{{end}}>TLS 1.3</option>
+			</select>
+		</div>
+	</div>
+	<div class="field">
+		<label for="tls_max_version">{{ctx.Locale.Tr "slithub.directory.ldap_tls_max_version"}}</label>
+		<div class="native-select tw-w-fit">
+			<select id="tls_max_version" name="tls_max_version">
+				<option value="">{{ctx.Locale.Tr "slithub.directory.ldap_tls_version_default"}}</option>
+				<option value="1.2" {{if eq .MaxVersion "1.2"}}selected{{end}}>TLS 1.2</option>
+				<option value="1.3" {{if eq .MaxVersion "1.3"}}selected{{end}}>TLS 1.3</option>
+			</select>
+		</div>
+	</div>
+	<div class="field">
+		<label for="tls_ciphers">{{ctx.Locale.Tr "slithub.directory.ldap_tls_ciphers"}}</label>
+		<input id="tls_ciphers" name="tls_ciphers" value="{{.Ciphers}}" placeholder="TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256">
+	</div>
+	<div class="field">
+		<label for="tls_client_cert_file">{{ctx.Locale.Tr "slithub.directory.ldap_tls_client_cert_file"}}</label>
+		<input id="tls_client_cert_file" name="tls_client_cert_file" value="{{.CertFile}}" placeholder="/etc/slithub-ldaptls/client.pem">
+	</div>
+	<div class="field">
+		<label for="tls_client_key_file">{{ctx.Locale.Tr "slithub.directory.ldap_tls_client_key_file"}}</label>
+		<input id="tls_client_key_file" name="tls_client_key_file" value="{{.KeyFile}}" placeholder="/etc/slithub-ldaptls/client.key">
+	</div>
+</div>

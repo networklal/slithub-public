@@ -1,0 +1,43 @@
+{{/* slithub: BR-IAM-03-018 */}}
+{{with .SlithubSCIM}}
+<h2 class="ui top attached header slithub-size-h4">{{ctx.Locale.Tr "slithub.scim.panel_title"}}</h2>
+<div class="ui attached segment">
+	<p>{{ctx.Locale.Tr "slithub.scim.endpoint"}}: <code>{{.Endpoint}}</code></p>
+	{{if .HasToken}}
+		<p>{{ctx.Locale.Tr "slithub.scim.token_info" .LastEight (DateUtils.AbsoluteShort .ExpiresAt)}}</p>
+	{{else}}
+		<p>{{ctx.Locale.Tr "slithub.scim.no_token"}}</p>
+	{{end}}
+	{{if .NewToken}}
+		<div class="ui info message">
+			<p>{{ctx.Locale.Tr "slithub.scim.new_token"}}</p>
+			<code class="scim-token" data-scim-token>{{.NewToken}}</code>
+		</div>
+	{{end}}
+	<form class="ui form" method="post" action="{{AppSubUrl}}/-/admin/auths/scim/token">
+		{{$.CsrfTokenHtml}}
+		<button class="ui primary button">{{if .HasToken}}{{ctx.Locale.Tr "slithub.scim.regenerate"}}{{else}}{{ctx.Locale.Tr "slithub.scim.generate"}}{{end}}</button>
+	</form>
+	<h3 class="ui header slithub-size-h5">{{ctx.Locale.Tr "slithub.scim.groups"}}</h3>
+	<table class="ui very basic table unstackable">
+		<thead>
+			<tr>
+				<th>{{ctx.Locale.Tr "slithub.scim.group_external"}}</th>
+				<th>{{ctx.Locale.Tr "slithub.scim.group_team"}}</th>
+				<th>{{ctx.Locale.Tr "slithub.scim.group_members"}}</th>
+			</tr>
+		</thead>
+		<tbody>
+			{{range .Groups}}
+				<tr>
+					<td>{{.External}}</td>
+					<td><a href="{{AppSubUrl}}/org/{{.OrgName}}/teams/{{.TeamName}}">{{.OrgName}}/{{.TeamName}}</a></td>
+					<td>{{.Members}}</td>
+				</tr>
+			{{else}}
+				<tr><td class="tw-text-center" colspan="3">{{ctx.Locale.Tr "slithub.scim.no_groups"}}</td></tr>
+			{{end}}
+		</tbody>
+	</table>
+</div>
+{{end}}

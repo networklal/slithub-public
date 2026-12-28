@@ -1,0 +1,72 @@
+{{/* slithub: BR-IAM-04-016 assignment page of a role (contract S32 section 4.1) */}}
+{{if eq .SlithubRoleKind "org"}}{{template "org/settings/layout_head" (dict "ctxData" . "pageClass" "organization settings")}}<div class="org-setting-content">
+{{else if eq .SlithubRoleKind "repo"}}{{template "repo/settings/layout_head" (dict "pageClass" "repository settings")}}<div class="repo-setting-content">
+{{else}}{{template "admin/layout_head" (dict "pageClass" "admin roles")}}<div class="admin-setting-content">{{end}}
+	<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.role.assignments_title"}}</h4>
+	<div class="ui attached segment">
+		<table class="ui very basic table">
+			<thead><tr><th>{{ctx.Locale.Tr "slithub.role.principal"}}</th><th>{{ctx.Locale.Tr "slithub.role.kind"}}</th><th>{{ctx.Locale.Tr "slithub.role.target"}}</th><th></th></tr></thead>
+			<tbody>
+			{{range .SlithubAssignmentRows}}
+			<tr>
+				<td>{{.Principal}}</td>
+				<td>{{ctx.Locale.Tr (print "slithub.role.kind_" .PrincipalType)}}</td>
+				<td>{{if .TargetPrivate}}<span class="tw-text-text-light">{{ctx.Locale.Tr "slithub.role.private_repository"}}</span>{{else}}{{.Target}}{{end}}</td>
+				<td class="right aligned">
+					<form method="post" action="{{$.SlithubAssignLink}}/delete">
+						{{if eq .Source "collaboration"}}<input type="hidden" name="collab" value="{{.TargetID}}:{{.PrincipalID}}">{{else}}<input type="hidden" name="id" value="{{.ID}}">{{end}}
+						<button class="ui red tiny button">{{ctx.Locale.Tr "slithub.role.unassign"}}</button>
+					</form>
+				</td>
+			</tr>
+			{{end}}
+			</tbody>
+		</table>
+	</div>
+	{{if ne .SlithubRoleKind "instance"}}
+	<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.role.assign_group"}}</h4>
+	<div class="ui attached segment">
+		<form class="ui form inline fields" method="post" action="{{.SlithubAssignLink}}">
+			<input type="hidden" name="action" value="group">
+			<div class="field">
+				<label for="slithub-assign-group">{{ctx.Locale.Tr "slithub.role.group"}}</label>
+				<input id="slithub-assign-group" name="group" required>
+			</div>
+			<button class="ui primary button">{{ctx.Locale.Tr "slithub.role.assign"}}</button>
+		</form>
+	</div>
+	{{if .SlithubTeams}}
+	<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.role.assign_team"}}</h4>
+	<div class="ui attached segment">
+		<form class="ui form inline fields" method="post" action="{{.SlithubAssignLink}}">
+			<input type="hidden" name="action" value="team">
+			<div class="field">
+				<label for="slithub-assign-team">{{ctx.Locale.Tr "slithub.role.team"}}</label>
+				<select id="slithub-assign-team" name="team">
+					{{range .SlithubTeams}}<option value="{{.ID}}">{{.Name}}</option>{{end}}
+				</select>
+			</div>
+			<button class="ui primary button">{{ctx.Locale.Tr "slithub.role.assign"}}</button>
+		</form>
+	</div>
+	{{end}}
+	<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.role.assign_dirgroup"}}</h4>
+	<div class="ui attached segment">
+		<form class="ui form inline fields" method="post" action="{{.SlithubAssignLink}}">
+			<input type="hidden" name="action" value="dirgroup">
+			<div class="field">
+				<label for="slithub-assign-source">{{ctx.Locale.Tr "slithub.role.source"}}</label>
+				<select id="slithub-assign-source" name="source">
+					{{range .SlithubSources}}<option value="{{.Name}}">{{.Name}}</option>{{end}}
+				</select>
+			</div>
+			<div class="field">
+				<label for="slithub-assign-dirgroup">{{ctx.Locale.Tr "slithub.role.group"}}</label>
+				<input id="slithub-assign-dirgroup" name="group" maxlength="255" required>
+			</div>
+			<button class="ui primary button">{{ctx.Locale.Tr "slithub.role.assign"}}</button>
+		</form>
+	</div>
+	{{end}}
+</div>
+{{if eq .SlithubRoleKind "org"}}{{template "org/settings/layout_footer" .}}{{else if eq .SlithubRoleKind "repo"}}{{template "repo/settings/layout_footer" .}}{{else}}{{template "admin/layout_footer" .}}{{end}}

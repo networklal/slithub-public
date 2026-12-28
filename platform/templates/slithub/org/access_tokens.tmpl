@@ -1,0 +1,7 @@
+{{/* slithub: BR-IAM-05-013 group access tokens (contract S26 section 4) */}}
+{{template "org/settings/layout_head" (dict "ctxData" . "pageClass" "organization settings")}}
+<div class="org-setting-content">
+	<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.resource_token.title"}}</h4>
+	{{template "slithub/resource_token/form" (dict "SlithubFormAction" (print .OrgLink "/settings/access_tokens") "SlithubNewTokenValue" .SlithubNewTokenValue "SlithubRoles" .SlithubRoles "SlithubExpiryDefault" .SlithubExpiryDefault "SlithubResourceTokens" .SlithubResourceTokens)}}
+</div>
+{{template "org/settings/layout_footer" .}}

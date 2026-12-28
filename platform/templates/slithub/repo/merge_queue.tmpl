@@ -1,0 +1,68 @@
+{{/* slithub: BR-CR-05-019 the merge queue page (contract W18-CR05a D13) */}}
+{{template "base/head" .}}
+<div role="main" aria-label="{{.Title}}" class="page-content repository">
+	{{template "repo/header" .}}
+	<div class="ui container">
+		{{template "base/alert" .}}
+		<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.merge_queue.title"}}</h4>
+		<div class="ui attached segment">
+			{{range .SlithubQueueBranches}}
+				<div class="flex-text-block tw-mb-2">
+					<a href="{{$.RepoLink}}/merge_queue?branch={{.BranchName}}">{{.BranchName}}</a>
+					{{if $.SlithubQueueAdmin}}
+						<form method="post" action="{{$.RepoLink}}/merge_queue/branches/{{.ID}}/delete">
+							<button class="ui mini button" aria-label="{{ctx.Locale.Tr "slithub.merge_queue.disable"}}">{{ctx.Locale.Tr "slithub.merge_queue.disable"}}</button>
+						</form>
+					{{end}}
+				</div>
+			{{end}}
+			{{if .SlithubQueueAdmin}}
+				<form method="post" action="{{.RepoLink}}/merge_queue/branches" class="ui form flex-text-block">
+					<label for="slithub-queue-branch">{{ctx.Locale.Tr "slithub.merge_queue.branch"}}</label>
+					<input id="slithub-queue-branch" name="branch" maxlength="200" required class="tw-w-auto">
+					<button class="ui primary button">{{ctx.Locale.Tr "slithub.merge_queue.enable"}}</button>
+				</form>
+			{{end}}
+		</div>
+		{{if .SlithubQueueRows}}
+			<div class="ui attached segment tw-overflow-x-auto">
+				<table class="ui table">
+					<thead>
+						<tr>
+							<th>{{ctx.Locale.Tr "slithub.merge_queue.position"}}</th>
+							<th>{{ctx.Locale.Tr "slithub.merge_queue.request"}}</th>
+							<th>{{ctx.Locale.Tr "slithub.merge_queue.checks"}}</th>
+							<th>{{ctx.Locale.Tr "slithub.merge_queue.queue_branch"}}</th>
+							<th></th>
+						</tr>
+					</thead>
+					<tbody>
+						{{range .SlithubQueueRows}}
+							<tr class="queue-item">
+								<td>{{.Position}}</td>
+								<td><a href="{{$.RepoLink}}/pulls/{{.Index}}">#{{.Index}} {{.Title}}</a></td>
+								<td>{{.State}}{{if .Cause}}<div>{{.Cause}}</div>{{end}}</td>
+								<td>{{.QueueBranch}} <code>{{if .QueueCommitID}}{{ShortSha .QueueCommitID}}{{end}}</code></td>
+								<td>
+									{{if .CanJump}}
+										<form method="post" action="{{$.RepoLink}}/merge_queue/{{.Index}}/jump">
+											<button class="ui mini button">{{ctx.Locale.Tr "slithub.merge_queue.jump"}}</button>
+										</form>
+									{{end}}
+									{{if .CanRemove}}
+										<form method="post" action="{{$.RepoLink}}/merge_queue/{{.Index}}/remove">
+											<button class="ui mini button">{{ctx.Locale.Tr "slithub.merge_queue.remove_short"}}</button>
+										</form>
+									{{end}}
+								</td>
+							</tr>
+						{{end}}
+					</tbody>
+				</table>
+			</div>
+		{{else}}
+			<div class="ui attached segment slithub-merge-queue-empty">{{ctx.Locale.Tr "slithub.merge_queue.empty" .SlithubQueueBranch}}</div>
+		{{end}}
+	</div>
+</div>
+{{template "base/footer" .}}

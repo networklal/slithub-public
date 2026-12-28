@@ -1,0 +1,4 @@
+{{/* slithub: BR-CR-02-010 the change requests that contain this commit */}}
+{{if .SlithubCommitPulls}}
+	<div class="slithub-commit-pulls tw-mt-2">{{ctx.Locale.Tr "slithub.commit.change_requests"}} {{range .SlithubCommitPulls}}<a class="ref-issue" href="{{$.RepoLink}}/pulls/{{.Index}}">#{{.Index}}</a> {{.Issue.Title}} {{end}}</div>
+{{end}}

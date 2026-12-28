@@ -1,0 +1,32 @@
+<p class="tw-mt-4">{{ctx.Locale.Tr "slithub.import.fallback"}}</p>
+<table class="ui celled table slithub-import-matrix">
+	<caption class="tw-sr-only">{{ctx.Locale.Tr "slithub.import.matrix_title"}}</caption>
+	{{$group := ""}}
+	{{range .SlithubImportSources}}
+		{{if ne .Group $group}}
+			{{if $group}}</tbody>{{end}}
+			{{$group = .Group}}
+			<tbody>
+				<tr><th scope="rowgroup" colspan="4">{{ctx.Locale.Tr (printf "slithub.import.heading_%s" .Group)}}</th></tr>
+		{{end}}
+		<tr data-source="{{.Key}}">
+			<th scope="row">{{.Title}}</th>
+			<td class="slithub-import-tool">{{ctx.Locale.Tr (Iif .Builtin "slithub.import.tool_builtin" "slithub.import.tool_none")}}</td>
+			<td class="slithub-import-mapping">{{ctx.Locale.Tr (Iif .Mapping "slithub.import.mapping_needed" "slithub.import.mapping_none")}}</td>
+			<td>
+				{{if .Form}}<a href="{{AppSubUrl}}/repo/migrate?service_type={{.Form}}">{{.Title}}</a>
+				{{else if .Builtin}}{{ctx.Locale.Tr "slithub.import.api_only" .Key}}
+				{{else}}<a href="#slithub-import-guide-{{.Key}}">{{.Title}}</a>{{end}}
+			</td>
+		</tr>
+	{{end}}
+	</tbody>
+</table>
+{{range .SlithubImportSources}}
+	{{if not .Builtin}}
+		<section id="slithub-import-guide-{{.Key}}" class="tw-mt-4">
+			<h3>{{.Title}}</h3>
+			<p>{{ctx.Locale.Tr (printf "slithub.import.guide_%s" .Key)}}</p>
+		</section>
+	{{end}}
+{{end}}

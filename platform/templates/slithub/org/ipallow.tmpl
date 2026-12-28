@@ -1,0 +1,7 @@
+{{/* slithub: BR-ORG-04-018 organisation IP allow list (contract S47 4.6) */}}
+{{template "org/settings/layout_head" (dict "ctxData" . "pageClass" "organization settings")}}
+<div class="org-setting-content">
+	<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.ipallow.title"}}</h4>
+	{{template "slithub/ipallow_body" .}}
+</div>
+{{template "org/settings/layout_footer" .}}

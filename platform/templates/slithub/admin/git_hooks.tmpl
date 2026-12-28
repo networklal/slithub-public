@@ -1,0 +1,61 @@
+{{template "admin/layout_head" (dict "pageClass" "admin git-hooks")}}
+	<div class="admin-setting-content">
+		<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.admin.git_hooks"}}</h4>
+		<div class="ui attached segment">
+			{{if .GitHooksDisabled}}
+				<div class="ui warning message">{{ctx.Locale.Tr "slithub.admin.git_hooks_disabled"}}</div>
+			{{end}}
+			<form class="ui form" action="{{AppSubUrl}}/-/admin/git-hooks" method="post">
+				<div class="required field">
+					<label for="content">{{ctx.Locale.Tr "slithub.admin.git_hook_content"}}</label>
+					<textarea id="content" name="content" rows="10" class="tw-font-mono" required>{{.content}}</textarea>
+				</div>
+				<div class="required field">
+					<label for="name">{{ctx.Locale.Tr "slithub.admin.git_hook_name"}}</label>
+					<input id="name" name="name" value="{{.name}}" required maxlength="{{.NameMaxLen}}">
+				</div>
+				<div class="field">
+					<label for="type">{{ctx.Locale.Tr "slithub.admin.git_hook_type"}}</label>
+					<select id="type" name="type">
+						{{range .HookTypes}}<option value="{{.}}" {{if eq . $.type}}selected{{end}}>{{.}}</option>{{end}}
+					</select>
+				</div>
+				<div class="field">
+					<label for="mode">{{ctx.Locale.Tr "slithub.admin.git_hook_mode"}}</label>
+					<select id="mode" name="mode">
+						<option value="enforce" {{if eq .mode "enforce"}}selected{{end}}>{{ctx.Locale.Tr "slithub.admin.git_hook_mode_enforce"}}</option>
+						<option value="testing" {{if eq .mode "testing"}}selected{{end}}>{{ctx.Locale.Tr "slithub.admin.git_hook_mode_testing"}}</option>
+						<option value="disabled" {{if eq .mode "disabled"}}selected{{end}}>{{ctx.Locale.Tr "slithub.admin.git_hook_mode_disabled"}}</option>
+					</select>
+				</div>
+				<button class="ui primary button">{{ctx.Locale.Tr "slithub.admin.git_hook_save"}}</button>
+			</form>
+		</div>
+		<table class="ui attached segment table unstackable">
+			<thead>
+				<tr>
+					<th>{{ctx.Locale.Tr "slithub.admin.git_hook_type"}}</th>
+					<th>{{ctx.Locale.Tr "slithub.admin.git_hook_name"}}</th>
+					<th>{{ctx.Locale.Tr "slithub.admin.git_hook_mode"}}</th>
+					<th></th>
+				</tr>
+			</thead>
+			<tbody>
+				{{range .Hooks}}
+					<tr>
+						<td>{{.Type}}</td>
+						<td>{{.Name}}</td>
+						<td>{{.Mode}}</td>
+						<td>
+							<form action="{{AppSubUrl}}/-/admin/git-hooks/delete" method="post">
+								<input type="hidden" name="type" value="{{.Type}}">
+								<input type="hidden" name="name" value="{{.Name}}">
+								<button class="ui tiny red button">{{ctx.Locale.Tr "remove"}}</button>
+							</form>
+						</td>
+					</tr>
+				{{end}}
+			</tbody>
+		</table>
+	</div>
+{{template "admin/layout_footer" .}}

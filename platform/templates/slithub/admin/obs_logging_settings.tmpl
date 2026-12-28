@@ -1,0 +1,19 @@
+<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.obs.level"}}</h4>
+<div class="ui attached segment">
+	<form class="ui form ignore-dirty" method="post" action="{{AppSubUrl}}/-/admin/config/settings/logging">
+		<div class="field">
+			<label for="slithub-log-level">{{ctx.Locale.Tr "slithub.obs.level"}}</label>
+			<select id="slithub-log-level" name="level">
+				<option value="config" {{if eq .SlithubLogging.Level "config"}}selected{{end}}>{{ctx.Locale.Tr "slithub.obs.level_config"}}</option>
+				<option value="trace" {{if eq .SlithubLogging.Level "trace"}}selected{{end}}>{{ctx.Locale.Tr "slithub.obs.level_trace"}}</option>
+				<option value="debug" {{if eq .SlithubLogging.Level "debug"}}selected{{end}}>{{ctx.Locale.Tr "slithub.obs.level_debug"}}</option>
+				<option value="info" {{if eq .SlithubLogging.Level "info"}}selected{{end}}>{{ctx.Locale.Tr "slithub.obs.level_info"}}</option>
+				<option value="warn" {{if eq .SlithubLogging.Level "warn"}}selected{{end}}>{{ctx.Locale.Tr "slithub.obs.level_warn"}}</option>
+				<option value="error" {{if eq .SlithubLogging.Level "error"}}selected{{end}}>{{ctx.Locale.Tr "slithub.obs.level_error"}}</option>
+			</select>
+		</div>
+		<div class="field">
+			<button type="submit" class="ui primary button">{{ctx.Locale.Tr "save"}}</button>
+		</div>
+	</form>
+</div>

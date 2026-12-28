@@ -1,0 +1,14 @@
+{{/* BR-REPO-01-030: the effective level and one trigger per other level the doer may choose */}}
+{{with .SlithubVisibility}}
+<div class="item tw-items-center">
+	<div class="item-main">
+		<div class="item-title">{{ctx.Locale.Tr "repo.visibility"}}</div>
+		<div class="item-body">{{ctx.Locale.Tr (print "slithub.visibility.current_" .Level)}}</div>
+	</div>
+	<div class="item-trailing">
+		{{range .Targets}}
+			<button type="button" class="ui basic red show-modal button" data-modal="#{{.ModalID}}">{{ctx.Locale.Tr (print "slithub.visibility.make_" .Level)}}</button>
+		{{end}}
+	</div>
+</div>
+{{end}}

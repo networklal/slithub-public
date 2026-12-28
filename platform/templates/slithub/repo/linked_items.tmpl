@@ -1,0 +1,15 @@
+{{/* slithub: BR-CR-01-012 work items the change request references (contract W18-CR01a 4.2); . is the page */}}
+{{if .SlithubLinkedItems}}
+	<div class="slithub-linked-items">
+		<div class="text small"><strong>{{ctx.Locale.Tr "slithub.linked_items.heading"}}</strong></div>
+		<div class="ui list">
+			{{range .SlithubLinkedItems}}
+				<a class="item" href="{{.Link}}" data-issue-index="{{.Index}}">
+					{{template "shared/issueicon" .}} {{.Title}}
+					<span class="text light grey">{{if ne .RepoID $.Issue.RepoID}}{{.Repo.FullName}}{{end}}#{{.Index}}</span>
+				</a>
+			{{end}}
+		</div>
+	</div>
+	<div class="divider"></div>
+{{end}}

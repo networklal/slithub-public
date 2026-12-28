@@ -1,0 +1,276 @@
+{{template "base/head" .}}
+<div role="main" aria-label="{{.Title}}" class="page-content"{{if or .PageIsAdmin .PageIsLogin}} id="slithub-main" tabindex="-1"{{end}}>{{/* slithub: BR-IAM-03-023 */}}
+	<div class="ui container">
+		<h1 class="ui header">{{ctx.Locale.Tr "slithub.opsdocs.title"}}</h1>
+		<p><a href="{{AppSubUrl}}/-/admin/self_check">{{ctx.Locale.Tr "slithub.opsdocs.self_check_link"}}</a></p>
+		<p><a href="{{AppSubUrl}}/-/admin/config/settings#slithub-logforward">{{ctx.Locale.Tr "slithub.opsdocs.logforward_link"}}</a></p>
+
+		<h2 class="ui top attached header">{{ctx.Locale.Tr "slithub.opsdocs.sizes"}}</h2>
+		<div class="ui attached segment">
+			{{$size := ctx.Locale.Tr "slithub.opsdocs.size"}}
+			{{$users := ctx.Locale.Tr "slithub.opsdocs.users"}}
+			{{$cpu := ctx.Locale.Tr "slithub.sizing.cpu"}}
+			{{$memory := ctx.Locale.Tr "slithub.sizing.memory"}}
+			{{$root := ctx.Locale.Tr "slithub.sizing.root"}}
+			{{$data := ctx.Locale.Tr "slithub.opsdocs.data_storage"}}
+			{{$iops := ctx.Locale.Tr "slithub.sizing.iops"}}
+			{{$rules := ctx.Locale.Tr "slithub.opsdocs.host_rules"}}
+			{{$none := ctx.Locale.Tr "slithub.opsdocs.none_published"}}
+			<table class="ui very basic table slithub-stack-table" role="table">
+				<thead role="rowgroup">
+					<tr role="row">
+						<th scope="col" role="columnheader">{{$size}}</th>
+						<th scope="col" role="columnheader">{{$users}}</th>
+						<th scope="col" role="columnheader">{{$cpu}}</th>
+						<th scope="col" role="columnheader">{{$memory}}</th>
+						<th scope="col" role="columnheader">{{$root}}</th>
+						<th scope="col" role="columnheader">{{$data}}</th>
+						<th scope="col" role="columnheader">{{$iops}}</th>
+						<th scope="col" role="columnheader">{{$rules}}</th>
+					</tr>
+				</thead>
+				<tbody role="rowgroup">
+					{{range .Doc.Sizes}}
+					<tr role="row">
+						<th scope="row" role="rowheader" data-label="{{$size}}"><code>{{.Name}}</code></th>
+						<td role="cell" data-label="{{$users}}">{{.Users}}</td>
+						<td role="cell" data-label="{{$cpu}}">{{if .CPU}}{{.CPU}} vCPU{{else}}{{$none}}{{end}}</td>
+						<td role="cell" data-label="{{$memory}}">{{if .MemoryGB}}{{.MemoryGB}} GB{{else}}{{$none}}{{end}}</td>
+						<td role="cell" data-label="{{$root}}">{{if .RootGB}}{{.RootGB}} GB{{else}}{{$none}}{{end}}</td>
+						<td role="cell" data-label="{{$data}}">{{if .DataGB}}{{.DataGB}} GB{{else}}{{$none}}{{end}}</td>
+						<td role="cell" data-label="{{$iops}}">{{if .IOPS}}{{.IOPS}}{{else}}{{$none}}{{end}}</td>
+						<td role="cell" data-label="{{$rules}}">{{$.Doc.HostRules}}</td>
+					</tr>
+					{{end}}
+				</tbody>
+			</table>
+			<p>{{ctx.Locale.Tr "slithub.opsdocs.gb_note"}}</p>
+		</div>
+
+		<h2 class="ui top attached header">{{ctx.Locale.Tr "slithub.opsdocs.components"}}</h2>
+		<div class="ui attached segment">
+			{{$component := ctx.Locale.Tr "slithub.opsdocs.component"}}
+			{{$need := ctx.Locale.Tr "slithub.opsdocs.need"}}
+			{{$where := ctx.Locale.Tr "slithub.opsdocs.where"}}
+			<table class="ui very basic table slithub-stack-table" role="table">
+				<thead role="rowgroup">
+					<tr role="row">
+						<th scope="col" role="columnheader">{{$component}}</th>
+						<th scope="col" role="columnheader">{{$need}}</th>
+						<th scope="col" role="columnheader">{{$where}}</th>
+					</tr>
+				</thead>
+				<tbody role="rowgroup">
+					{{range .Doc.Components}}
+					<tr role="row">
+						<th scope="row" role="rowheader" data-label="{{$component}}">{{ctx.Locale.Tr (printf "slithub.opsdocs.c_%s" .Key)}}</th>
+						<td role="cell" data-label="{{$need}}">{{if .Required}}{{ctx.Locale.Tr "slithub.opsdocs.required"}}{{else}}{{ctx.Locale.Tr "slithub.opsdocs.optional"}}{{end}}</td>
+						<td role="cell" data-label="{{$where}}">{{if .Where}}{{.Where}}{{else}}{{ctx.Locale.Tr "slithub.opsdocs.not_provided"}}{{end}}</td>
+					</tr>
+					{{end}}
+				</tbody>
+			</table>
+			<p>{{ctx.Locale.Tr "slithub.opsdocs.one_node"}}</p>
+		</div>
+
+		<h2 class="ui top attached header">{{ctx.Locale.Tr "slithub.opsdocs.layout"}}</h2>
+		<div class="ui attached segment">
+			<p>{{ctx.Locale.Tr "slithub.opsdocs.system_storage"}}</p>
+			<table class="ui very basic table">
+				<tbody>
+					{{range .Doc.Layout}}
+					<tr><th scope="row">{{.Name}}</th><td class="tw-break-anywhere"><code>{{.Path}}</code></td></tr>
+					{{end}}
+				</tbody>
+			</table>
+			<p>{{ctx.Locale.Tr "slithub.opsdocs.database_volume"}}</p>
+			<p>{{ctx.Locale.Tr "slithub.opsdocs.no_pages"}}</p>
+		</div>
+
+		<h2 class="ui top attached header">{{ctx.Locale.Tr "slithub.opsdocs.install"}}</h2>
+		<div class="ui attached segment">
+			<p>{{ctx.Locale.Tr "slithub.opsdocs.install_volume"}}</p>
+			<h3>{{ctx.Locale.Tr "slithub.opsdocs.install_image"}}</h3>
+			<ol>
+				<li>{{ctx.Locale.Tr "slithub.opsdocs.install_image_1"}} <code class="tw-break-anywhere">docker build --build-arg GITEA_VERSION=28.3.0+slithub -t slithub/server:28.3.0 .</code></li>
+				<li>{{ctx.Locale.Tr "slithub.opsdocs.install_image_2"}} <code class="tw-break-anywhere">POSTGRES_USER</code> <code class="tw-break-anywhere">POSTGRES_PASSWORD</code> <code class="tw-break-anywhere">POSTGRES_DB</code></li>
+				<li>{{ctx.Locale.Tr "slithub.opsdocs.install_image_3"}} <code class="tw-break-anywhere">GITEA__database__DB_TYPE</code> <code class="tw-break-anywhere">GITEA__database__HOST</code> <code class="tw-break-anywhere">GITEA__database__NAME</code> <code class="tw-break-anywhere">GITEA__database__USER</code> <code class="tw-break-anywhere">GITEA__database__PASSWD</code> <code class="tw-break-anywhere">GITEA__server__ROOT_URL</code> <code class="tw-break-anywhere">GITEA__security__INSTALL_LOCK=true</code> <code class="tw-break-anywhere">GITEA__security__SECRET_KEY</code> <code class="tw-break-anywhere">GITEA__service__DISABLE_REGISTRATION=true</code> <code class="tw-break-anywhere">GITEA__audit__RECORD_OUTPUT=database</code></li>
+				<li>{{ctx.Locale.Tr "slithub.opsdocs.install_image_4"}} <code class="tw-break-anywhere">docker compose up -d</code></li>
+				<li>{{ctx.Locale.Tr "slithub.opsdocs.install_image_5"}} <code class="tw-break-anywhere">docker compose exec -T -u git app gitea admin user create --admin --username &lt;name&gt; --email &lt;address&gt; --random-password</code></li>
+			</ol>
+			<h3>{{ctx.Locale.Tr "slithub.opsdocs.install_source"}}</h3>
+			<ol>
+				<li>{{ctx.Locale.Tr "slithub.opsdocs.install_source_1"}}</li>
+				<li>{{ctx.Locale.Tr "slithub.opsdocs.install_source_2"}} <code class="tw-break-anywhere">TAGS="bindata" make build</code></li>
+				<li>{{ctx.Locale.Tr "slithub.opsdocs.install_source_3"}} <code class="tw-break-anywhere">./gitea web --config &lt;app.ini&gt;</code></li>
+				<li>{{ctx.Locale.Tr "slithub.opsdocs.install_source_4"}} <code class="tw-break-anywhere">./gitea --config &lt;app.ini&gt; admin user create --admin --username &lt;name&gt; --email &lt;address&gt; --random-password</code></li>
+			</ol>
+			<h3>{{ctx.Locale.Tr "slithub.opsdocs.install_check"}}</h3>
+			<ol>
+				<li>{{ctx.Locale.Tr "slithub.opsdocs.install_check_1"}} <code class="tw-break-anywhere">curl -fsS &lt;address&gt;/api/healthz</code></li>
+				<li>{{ctx.Locale.Tr "slithub.opsdocs.install_check_2"}}</li>
+				<li>{{ctx.Locale.Tr "slithub.opsdocs.install_check_3"}}</li>
+				<li>{{ctx.Locale.Tr "slithub.opsdocs.install_check_4"}} <code class="tw-break-anywhere">docker compose exec -T -u git app gitea backup -f /data/git/first-backup.zip</code> <code class="tw-break-anywhere">./gitea --config &lt;app.ini&gt; backup -f &lt;file&gt;</code></li>
+			</ol>
+		</div>
+
+		<h2 class="ui top attached header">{{ctx.Locale.Tr "slithub.opsdocs.topology"}}</h2>
+		<div class="ui attached segment">
+			<p>{{ctx.Locale.Tr "slithub.opsdocs.topology_text"}}</p>
+			<p>{{ctx.Locale.Tr "slithub.opsdocs.objectives"}}</p>
+		</div>
+
+		<h2 class="ui top attached header">{{ctx.Locale.Tr "slithub.opsdocs.scaling"}}</h2>
+		<div class="ui attached segment">
+			<p>{{ctx.Locale.Tr "slithub.opsdocs.scaling_intro"}}</p>
+			<p>{{ctx.Locale.Tr "slithub.opsdocs.scaling_shell"}}</p>
+			<h3 class="ui header">{{ctx.Locale.Tr "slithub.opsdocs.add_storage"}}</h3>
+			<ol>
+				<li>{{ctx.Locale.Tr "slithub.opsdocs.add_storage_1"}}</li>
+				<li>{{ctx.Locale.Tr "slithub.opsdocs.add_storage_2"}}</li>
+				<li>{{ctx.Locale.Tr "slithub.opsdocs.add_storage_3"}} <code class="tw-break-anywhere">resize2fs &lt;device&gt;</code> <code class="tw-break-anywhere">xfs_growfs &lt;mount point&gt;</code></li>
+				<li>{{ctx.Locale.Tr "slithub.opsdocs.add_storage_4"}}</li>
+			</ol>
+			<h3 class="ui header">{{ctx.Locale.Tr "slithub.opsdocs.add_cpu_memory"}}</h3>
+			<ol>
+				<li>{{ctx.Locale.Tr "slithub.opsdocs.add_cpu_memory_1"}}</li>
+				<li>{{ctx.Locale.Tr "slithub.opsdocs.add_cpu_memory_2"}} <code class="tw-break-anywhere">docker update --cpus &lt;n&gt; --memory &lt;size&gt; --memory-swap &lt;size&gt; &lt;application container&gt;</code></li>
+				<li>{{ctx.Locale.Tr "slithub.opsdocs.add_cpu_memory_3"}}</li>
+				<li>{{ctx.Locale.Tr "slithub.opsdocs.add_cpu_memory_4"}}</li>
+			</ol>
+			<h3 class="ui header">{{ctx.Locale.Tr "slithub.opsdocs.add_disk"}}</h3>
+			<ol>
+				<li>{{ctx.Locale.Tr "slithub.opsdocs.add_disk_1"}} <code class="tw-break-anywhere">docker compose run --rm --no-deps -T app install -d -o git -g git /data2/lfs</code></li>
+				<li>{{ctx.Locale.Tr "slithub.opsdocs.add_disk_2"}} <code class="tw-break-anywhere">docker compose stop app</code></li>
+				<li>{{ctx.Locale.Tr "slithub.opsdocs.add_disk_3"}} <code class="tw-break-anywhere">docker compose run --rm --no-deps -T --user git app gitea migrate-storage --type lfs --storage local --path /data2/lfs</code></li>
+				<li>{{ctx.Locale.Tr "slithub.opsdocs.add_disk_4"}} <code class="tw-break-anywhere">docker compose up -d</code></li>
+				<li>{{ctx.Locale.Tr "slithub.opsdocs.add_disk_5"}}</li>
+			</ol>
+			<h3 class="ui header">{{ctx.Locale.Tr "slithub.opsdocs.move_platform"}}</h3>
+			<ol>
+				<li>{{ctx.Locale.Tr "slithub.opsdocs.move_platform_1"}} <code class="tw-break-anywhere">docker compose up -d db</code></li>
+				<li>{{ctx.Locale.Tr "slithub.opsdocs.move_platform_2"}} <code class="tw-break-anywhere">docker compose stop app</code> <code class="tw-break-anywhere">docker compose run --rm --no-deps -T --user git app gitea backup -f /data/git/move.zip</code> <code class="tw-break-anywhere">docker compose cp app:/data/git/move.zip &lt;directory&gt;/move.zip</code></li>
+				<li>{{ctx.Locale.Tr "slithub.opsdocs.move_platform_3"}} <code class="tw-break-anywhere">docker compose run --rm --no-deps -T -v &lt;directory&gt;:/move:ro app sh -c "mkdir -p /data/git/.ssh && cp /move/config/app.ini /data/gitea/conf/app.ini && cp /move/move.zip /data/git/move.zip && chown -R git:git /data/gitea /data/git"</code></li>
+				<li>{{ctx.Locale.Tr "slithub.opsdocs.move_platform_4"}} <code class="tw-break-anywhere">docker run --rm -u git --network &lt;network&gt; -v &lt;data volume&gt;:/data &lt;image ID&gt; gitea restore -f /data/git/move.zip</code></li>
+				<li>{{ctx.Locale.Tr "slithub.opsdocs.move_platform_5"}} <code class="tw-break-anywhere">docker compose up -d</code> <code class="tw-break-anywhere">docker compose exec -T -u git app gitea admin regenerate keys</code></li>
+			</ol>
+			<h3 class="ui header">{{ctx.Locale.Tr "slithub.opsdocs.scaling_rules"}}</h3>
+			{{$up := ctx.Locale.Tr "slithub.opsdocs.scale_up"}}
+			{{$out := ctx.Locale.Tr "slithub.opsdocs.scale_out"}}
+			{{$with := ctx.Locale.Tr "slithub.opsdocs.scale_with"}}
+			<table class="ui very basic table slithub-stack-table" role="table">
+				<thead role="rowgroup">
+					<tr role="row">
+						<th scope="col" role="columnheader">{{$component}}</th>
+						<th scope="col" role="columnheader">{{$up}}</th>
+						<th scope="col" role="columnheader">{{$out}}</th>
+						<th scope="col" role="columnheader">{{$with}}</th>
+					</tr>
+				</thead>
+				<tbody role="rowgroup">
+					{{range .Doc.Scaling}}
+					<tr role="row">
+						<th scope="row" role="rowheader" data-label="{{$component}}">{{ctx.Locale.Tr (printf "slithub.opsdocs.c_%s" .)}}</th>
+						<td role="cell" data-label="{{$up}}">{{ctx.Locale.Tr (printf "slithub.opsdocs.scale_v_%s" .)}}</td>
+						<td role="cell" data-label="{{$out}}">{{ctx.Locale.Tr (printf "slithub.opsdocs.scale_h_%s" .)}}</td>
+						<td role="cell" data-label="{{$with}}">{{ctx.Locale.Tr (printf "slithub.opsdocs.scale_d_%s" .)}}</td>
+					</tr>
+					{{end}}
+				</tbody>
+			</table>
+			<p>{{ctx.Locale.Tr "slithub.opsdocs.no_ha"}}</p>
+		</div>
+
+		<h2 class="ui top attached header">{{ctx.Locale.Tr "slithub.opsdocs.upgrade"}}</h2>
+		<div class="ui attached segment">
+			<p>{{ctx.Locale.Tr "slithub.opsdocs.run_from"}}</p>
+			<ol>
+				<li>
+					<div class="ui warning message">{{ctx.Locale.Tr "slithub.opsdocs.exclusive"}}</div>
+					<p>{{ctx.Locale.Tr "slithub.opsdocs.upgrade_1"}}</p>
+					<p><strong>{{ctx.Locale.Tr "slithub.opsdocs.shell"}}</strong></p>
+					<pre class="tw-whitespace-pre-wrap tw-break-anywhere"><code>export MSYS_NO_PATHCONV=1 &&
+test ! -e "$HOME/slithub-versions-before.txt" && test ! -e "$HOME/slithub-image-before.txt" && test ! -e "$HOME/slithub-container-new.txt" &&
+docker compose exec -T -u git app gitea backup -f /data/git/backup.zip &&
+docker compose exec -T -u git app test -s /data/git/backup.zip &&
+old="$(docker compose ps -q app)" &&
+image="$(docker inspect -f '{{`{{.Image}}`}}' "$old")" &&
+printf '%s\n' "$image" | grep -qxE 'sha256:[0-9a-f]{64}' && test ${#image} -eq 71 &&
+previous="$(docker image inspect -f '{{`{{.Id}}`}}' slithub/server:before-update)" &&
+test "$previous" = "$image" &&
+new_image="$(docker image inspect -f '{{`{{.Id}}`}}' slithub/server:28.3.0)" &&
+printf '%s\n' "$new_image" | grep -qxE 'sha256:[0-9a-f]{64}' && test ${#new_image} -eq 71 &&
+test "$new_image" != "$image" &&
+rows="$(docker compose exec -T db psql -U gitea -d gitea -tA -v ON_ERROR_STOP=1 -c "SELECT version FROM version WHERE id = 1" -c "SELECT version FROM slithub_version WHERE id = 1")" &&
+versions="$(printf '%s\n' "$rows" | tr -d '\r')" &&
+test "$(printf '%s\n' "$versions" | grep -c '')" = 2 && test "$(printf '%s\n' "$versions" | grep -cE '^[0-9]+$')" = 2 &&
+printf '%s\n' "$image" > "$HOME/slithub-image-before.txt" &&
+printf '%s\n' "$versions" > "$HOME/slithub-versions-before.txt" &&
+docker compose up --no-start --no-deps --force-recreate app &&
+new="$(docker compose ps -aq app)" &&
+printf '%s\n' "$new" | grep -qxE '[0-9a-f]{64}' && test ${#new} -eq 64 &&
+test "$new" != "$old" &&
+state="$(docker inspect -f '{{`{{.State.Status}}`}} {{`{{.State.StartedAt}}`}} {{`{{.Image}}`}}' "$new")" &&
+test "$state" = "created 0001-01-01T00:00:00Z $new_image" &&
+printf '%s\n' "$new" > "$HOME/slithub-container-new.txt" &&
+docker start "$new"</code></pre>
+				</li>
+				<li>
+					<p>{{ctx.Locale.Tr "slithub.opsdocs.upgrade_2"}}</p>
+					<div class="ui warning message">{{ctx.Locale.Tr "slithub.opsdocs.rollback_gate"}}</div>
+				</li>
+				<li>
+					<p>{{ctx.Locale.Tr "slithub.opsdocs.upgrade_3"}}</p>
+					<p><strong>{{ctx.Locale.Tr "slithub.opsdocs.shell"}}</strong></p>
+					<pre class="tw-whitespace-pre-wrap tw-break-anywhere"><code>export MSYS_NO_PATHCONV=1 &&
+new="$(cat "$HOME/slithub-container-new.txt")" &&
+printf '%s\n' "$new" | grep -qxE '[0-9a-f]{64}' && test ${#new} -eq 64 &&
+image="$(cat "$HOME/slithub-image-before.txt")" &&
+printf '%s\n' "$image" | grep -qxE 'sha256:[0-9a-f]{64}' && test ${#image} -eq 71 &&
+before="$(cat "$HOME/slithub-versions-before.txt")" &&
+test "$(printf '%s\n' "$before" | grep -c '')" = 2 && test "$(printf '%s\n' "$before" | grep -cE '^[0-9]+$')" = 2 &&
+current="$(docker compose ps -aq app)" &&
+test "$current" = "$new" &&
+new_image="$(docker image inspect -f '{{`{{.Id}}`}}' slithub/server:28.3.0)" &&
+printf '%s\n' "$new_image" | grep -qxE 'sha256:[0-9a-f]{64}' && test ${#new_image} -eq 71 &&
+test "$new_image" != "$image" &&
+state="$(docker inspect -f '{{`{{.State.Status}}`}} {{`{{.State.StartedAt}}`}} {{`{{.Image}}`}}' "$new")" &&
+test "$state" = "created 0001-01-01T00:00:00Z $new_image" &&
+rows="$(docker compose exec -T db psql -U gitea -d gitea -tA -v ON_ERROR_STOP=1 -c "SELECT version FROM version WHERE id = 1" -c "SELECT version FROM slithub_version WHERE id = 1")" &&
+versions="$(printf '%s\n' "$rows" | tr -d '\r')" &&
+test "$(printf '%s\n' "$versions" | grep -c '')" = 2 && test "$(printf '%s\n' "$versions" | grep -cE '^[0-9]+$')" = 2 &&
+test "$versions" = "$before" &&
+previous="$(docker image inspect -f '{{`{{.Id}}`}}' slithub/server:before-update)" &&
+test "$previous" = "$image" &&
+docker tag slithub/server:before-update slithub/server:28.3.0 &&
+docker compose up -d</code></pre>
+				</li>
+				<li>
+					<p>{{ctx.Locale.Tr "slithub.opsdocs.upgrade_4"}}</p>
+					<div class="ui warning message">{{ctx.Locale.Tr "slithub.opsdocs.restore_warning"}}</div>
+					<p>{{ctx.Locale.Tr "slithub.opsdocs.restore_no_compose"}}</p>
+					<p><strong>{{ctx.Locale.Tr "slithub.opsdocs.shell"}}</strong></p>
+					<pre class="tw-whitespace-pre-wrap tw-break-anywhere"><code>export MSYS_NO_PATHCONV=1 &&
+image="$(cat "$HOME/slithub-image-before.txt")" &&
+printf '%s\n' "$image" | grep -qxE 'sha256:[0-9a-f]{64}' && test ${#image} -eq 71 &&
+previous="$(docker image inspect -f '{{`{{.Id}}`}}' slithub/server:before-update)" &&
+test "$previous" = "$image" &&
+container="$(docker compose ps -aq app)" &&
+printf '%s\n' "$container" | grep -qxE '[0-9a-f]{64}' && test ${#container} -eq 64 &&
+network="$(docker inspect -f '{{`{{range $name, $conf := .NetworkSettings.Networks}}{{$name}}{{end}}`}}' "$container")" &&
+volume="$(docker inspect -f '{{`{{range .Mounts}}{{if eq .Destination "/data"}}{{.Name}}{{end}}{{end}}`}}' "$container")" &&
+test -n "$network" && test -n "$volume" &&
+docker network inspect "$network" >/dev/null &&
+docker compose stop app &&
+docker tag slithub/server:before-update slithub/server:28.3.0 &&
+docker run --rm -u git --network "$network" -v "$volume":/data "$image" test -s /data/git/backup.zip &&
+docker run --rm -u git --network "$network" -v "$volume":/data "$image" gitea restore -f /data/git/backup.zip --force &&
+docker run --rm -u git --network "$network" -v "$volume":/data "$image" gitea admin regenerate keys &&
+docker compose up -d</code></pre>
+					<p>{{ctx.Locale.Tr "slithub.opsdocs.restore_failed"}}</p>
+				</li>
+			</ol>
+		</div>
+	</div>
+</div>
+{{template "base/footer" .}}

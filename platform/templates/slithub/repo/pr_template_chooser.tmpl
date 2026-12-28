@@ -1,0 +1,19 @@
+{{/* slithub: BR-CR-01-007 */}}
+{{if or .SlithubPRTemplates .SlithubPRTemplateApplied}}
+<div class="flex-text-block tw-mb-2">
+	{{if .SlithubPRTemplates}}
+		<div class="ui dropdown jump basic button slithub-pr-template-chooser">
+			<span class="text">{{ctx.Locale.Tr "slithub.pulls.template_choose"}}</span>
+			{{svg "octicon-triangle-down" 14 "dropdown icon"}}
+			<div class="menu">
+				{{range .SlithubPRTemplates}}
+					<a class="item" href="{{QueryBuild $.SlithubPRTemplateLink "template" .Path}}">{{.Name}}</a>
+				{{end}}
+			</div>
+		</div>
+	{{end}}
+	{{if .SlithubPRTemplateApplied}}
+		<a class="slithub-pr-template-reset" href="{{.SlithubPRTemplateLink}}">{{ctx.Locale.Tr "slithub.pulls.template_reset"}}</a>
+	{{end}}
+</div>
+{{end}}

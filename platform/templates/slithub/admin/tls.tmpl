@@ -1,0 +1,69 @@
+{{template "admin/layout_head" (dict "pageClass" "admin tls")}}
+	<div class="admin-setting-content">
+		<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.tls.certificate"}}</h4>
+		<div class="ui attached segment">
+			{{if .TLSErrorCertificate}}<div class="ui negative message tw-break-anywhere" role="alert">{{.TLSErrorCertificate}}</div>{{end}}
+			{{if .TLSDoneCertificate}}<p class="tw-font-semibold" role="status" tabindex="-1" autofocus>{{.TLSDoneCertificate}}</p>{{end}}
+			{{if eq .TLS.Mode "http"}}
+			<p>{{ctx.Locale.Tr "slithub.tls.plain_http"}}</p>
+			{{else if eq .TLS.Mode "acme"}}
+			<p>{{ctx.Locale.Tr "slithub.tls.acme"}}</p>
+			{{else}}
+			{{if .TLS.Fingerprint}}
+			<dl>
+				<dt>{{ctx.Locale.Tr "slithub.tls.names"}}</dt><dd class="tw-break-anywhere">{{StringUtils.Join .TLS.Names ", "}}</dd>
+				<dt>{{ctx.Locale.Tr "slithub.tls.issuer"}}</dt><dd class="tw-break-anywhere">{{.TLS.Issuer}}</dd>
+				<dt>{{ctx.Locale.Tr "slithub.tls.expires"}}</dt><dd>{{DateUtils.FullTime .TLS.NotAfter}}</dd>
+				<dt>{{ctx.Locale.Tr "slithub.tls.fingerprint"}}</dt><dd class="tw-break-anywhere"><code>{{.TLS.Fingerprint}}</code></dd>
+			</dl>
+			{{else}}
+			<p>{{ctx.Locale.Tr "slithub.tls.none"}}</p>
+			{{end}}
+			<form class="ui form ignore-dirty" method="post" action="{{AppSubUrl}}/-/admin/tls/certificate" enctype="multipart/form-data">
+				<div class="field">
+					<label for="slithub-tls-chain">{{ctx.Locale.Tr "slithub.tls.chain"}}</label>
+					<input id="slithub-tls-chain" type="file" name="chain" required>
+				</div>
+				<div class="field">
+					<label for="slithub-tls-key">{{ctx.Locale.Tr "slithub.tls.key"}}</label>
+					<input id="slithub-tls-key" type="file" name="key" aria-describedby="slithub-tls-key-hint">
+					<p id="slithub-tls-key-hint">{{ctx.Locale.Tr "slithub.tls.key_hint"}}</p>
+				</div>
+				<div class="ui warning message tw-block">{{ctx.Locale.Tr "slithub.tls.warning"}}</div>
+				<button type="submit" class="ui primary button">{{ctx.Locale.Tr "slithub.tls.install"}}</button>
+			</form>
+			<div class="divider"></div>
+			<form class="ui form" method="post" action="{{AppSubUrl}}/-/admin/tls/csr">
+				<button type="submit" class="ui button">{{ctx.Locale.Tr "slithub.tls.csr"}}</button>
+			</form>
+			{{if .TLS.CSR}}
+			<div class="ui form tw-mt-4">
+				<div class="field">
+					<label for="slithub-tls-csr">{{ctx.Locale.Tr "slithub.tls.csr_label"}}</label>
+					<textarea id="slithub-tls-csr" rows="10" readonly spellcheck="false">{{.TLS.CSR}}</textarea>
+				</div>
+			</div>
+			{{end}}
+			{{end}}
+		</div>
+		<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.tls.trust"}}</h4>
+		<div class="ui attached segment">
+			{{if .TLSErrorTrust}}<div id="slithub-tls-trust-error" class="ui negative message tw-break-anywhere" role="alert">{{.TLSErrorTrust}}</div>{{end}}
+			{{if .TLSDoneTrust}}<p class="tw-font-semibold" role="status" tabindex="-1" autofocus>{{.TLSDoneTrust}}</p>{{end}}
+			<form class="ui form ignore-dirty" method="post" action="{{AppSubUrl}}/-/admin/tls/trust">
+				<div class="field{{if .TLSErrorTrust}} error{{end}}">
+					<label for="slithub-tls-ca">{{ctx.Locale.Tr "slithub.tls.trust_label"}}</label>
+					<p id="slithub-tls-ca-hint">{{ctx.Locale.Tr "slithub.tls.trust_hint"}}</p>
+					<textarea id="slithub-tls-ca" name="bundle" rows="8" spellcheck="false" aria-describedby="{{if .TLSErrorTrust}}slithub-tls-trust-error {{end}}slithub-tls-ca-hint"{{if .TLSErrorTrust}} aria-invalid="true"{{end}}>{{.TLSBundle}}</textarea>
+				</div>
+				{{if .TLSFingerprints}}
+				<div class="field">
+					<p class="tw-font-semibold">{{ctx.Locale.Tr "slithub.tls.trust_fingerprints"}}</p>
+					<ul>{{range .TLSFingerprints}}<li class="tw-break-anywhere"><code>{{.}}</code></li>{{end}}</ul>
+				</div>
+				{{end}}
+				<button type="submit" class="ui primary button">{{ctx.Locale.Tr "save"}}</button>
+			</form>
+		</div>
+	</div>
+{{template "admin/layout_footer" .}}

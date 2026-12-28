@@ -1,0 +1,13 @@
+{{template "base/head" .}}
+<div role="main" aria-label="{{.Title}}" class="page-content"{{if or .PageIsAdmin .PageIsLogin}} id="slithub-main" tabindex="-1"{{end}}>{{/* slithub: BR-IAM-03-023 */}}
+	<div class="ui container">
+		<div class="status-page-error">
+			<div class="status-page-error-title">403 Forbidden</div>
+			<div class="tw-text-center">
+				<div class="tw-my-4">{{ctx.Locale.Tr "slithub.status.forbidden"}}</div>
+				<a class="tw-block tw-my-4" href="{{AppSubUrl}}/">{{ctx.Locale.Tr "dashboard"}}</a>
+			</div>
+		</div>
+	</div>
+</div>
+{{template "base/footer" .}}

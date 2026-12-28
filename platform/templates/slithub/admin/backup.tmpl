@@ -1,0 +1,75 @@
+{{template "admin/layout_head" (dict "pageClass" "admin backup")}}
+	<div class="admin-setting-content">
+		<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.backup.title"}}</h4>
+		<div class="ui attached segment">
+			<form class="ui form" action="{{AppSubUrl}}/-/admin/backup" method="post">
+				<div class="field">
+					<label for="backup_volume">{{ctx.Locale.Tr "slithub.backup.volume"}}</label>
+					<input id="backup_volume" name="volume_path" maxlength="{{.BackupWidths.Volume}}" value="{{.VolumeValue}}">
+					<p class="help">{{ctx.Locale.Tr "slithub.backup.volume_help"}}</p>
+				</div>
+				<div class="field">
+					<label for="backup_schedule">{{ctx.Locale.Tr "slithub.backup.schedule"}}</label>
+					<input id="backup_schedule" name="schedule" maxlength="{{.BackupWidths.Schedule}}" value="{{.Backup.Schedule}}">
+					<p class="help">{{ctx.Locale.Tr "slithub.backup.schedule_help"}}</p>
+				</div>
+				<div class="field">
+					<label for="backup_keep">{{ctx.Locale.Tr "slithub.backup.keep_time"}}</label>
+					<input id="backup_keep" name="keep_time" maxlength="{{.BackupWidths.Keep}}" value="{{.Backup.KeepTime}}">
+					<p class="help">{{ctx.Locale.Tr "slithub.backup.keep_time_help"}}</p>
+				</div>
+				<button class="ui primary button">{{ctx.Locale.Tr "slithub.backup.save"}}</button>
+			</form>
+			<div class="divider"></div>
+			<div id="slithub-backup-remote">
+				<h5>{{ctx.Locale.Tr "slithub.backup.remote"}}</h5>
+				{{if .RemoteError}}
+					<div class="ui error message">{{.RemoteError}}</div>
+				{{else if .Remote}}
+					<p class="tw-break-anywhere">{{ctx.Locale.Tr "slithub.backup.remote_on" .Remote.Bucket .Remote.Endpoint .Remote.Prefix}}</p>
+					{{if eq .Remote.Encryption "s3"}}
+						<p>{{ctx.Locale.Tr "slithub.backup.remote_sse_s3"}}</p>
+					{{else}}
+						<div class="ui warning message">{{ctx.Locale.Tr "slithub.backup.remote_sse_none"}}</div>
+					{{end}}
+				{{else}}
+					<p>{{ctx.Locale.Tr "slithub.backup.remote_off"}}</p>
+				{{end}}
+			</div>
+			<div class="divider"></div>
+			<form class="ui form" action="{{AppSubUrl}}/-/admin/backup/run" method="post">
+				<button class="ui button">{{ctx.Locale.Tr "slithub.backup.run_now"}}</button>
+			</form>
+			<p><a href="#slithub-backup-layout">{{ctx.Locale.Tr "slithub.backup.layout"}}</a></p>
+		</div>
+		<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.backup.history"}}</h4>
+		<div class="ui attached table segment">
+			<table class="ui very basic striped table unstackable">
+				<thead><tr>
+					<th>{{ctx.Locale.Tr "slithub.backup.started"}}</th><th>{{ctx.Locale.Tr "slithub.backup.trigger"}}</th><th>{{ctx.Locale.Tr "slithub.backup.status"}}</th>
+					<th>{{ctx.Locale.Tr "slithub.backup.size"}}</th><th>{{ctx.Locale.Tr "slithub.backup.snapshot"}}</th><th>{{ctx.Locale.Tr "slithub.backup.error"}}</th>
+				</tr></thead>
+				<tbody>
+					{{range .Runs}}
+					{{/* one line: the row text reads "<started> <trigger> <status> ..." without line breaks between the cells */}}
+					<tr><td>{{.Started}}</td><td>{{.Trigger}}</td><td class="slithub-backup-status" data-status="{{.Status}}">{{.Status}}</td><td>{{.Size}}</td><td>{{if .Removed}}{{ctx.Locale.Tr "slithub.backup.removed"}}{{else}}{{.Snapshot}}{{end}}</td><td>{{.Error}}</td></tr>
+					{{else}}
+					<tr><td colspan="6">{{ctx.Locale.Tr "slithub.backup.none"}}</td></tr>
+					{{end}}
+				</tbody>
+			</table>
+		</div>
+		{{template "base/paginate" .}}
+		<h4 class="ui top attached header" id="slithub-backup-layout">{{ctx.Locale.Tr "slithub.backup.layout"}}</h4>
+		<div class="ui attached table segment">
+			<p>{{ctx.Locale.Tr "slithub.backup.layout_help"}}</p>
+			<table class="ui very basic striped table unstackable">
+				<tbody>
+					{{range .Layout}}
+					<tr><td><code>{{.Path}}</code></td><td>{{.DataTypes}}</td><td>{{.Description}}</td></tr>
+					{{end}}
+				</tbody>
+			</table>
+		</div>
+	</div>
+{{template "admin/layout_footer" .}}

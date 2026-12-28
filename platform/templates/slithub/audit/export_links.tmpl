@@ -1,0 +1,6 @@
+{{if .SlithubAuditExportURL}}
+<div class="tw-flex tw-gap-2 tw-mt-2">
+	<a class="ui small button" href="{{printf "%s?format=csv&%s" .SlithubAuditExportURL .SlithubAuditQuery}}">{{ctx.Locale.Tr "slithub.audit.export_csv"}}</a>
+	<a class="ui small button" href="{{printf "%s?format=json&%s" .SlithubAuditExportURL .SlithubAuditQuery}}">{{ctx.Locale.Tr "slithub.audit.export_json"}}</a>
+</div>
+{{end}}

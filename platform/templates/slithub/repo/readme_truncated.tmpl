@@ -1,0 +1,5 @@
+<div class="ui info message">
+	{{ctx.Locale.Tr "slithub.readme.truncated" .SlithubReadmeLimitKiB .SlithubReadmeLimitKiB}}
+	{{$kind := "raw"}}{{if .IsLFSFile}}{{$kind = "media"}}{{end}}
+	<a href="{{SlithubContentURL ctx (printf "%s/%s/%s/%s" .RepoLink $kind .RefTypeNameSubURL (PathEscapeSegments .SlithubReadmePath))}}">{{ctx.Locale.Tr "slithub.readme.view_raw"}}</a>{{/* slithub: BR-REPO-04-008 */}}
+</div>

@@ -1,0 +1,15 @@
+{{template "base/head" .}}
+<div role="main" aria-label="{{.Title}}" class="page-content ui container">
+	<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.org.twofactor_confirm_title"}}</h4>
+	<div class="ui attached segment">
+		<p>{{ctx.Locale.TrN .SlithubRemovalCount "slithub.org.twofactor_confirm_1" "slithub.org.twofactor_confirm_n" .SlithubRemovalCount .Org.Name}}</p>
+		<form class="ui form" method="post" action="{{.OrgLink}}/settings">
+			{{.CsrfTokenHtml}}
+			{{range .SlithubRepost}}<input type="hidden" name="{{.Name}}" value="{{.Value}}">
+			{{end}}<input type="hidden" name="slithub_twofactor_confirm" value="1">
+			<button class="ui red button" type="submit">{{ctx.Locale.Tr "slithub.org.twofactor_confirm_submit"}}</button>
+			<a class="ui button" href="{{.OrgLink}}/settings">{{ctx.Locale.Tr "slithub.org.twofactor_cancel"}}</a>
+		</form>
+	</div>
+</div>
+{{template "base/footer" .}}

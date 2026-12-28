@@ -1,0 +1,27 @@
+{{/* slithub: BR-IAM-03-007 refusal page of SSO enforcement (contract S33 section 4, 007 #1); it never redirects */}}
+{{template "base/head" .}}
+{{if and .SlithubSSORefusal .SlithubSSORefusal.IP}}{{/* slithub: BR-ORG-04-018 refusal by the IP allow lists: no IdP line */}}
+<div role="main" aria-label="{{ctx.Locale.Tr "slithub.ipallow.refused_title"}}" class="page-content">
+	<div class="ui container tw-max-w-2xl">
+		<h3 class="ui top attached header">{{ctx.Locale.Tr "slithub.ipallow.refused_title"}}</h3>
+		<div class="ui attached segment">
+			<p>{{.SlithubSSORefusal.Message}}</p>
+		</div>
+	</div>
+</div>
+{{else}}
+<div role="main" aria-label="{{ctx.Locale.Tr "slithub.sso.refused_title"}}" class="page-content">
+	<div class="ui container">
+		<div class="tw-max-w-2xl tw-m-auto">{{/* not on .ui.container: the width utility replaces its phone max-width (BR-IAM-03-007) */}}
+		<h3 class="ui top attached header">{{ctx.Locale.Tr "slithub.sso.refused_title"}}</h3>
+		<div class="ui attached segment">
+			<p>{{ctx.Locale.Tr "slithub.sso.refused_text"}}</p>
+			{{with .SlithubSSORefusal}}
+			{{if .Link}}<a class="ui primary button slithub-sso-idp" href="{{.Link}}">{{ctx.Locale.Tr "slithub.sso.refused_link"}}</a>{{else}}<p>{{ctx.Locale.Tr "slithub.sso.no_idp"}}</p>{{end}}
+			{{end}}
+		</div>
+		</div>
+	</div>
+</div>
+{{end}}
+{{template "base/footer" .}}

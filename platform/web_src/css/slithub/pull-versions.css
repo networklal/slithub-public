@@ -1,0 +1,5 @@
+/* BR-CR-02-012: a version or snapshot view with an end outside the commit list is read only (display only). */
+.slithub-version-view #review-box,
+.slithub-version-view .add-code-comment {
+  display: none;
+}

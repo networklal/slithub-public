@@ -1,0 +1,175 @@
+@import "./theme-gitea-dark.css";
+
+gitea-theme-meta-info {
+  --theme-display-name: "slithub dark";
+  --theme-color-scheme: "dark";
+}
+
+/* slithub: NFR-030 the look of design-system.md section 9; a variable that is not set here keeps its Gitea value */
+:root {
+  /* shape and fonts (tokens radius.control, radius.overlay, font.text, font.mono; fallback stacks, the web fonts are not in the repository) */
+  --border-radius: 2px;
+  --border-radius-medium: 4px;
+  --fonts-proportional: "Segoe UI", system-ui;
+  --fonts-monospace: consolas, ui-monospace, monospace, var(--fonts-emoji);
+  /* action.primary and its steps; the hover value is lighter, so hover and active are set here */
+  --color-primary: #7cc7d4;
+  --color-primary-contrast: #0a2228;
+  --color-primary-dark-1: #8ccbd5;
+  --color-primary-dark-2: #9cd0d6;
+  --color-primary-dark-3: #add4d8;
+  --color-primary-dark-4: #bdd8d9;
+  --color-primary-dark-5: #cdddda;
+  --color-primary-dark-6: #dbe1db;
+  --color-primary-dark-7: #e8e4dc;
+  --color-primary-light-1: #a3d9e2;
+  --color-primary-light-2: #67a3ae;
+  --color-primary-light-3: #528088;
+  --color-primary-light-4: #3d5c63;
+  --color-primary-light-5: #2d4246;
+  --color-primary-light-6: #16343a;
+  --color-primary-light-7: #132024;
+  --color-primary-alpha-10: #7cc7d419;
+  --color-primary-alpha-20: #7cc7d433;
+  --color-primary-alpha-30: #7cc7d433;
+  --color-primary-alpha-40: #7cc7d466;
+  --color-primary-alpha-50: #7cc7d480;
+  --color-primary-alpha-60: #7cc7d499;
+  --color-primary-alpha-70: #7cc7d4b3;
+  --color-primary-alpha-80: #7cc7d4cc;
+  --color-primary-alpha-90: #7cc7d4e1;
+  --color-primary-hover: #a3d9e2;
+  --color-primary-active: #a3d9e2;
+  --color-accent: var(--color-primary);
+  /* border.rule and its steps, at the luminance of the Gitea steps */
+  --color-secondary: #30353a;
+  --color-secondary-dark-1: #45494e;
+  --color-secondary-dark-2: #4e5257;
+  --color-secondary-dark-3: #5f6266;
+  --color-secondary-dark-4: #707477;
+  --color-secondary-dark-5: #7f8285;
+  --color-secondary-dark-6: #8c8f92;
+  --color-secondary-dark-7: #9b9d9f;
+  --color-secondary-dark-8: #a9abad;
+  --color-secondary-dark-9: #afb1b3;
+  --color-secondary-dark-10: #bdbec0;
+  --color-secondary-dark-11: #c9cacc;
+  --color-secondary-dark-12: #d2d4d5;
+  --color-secondary-dark-13: #d5d6d7;
+  --color-secondary-light-1: #30353a;
+  --color-secondary-light-2: #2a2e33;
+  --color-secondary-light-3: #1e2125;
+  --color-secondary-light-4: #181a1d;
+  --color-secondary-alpha-10: #30353a19;
+  --color-secondary-alpha-20: #30353a33;
+  --color-secondary-alpha-30: #30353a4b;
+  --color-secondary-alpha-40: #30353a66;
+  --color-secondary-alpha-50: #30353a80;
+  --color-secondary-alpha-60: #30353a99;
+  --color-secondary-alpha-70: #30353ab3;
+  --color-secondary-alpha-80: #30353acc;
+  --color-secondary-alpha-90: #30353ae1;
+  --color-timeline: #30353a;
+  /* named colours; the fills are light here, so the text and marks on them (--color-white) are ink */
+  --color-white: #131517;
+  --color-red: #ff9aa8;
+  --color-red-light: #ff9aa8;
+  --color-red-dark-1: #ffaeb9;
+  --color-red-dark-2: #ffc2cb;
+  --color-green: #6fcf8e;
+  --color-green-light: #8cd9a5;
+  --color-green-dark-1: #8cd9a5;
+  --color-green-dark-2: #a9e2bb;
+  --color-yellow: #e8b54a;
+  --color-yellow-light: #edc46e;
+  --color-yellow-dark-1: #edc46e;
+  --color-yellow-dark-2: #f1d392;
+  --color-grey: #a5aaaf;
+  --color-grey-light: #a5aaaf;
+  --color-orange: #d3702f;
+  --color-orange-dark-1: #dc8d59;
+  --color-orange-dark-2: #e5a982;
+  --color-blue: #4691c9;
+  --color-violet: #ad92ea;
+  --color-purple: #ba6bd5;
+  --color-purple-dark-1: #c889dd;
+  --color-red-badge: #ff9aa8;
+  --color-red-badge-bg: #ff9aa81a;
+  --color-red-badge-hover-bg: #ff9aa84d;
+  --color-green-badge: #6fcf8e;
+  --color-green-badge-bg: #6fcf8e1a;
+  --color-green-badge-hover-bg: #6fcf8e4d;
+  --color-yellow-badge: #e8b54a;
+  --color-yellow-badge-bg: #e8b54a1a;
+  --color-yellow-badge-hover-bg: #e8b54a4d;
+  --color-orange-badge: #d3702f;
+  --color-orange-badge-bg: #d3702f1a;
+  --color-orange-badge-hover-bg: #d3702f4d;
+  --color-logo: #ff6a45;
+  /* diff */
+  --color-diff-added-fg: #6fcf8e;
+  --color-diff-added-linenum-bg: #1c3d28;
+  --color-diff-added-row-bg: #16301f;
+  --color-diff-added-row-border: #1c3d28;
+  --color-diff-added-word-bg: #1f452d;
+  --color-diff-moved-row-bg: #33320f;
+  --color-diff-removed-fg: #ff9aa8;
+  --color-diff-removed-linenum-bg: #4a232b;
+  --color-diff-removed-row-bg: #3a1c22;
+  --color-diff-removed-row-border: #4a232b;
+  --color-diff-removed-word-bg: #5a2933;
+  --color-diff-inactive: #212529;
+  --color-syntax-comment: #9dabc0;
+  --color-syntax-output: #9dabc0;
+  /* feedback */
+  --color-error-border: #ff9aa866;
+  --color-error-bg: #3a1c22;
+  --color-error-bg-active: #5a2933;
+  --color-error-bg-hover: #4a232b;
+  --color-error-text: #ff9aa8;
+  --color-success-border: #6fcf8e66;
+  --color-success-bg: #16301f;
+  --color-success-text: #6fcf8e;
+  --color-warning-border: #e8b54a66;
+  --color-warning-bg: #33290f;
+  --color-warning-text: #e8b54a;
+  --color-info-border: #7cc7d466;
+  --color-info-bg: #16343a;
+  --color-info-text: #7cc7d4;
+  /* surfaces and text */
+  --color-body: #131517;
+  --color-box-header: #212529;
+  --color-box-body: #1a1d20;
+  --color-box-body-highlight: #16343a;
+  --color-text-dark: #e8e4dc;
+  --color-text: #e8e4dc;
+  --color-text-light: #b8bcc1;
+  --color-text-light-1: #b8bcc1;
+  --color-text-light-2: #a5aaaf;
+  --color-text-light-3: #a5aaaf;
+  --color-input-background: #1a1d20;
+  --color-input-toggle-background: #6e747b;
+  --color-input-border: #6e747b;
+  --color-hover-opaque: #212529;
+  --color-menu: #1a1d20;
+  --color-card: #1a1d20;
+  --color-button: #1a1d20;
+  --color-code-bg: #1a1d20;
+  --color-shadow: #1c202424;
+  --color-secondary-bg: #212529;
+  --color-expand-button: #1c424a;
+  --color-caret: var(--color-text-dark);
+  --color-nav-bg: #212529;
+  --color-secondary-nav-bg: #212529;
+  --color-small-accent: #16343a;
+}
+
+/* a shadow does not show on ink: raised surfaces and the ink marks get the control border (sections 5 and 9) */
+.ui.dropdown .menu,
+.tippy-box {
+  border-color: var(--color-input-border);
+}
+
+img:is([src$="/img/logo.svg"], [src$="/img/avatar_default.png"]):not(.markup *) {
+  outline: 1px solid var(--color-input-border);
+}

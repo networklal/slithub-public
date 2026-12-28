@@ -1,0 +1,35 @@
+{{/* slithub: BR-ORG-03-008 BR-ORG-03-027 organisation workflow policy and pipeline variables role (contract S28 section 4.3) */}}
+<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.actions.policy_heading"}}</h4>
+<div class="ui attached segment">
+	<form class="ui form" method="post" action="{{.Link}}">
+		{{.CsrfTokenHtml}}
+		<input type="hidden" name="slithub_ci_policy" value="save">
+		{{if .SlithubCIPolicyLocked}}<p class="help">{{ctx.Locale.Tr "slithub.actions.policy_locked"}}</p>{{end}}
+		{{range $p := .SlithubCIPolicies}}
+		<div class="field">
+			<input id="slithub-policy-{{$p}}" type="radio" name="slithub_execution_policy" value="{{$p}}" {{if eq $.SlithubCIPolicy $p}}checked{{end}} {{if $.SlithubCIPolicyLocked}}disabled{{end}}>
+			<label for="slithub-policy-{{$p}}">{{ctx.Locale.Tr (print "slithub.actions.policy_" $p)}}</label>
+		</div>
+		{{end}}
+		<div class="field">
+			<label for="slithub-allowed-actions">{{ctx.Locale.Tr "slithub.actions.allowed_actions"}}</label>
+			<textarea id="slithub-allowed-actions" name="slithub_allowed_actions" rows="4" {{if .SlithubCIPolicyLocked}}disabled{{end}}>{{.SlithubAllowedActions}}</textarea>
+			<p class="help">{{ctx.Locale.Tr "slithub.actions.allowed_actions_help"}}</p>
+		</div>
+		<div class="field">
+			<label for="slithub-variables-role">{{ctx.Locale.Tr "slithub.actions.variables_role"}}</label>
+			<select id="slithub-variables-role" name="slithub_variables_role" {{if .SlithubCIPolicyLocked}}disabled{{end}}>
+				{{range $r := .SlithubVariablesRoles}}<option value="{{$r}}" {{if eq $.SlithubVariablesRole $r}}selected{{end}}>{{ctx.Locale.Tr (print "slithub.actions.role_" $r)}}</option>{{end}}
+			</select>
+		</div>
+		<div class="field">
+			<button type="submit" class="ui primary button" {{if .SlithubCIPolicyLocked}}disabled{{end}}>{{ctx.Locale.Tr "slithub.actions.policy_save"}}</button>
+		</div>
+	</form>
+	<div class="divider"></div>
+	<form class="ui form" method="post" action="{{.Link}}">
+		{{.CsrfTokenHtml}}
+		<input type="hidden" name="slithub_ci_policy" value="migrate">
+		<button type="submit" class="ui button">{{ctx.Locale.Tr "slithub.actions.variables_migrate"}}</button>
+	</form>
+</div>

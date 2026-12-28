@@ -1,0 +1,20 @@
+{{/* slithub: BR-IAM-03-008 SSO authorization of one token or SSH key (contract S33 section 4) */}}
+{{$kind := .Kind}}{{$id := .ID}}
+{{with .V}}{{$set := .Authorized}}
+<div class="item-body flex-text-inline">
+	{{range .Units}}
+	<form class="ui form ignore-dirty tw-inline" method="post" action="{{AppSubUrl}}/user/settings/sso_authorizations">
+		<input type="hidden" name="org_id" value="{{.OwnerID}}">
+		<input type="hidden" name="kind" value="{{$kind}}">
+		<input type="hidden" name="credential_id" value="{{$id}}">
+		{{if index $set (printf "%d/%s/%d" .OwnerID $kind $id)}}
+		<input type="hidden" name="action" value="revoke">
+		<button type="submit" class="ui tiny button">{{ctx.Locale.Tr "slithub.sso.revoke"}}</button>
+		{{else}}
+		<input type="hidden" name="action" value="authorize">
+		<button type="submit" class="ui tiny primary button">{{ctx.Locale.Tr "slithub.sso.authorize" .Name}}</button>
+		{{end}}
+	</form>
+	{{end}}
+</div>
+{{end}}

@@ -1,0 +1,11 @@
+{{if .}}
+<div class="item-body tw-text-12">
+	{{if .Description}}<div>{{.Description}}</div>{{end}}
+	<div>
+		{{if .ExpiresUnix}}{{ctx.Locale.Tr "slithub.token.expires_on" (DateUtils.AbsoluteShort .ExpiresUnix)}}{{else}}{{ctx.Locale.Tr "slithub.token.no_expiry"}}{{end}}
+		{{if .RevokedUnix}} — <span class="tw-text-red">{{ctx.Locale.Tr "slithub.token.revoked_on" (DateUtils.AbsoluteShort .RevokedUnix)}}</span>{{else if .Blocked}} — <span class="tw-text-red">{{ctx.Locale.Tr "slithub.token.blocked"}}</span>{{end}}
+	</div>
+	{{if .LastUsedUnix}}<div>{{ctx.Locale.Tr "settings.last_used"}} {{DateUtils.AbsoluteShort .LastUsedUnix}}</div>{{end}}
+	{{if .RecentIPs}}<div>{{ctx.Locale.Tr "slithub.token.recent_ips" .RecentIPs}}</div>{{end}}
+</div>
+{{end}}

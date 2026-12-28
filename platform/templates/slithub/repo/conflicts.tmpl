@@ -1,0 +1,61 @@
+{{template "base/head" .}}
+<div role="main" aria-label="{{.Title}}" class="page-content repository slithub-conflict-page">
+	{{template "repo/header" .}}
+	<div class="ui container">
+		{{template "base/alert" .}}
+		{{$view := .SlithubConflictView}}
+		<h2 class="ui header">{{ctx.Locale.Tr "slithub.conflict.resolve"}}</h2>
+		<p><a href="{{.Issue.Link}}">#{{.Issue.Index}} {{.Issue.Title}}</a></p>
+		{{if .SlithubConflictNewBranch}}
+			<div class="ui warning message slithub-conflict-new-branch">{{ctx.Locale.Tr "slithub.conflict.new_branch" $view.HeadBranch}}</div>
+		{{end}}
+		{{if $view.Complex}}
+			<div class="ui warning message slithub-conflict-complex">{{ctx.Locale.Tr "slithub.conflict.complex"}}</div>
+			{{template "slithub/repo/conflict_cli" (dict "Steps" $view.Steps "Open" true)}}
+		{{else}}
+			<form class="ui form form-fetch-action ignore-dirty slithub-conflict-form" method="post" action="{{.Link}}" data-global-init="initSlithubConflictResolver"
+				data-source-branch="{{$view.HeadBranch}}" data-target-branch="{{$view.BaseBranch}}"
+				data-text-left="{{ctx.Locale.Tr "slithub.conflict.left"}}" data-text-done="{{ctx.Locale.Tr "slithub.conflict.done"}}" data-text-editing="{{ctx.Locale.Tr "slithub.conflict.editing"}}"
+				data-text-chose-ours="{{ctx.Locale.Tr "slithub.conflict.chose_ours"}}" data-text-chose-theirs="{{ctx.Locale.Tr "slithub.conflict.chose_theirs"}}">
+				<input type="hidden" name="head_commit_id" value="{{$view.HeadCommitID}}">
+				<input type="hidden" name="base_commit_id" value="{{$view.BaseCommitID}}">
+				<p>{{ctx.Locale.Tr "slithub.conflict.intro"}}</p>
+				{{range $file := $view.Files}}
+					<div class="ui segment slithub-conflict-file" data-path="{{$file.Path}}" data-segments="{{JsonUtils.EncodeToString $file.Segments}}">
+						<div class="flex-text-block">
+							<strong class="slithub-conflict-path">{{$file.Path}}</strong>
+							<span class="slithub-conflict-status" role="status">{{ctx.Locale.Tr "slithub.conflict.left" $file.Blocks}}</span>
+							<button type="button" class="ui small button slithub-conflict-edit">{{ctx.Locale.Tr "slithub.conflict.edit"}}</button>
+						</div>
+						<div class="slithub-conflict-view">
+							{{range $segment := $file.Segments}}
+								{{if $segment.Conflict}}
+									<div class="ui secondary segment slithub-conflict-block">
+										<strong>{{ctx.Locale.Tr "slithub.conflict.ours_label" $view.HeadBranch}}</strong>
+										<pre>{{$segment.Ours}}</pre>
+										<button type="button" class="ui small button" data-side="ours">{{ctx.Locale.Tr "slithub.conflict.use_ours"}}</button>
+										<div class="divider"></div>
+										<strong>{{ctx.Locale.Tr "slithub.conflict.theirs_label" $view.BaseBranch}}</strong>
+										<pre>{{$segment.Theirs}}</pre>
+										<button type="button" class="ui small button" data-side="theirs">{{ctx.Locale.Tr "slithub.conflict.use_theirs"}}</button>
+									</div>
+								{{else}}
+									<pre class="slithub-conflict-plain">{{$segment.Text}}</pre>
+								{{end}}
+							{{end}}
+						</div>
+						<div class="slithub-conflict-editor tw-hidden">
+							<textarea class="slithub-conflict-text tw-font-mono" rows="20" aria-label="{{$file.Path}}"></textarea>
+							<button type="button" class="ui button slithub-conflict-mark">{{ctx.Locale.Tr "slithub.conflict.mark"}}</button>
+							<div class="ui error text slithub-conflict-markers-left tw-hidden" role="alert">{{ctx.Locale.Tr "slithub.conflict.markers_left"}}</div>
+						</div>
+						<input type="hidden" name="path" value="{{$file.Path}}">
+						<input type="hidden" name="content" value="">
+					</div>
+				{{end}}
+				<button type="submit" class="ui primary button slithub-conflict-commit" disabled>{{ctx.Locale.Tr "slithub.conflict.commit"}}</button>
+			</form>
+		{{end}}
+	</div>
+</div>
+{{template "base/footer" .}}

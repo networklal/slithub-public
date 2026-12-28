@@ -1,0 +1,12 @@
+{{if .SnippetFindings}}
+	<div id="snippet-findings" class="ui warning message" role="alert">
+		<div class="header">{{ctx.Locale.Tr "slithub.snippet.findings_title"}}</div>
+		<ul>
+			{{range .SnippetFindings}}
+				<li class="slithub-snippet-finding tw-break-anywhere" data-pattern="{{.Pattern}}" data-path="{{.Path}}" data-commit="{{.CommitSHA}}">{{if .Path}}{{ctx.Locale.Tr "slithub.snippet.finding_file" .Pattern .Path (ShortSha .CommitSHA)}}{{else}}{{ctx.Locale.Tr "slithub.snippet.finding_meta" .Pattern}}{{end}}</li>
+			{{end}}
+		</ul>
+		{{if gt .SnippetFindingsMore 0}}<p id="snippet-findings-more">{{ctx.Locale.Tr "slithub.snippet.findings_more" .SnippetFindingsMore}}</p>{{end}}
+		<p>{{ctx.Locale.Tr "slithub.snippet.findings_help"}}</p>
+	</div>
+{{end}}

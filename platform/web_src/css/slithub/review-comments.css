@@ -1,0 +1,54 @@
+/* slithub: line ranges and file comments of code reviews (contract W18-CR03a) */
+.slithub-range input[type="number"] {
+  width: 7em !important;
+}
+
+.code-diff tr.slithub-range-selected td {
+  background: var(--color-highlight-bg);
+}
+
+.slithub-comment-range {
+  font-size: 0.9em;
+}
+
+.slithub-file-comments {
+  border-left: 1px solid var(--color-secondary);
+  border-right: 1px solid var(--color-secondary);
+}
+
+.slithub-file-comments:not(:has(.conversation-holder)) {
+  display: none;
+}
+
+.slithub-file-comments .conversation-holder {
+  margin: 0;
+  padding: 0.5em;
+}
+
+.slithub-suggestion-diff {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--fonts-monospace);
+  white-space: pre-wrap;
+}
+
+.slithub-suggestion-diff td {
+  padding: 0 8px;
+}
+
+.slithub-suggestion-removed {
+  background: var(--color-diff-removed-row-bg);
+}
+
+.slithub-suggestion-added {
+  background: var(--color-diff-added-row-bg);
+}
+
+/* only the first block is the suggestion: it is shown as the table above, later blocks stay code */
+.render-content:has(> .slithub-suggestion) > .code-block-container:has(code.language-suggestion) {
+  display: none;
+}
+
+.render-content:has(> .slithub-suggestion) > .code-block-container:has(code.language-suggestion) ~ .code-block-container:has(code.language-suggestion) {
+  display: block;
+}

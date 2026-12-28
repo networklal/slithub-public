@@ -1,0 +1,52 @@
+{{if and ctx.RootData.SignedUserID (not ctx.RootData.Repository.IsArchived)}}
+	<form class="ui form {{if $.hidden}}tw-hidden comment-form{{end}}" action="{{$.root.Issue.Link}}/files/reviews/comments" method="post">
+		<input type="hidden" name="origin" value="{{if $.root.PageIsPullFiles}}diff{{else}}timeline{{end}}">
+		<input type="hidden" name="latest_commit_id" value="{{$.root.AfterCommitID}}">
+		<input type="hidden" name="side" value="{{if $.Side}}{{$.Side}}{{end}}">
+		<input type="hidden" name="line" value="{{if $.Line}}{{$.Line}}{{end}}">
+		<input type="hidden" name="path" value="{{if $.File}}{{$.File}}{{end}}">
+		<input type="hidden" name="diff_start_cid">
+		<input type="hidden" name="diff_end_cid">
+		<input type="hidden" name="diff_base_cid">
+		<div class="field">
+		{{template "shared/combomarkdowneditor" (dict
+			"CustomInit" true
+			"MarkdownEditorContext" (ctx.MiscUtils.MarkdownEditorComment ctx.RootData.Repository)
+			"TextareaName" "content"
+			"TextareaPlaceholder" (ctx.Locale.Tr "repo.diff.comment.placeholder")
+			"DropzoneParentContainer" "form"
+			"DisableAutosize" "true"
+		)}}
+		</div>
+		{{if $.root.IsAttachmentEnabled}}
+			<div class="field">
+				{{template "repo/upload" dict "UploadOptions" ctx.RootData.UploadOptions}}
+			</div>
+		{{end}}
+
+		{{if not $.reply}}{{template "slithub/repo/review_range_inputs"}}{{end}}{{/* slithub: BR-CR-03-001 */}}
+		<div class="field footer">
+			<div class="flex-text-block tw-justify-end">
+				{{if not $.reply}}<button type="button" class="ui tiny basic button slithub-suggest tw-mr-auto">{{ctx.Locale.Tr "slithub.suggestion.suggest"}}</button>{{end}}{{/* slithub: BR-CR-03-004 */}}
+				{{if $.reply}}
+					{{if $.SlithubResolveOption}}{{/* slithub: BR-CR-03-010 */}}
+						<label class="slithub-resolve-option flex-text-block"><input type="checkbox" name="slithub_resolve" value="{{if $.SlithubResolved}}reopen{{else}}resolve{{end}}"> {{if $.SlithubResolved}}{{ctx.Locale.Tr "slithub.review.reopen_thread"}}{{else}}{{ctx.Locale.Tr "slithub.review.resolve_thread"}}{{end}}</label>{{/* slithub: BR-CR-03-010 */}}
+					{{end}}{{/* slithub: BR-CR-03-010 */}}
+					<button class="ui submit primary tiny button btn-reply" type="submit">{{ctx.Locale.Tr "repo.diff.comment.reply"}}</button>
+					<input type="hidden" name="reply" value="{{$.reply}}">
+					<input type="hidden" name="single_review" value="true">
+				{{else}}
+					{{if $.root.CurrentReview}}
+						<button name="pending_review" type="submit" class="ui submit primary tiny button btn-add-comment">{{ctx.Locale.Tr "repo.diff.comment.add_review_comment"}}</button>
+					{{else}}
+						<button name="pending_review" type="submit" class="ui submit primary tiny button btn-start-review">{{ctx.Locale.Tr "repo.diff.comment.start_review"}}</button>
+						<button name="single_review" value="true" type="submit" class="ui submit tiny basic button btn-add-single">{{ctx.Locale.Tr "repo.diff.comment.add_single_comment"}}</button>
+					{{end}}
+				{{end}}
+				{{if or (not $.HasComments) $.hidden}}
+					<button type="button" class="ui submit tiny basic button btn-cancel cancel-code-comment">{{ctx.Locale.Tr "cancel"}}</button>
+				{{end}}
+			</div>
+		</div>
+	</form>
+{{end}}

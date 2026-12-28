@@ -1,0 +1,16 @@
+{{template "user/settings/layout_head" (dict "pageClass" "user settings security")}}
+	<div class="user-setting-content">
+		<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.identity.git_session_title"}}</h4>
+		<div class="ui attached segment">
+			<p>{{ctx.Locale.Tr "slithub.identity.git_session_desc" .SlithubGitSessionMinutes}}</p>
+			{{if .SlithubGitSessionEnd}}<p>{{ctx.Locale.Tr "slithub.identity.git_session_done" .SlithubGitSessionEnd}}</p>{{end}}
+			<form class="ui form" action="{{AppSubUrl}}/user/settings/security/git_session" method="post">
+				<div class="required field">
+					<label for="passcode">{{ctx.Locale.Tr "passcode"}}</label>
+					<input id="passcode" name="passcode" type="text" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]*" maxlength="6" required autofocus>
+				</div>
+				<button type="submit" class="ui primary button">{{ctx.Locale.Tr "slithub.identity.git_session_verify"}}</button>
+			</form>
+		</div>
+	</div>
+{{template "user/settings/layout_footer" .}}

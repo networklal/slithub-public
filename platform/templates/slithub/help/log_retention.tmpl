@@ -1,0 +1,27 @@
+{{template "base/head" .}}
+<div role="main" aria-label="{{.Title}}" class="page-content">
+	<div class="ui container">
+		<h3 class="ui top attached header">{{ctx.Locale.Tr "slithub.logs.title"}}</h3>
+		<div class="ui attached segment">
+			<table class="ui very basic table">
+				<thead>
+					<tr>
+						<th scope="col">{{ctx.Locale.Tr "slithub.logs.class"}}</th>
+						<th scope="col">{{ctx.Locale.Tr "slithub.logs.storage"}}</th>
+						<th scope="col">{{ctx.Locale.Tr "slithub.logs.retention"}}</th>
+					</tr>
+				</thead>
+				<tbody>
+					{{range .LogClasses}}
+					<tr>
+						<td>{{ctx.Locale.Tr .Name}}</td>
+						<td>{{.Storage}}</td>
+						<td>{{if .Days}}{{ctx.Locale.Tr .Retention .Days}}{{else}}{{ctx.Locale.Tr .Retention}}{{end}}</td>
+					</tr>
+					{{end}}
+				</tbody>
+			</table>
+		</div>
+	</div>
+</div>
+{{template "base/footer" .}}

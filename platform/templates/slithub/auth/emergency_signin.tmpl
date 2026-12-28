@@ -1,0 +1,31 @@
+{{template "base/head" .}}
+{{/* slithub: BR-IAM-03-023 */}}
+<div role="main" aria-label="{{.Title}}" class="page-content user signin" id="slithub-main" tabindex="-1">{{/* slithub: BR-IAM-03-023 */}}
+	<div class="ui middle very relaxed page grid">
+		<div class="column tw-flex tw-flex-col tw-gap-4 tw-max-w-2xl tw-m-auto">
+			<div class="ui container fluid">
+			<form class="ui form" action="{{AppSubUrl}}/user/login/recovery" method="post" autocomplete="off"{{if .EmergencyError}} aria-describedby="slithub-emergency-alert"{{end}}>
+				<h1 class="ui top attached header center slithub-size-h4">{{ctx.Locale.Tr "slithub.recovery.emergency_title"}}</h1>
+				<div class="ui attached segment">
+					{{if not .EmergencyError}}{{template "base/alert" .}}{{end}}
+					{{if .EmergencyError}}<div id="slithub-emergency-alert" class="ui negative message" role="alert" tabindex="-1" autofocus data-slithub-result>{{ctx.Locale.Tr "slithub.recovery.emergency_error"}}</div>{{end}}
+					<p id="slithub-emergency-guidance">{{ctx.Locale.Tr "slithub.recovery.emergency_desc"}}</p>
+					<div class="required field">
+						<label for="user_name">{{ctx.Locale.Tr "home.uname_holder"}}</label>
+						<input id="user_name" type="text" name="user_name" autocomplete="username" autocapitalize="off" spellcheck="false" required aria-describedby="slithub-emergency-guidance{{if .EmergencyError}} slithub-emergency-alert{{end}}">
+					</div>
+					<div class="required field">
+						<label for="password">{{ctx.Locale.Tr "slithub.recovery.emergency_code"}}</label>
+						<input id="password" name="password" type="password" autocomplete="one-time-code" autocapitalize="off" spellcheck="false" required{{if .EmergencyError}} aria-describedby="slithub-emergency-alert"{{end}}>
+					</div>
+					{{template "user/auth/captcha" .}}
+					<div class="field">
+						<button type="submit" class="ui primary button tw-w-full">{{ctx.Locale.Tr "slithub.recovery.emergency_submit"}}</button>
+					</div>
+				</div>
+			</form>
+			</div>
+		</div>
+	</div>
+</div>
+{{template "base/footer" .}}

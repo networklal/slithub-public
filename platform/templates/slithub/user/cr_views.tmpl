@@ -1,0 +1,15 @@
+{{/* slithub: BR-CR-01-023 */}}
+{{with .SlithubCRPage}}
+<div class="flex-text-block tw-justify-between tw-flex-wrap tw-mb-3">
+	<div class="ui compact small menu slithub-cr-views">
+		<a class="item{{if eq .View "list"}} active{{end}}" href="?view=list">{{ctx.Locale.Tr "slithub.pulls_dashboard.view_list"}}</a>
+		<a class="item{{if eq .View "workflow"}} active{{end}}" href="?view=workflow">{{ctx.Locale.Tr "slithub.pulls_dashboard.view_workflow"}}</a>
+		<a class="item{{if eq .View "role"}} active{{end}}" href="?view=role">{{ctx.Locale.Tr "slithub.pulls_dashboard.view_role"}}</a>
+	</div>
+	<div class="ui checkbox">
+		<input type="checkbox" id="slithub-show-drafts" autocomplete="off"{{if .ShowDrafts}} checked{{end}}
+			data-fetch-url="{{AppSubUrl}}/pulls/show_drafts?show={{not .ShowDrafts}}" data-fetch-method="post" data-fetch-trigger="change">
+		<label for="slithub-show-drafts">{{ctx.Locale.Tr "slithub.pulls_dashboard.show_drafts"}}</label>
+	</div>
+</div>
+{{end}}

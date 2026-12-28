@@ -1,0 +1,35 @@
+<div class="user-setting-content">
+	<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.session.title"}}</h4>
+	<div class="ui attached segment">
+		<table class="ui very basic table">
+			<thead>
+				<tr>
+					<th>{{ctx.Locale.Tr "slithub.session.address"}}</th>
+					<th>{{ctx.Locale.Tr "slithub.session.agent"}}</th>
+					<th>{{ctx.Locale.Tr "slithub.session.created"}}</th>
+					<th>{{ctx.Locale.Tr "slithub.session.last_seen"}}</th>
+					<th></th>
+				</tr>
+			</thead>
+			<tbody>
+				{{range .SlithubSessions}}
+				<tr>
+					<td><span class="md:tw-sr-only">{{ctx.Locale.Tr "slithub.session.address"}}: </span>{{.IP}}</td>
+					<td class="tw-break-anywhere"><span class="md:tw-sr-only">{{ctx.Locale.Tr "slithub.session.agent"}}: </span>{{.UserAgent}}{{if .Remembered}} <span class="ui tiny label">{{ctx.Locale.Tr "slithub.session.remembered"}}</span>{{end}}{{if .Passkey}} <span class="ui tiny label">{{ctx.Locale.Tr "slithub.session.passkey"}}</span>{{end}}</td>
+					<td><span class="md:tw-sr-only">{{ctx.Locale.Tr "slithub.session.created"}}: </span>{{DateUtils.AbsoluteShort .CreatedAt}}</td>
+					<td><span class="md:tw-sr-only">{{ctx.Locale.Tr "slithub.session.last_seen"}}: </span>{{DateUtils.AbsoluteShort .LastSeenAt}}</td>
+					<td>
+						{{if .Current}}
+						<span class="ui tiny green label">{{ctx.Locale.Tr "slithub.session.current"}}</span>
+						{{else}}
+						<form method="post" action="{{AppSubUrl}}/user/settings/security/sessions/{{.ID}}/revoke">
+							<button class="ui red tiny button">{{ctx.Locale.Tr "slithub.session.revoke"}}</button>
+						</form>
+						{{end}}
+					</td>
+				</tr>
+				{{end}}
+			</tbody>
+		</table>
+	</div>
+</div>

@@ -1,0 +1,17 @@
+{{template "admin/layout_head" (dict "pageClass" "admin slithub-logs")}}
+	<div class="admin-setting-content">
+		<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.obs.logs_title"}}</h4>
+		<div class="ui attached segment"><a href="{{AppSubUrl}}/-/admin/monitor/audit_logs">{{ctx.Locale.Tr "slithub.obs.audit_log_link"}}</a></div>
+		<div class="ui attached segment">
+			{{range .LogFiles}}
+			<h5 class="ui header">{{.Name}}</h5>
+			{{if .Lines}}
+			<pre class="tw-overflow-auto">{{range .Lines}}{{.}}
+{{end}}</pre>
+			{{else}}
+			<p>{{ctx.Locale.Tr "slithub.obs.empty"}}</p>
+			{{end}}
+			{{end}}
+		</div>
+	</div>
+{{template "admin/layout_footer" .}}

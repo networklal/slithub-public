@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:slithub:audit-event:v1",
+  "title": "slithub audit event v1",
+  "type": "object",
+  "required": ["schema_version", "id", "stable_id", "action", "actor", "actor_credential", "impersonator", "target", "scope", "origin", "message", "time", "before", "after", "metadata", "chain"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"type": "integer"},
+    "stable_id": {"type": ["string", "null"]},
+    "action": {"type": "string"},
+    "actor": {"$ref": "#/$defs/entity"},
+    "actor_credential": {"type": "string"},
+    "impersonator": {"anyOf": [{"$ref": "#/$defs/entity"}, {"type": "null"}]},
+    "target": {"$ref": "#/$defs/entity"},
+    "scope": {"$ref": "#/$defs/entity"},
+    "origin": {"enum": ["ui", "api", "cli", "system"]},
+    "message": {"type": "string"},
+    "time": {"type": "string", "format": "date-time"},
+    "before": {},
+    "after": {},
+    "metadata": {"type": ["object", "null"]},
+    "chain": {"anyOf": [{"$ref": "#/$defs/chain"}, {"type": "null"}]}
+  },
+  "$defs": {
+    "entity": {
+      "type": "object",
+      "required": ["type", "id", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {"enum": ["system", "user", "organization", "repository"]},
+        "id": {"type": "integer"},
+        "name": {"type": "string"}
+      }
+    },
+    "chain": {
+      "type": "object",
+      "required": ["seq", "prev_hash", "hash"],
+      "additionalProperties": false,
+      "properties": {
+        "seq": {"type": "integer"},
+        "prev_hash": {"type": "string"},
+        "hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    }
+  }
+}

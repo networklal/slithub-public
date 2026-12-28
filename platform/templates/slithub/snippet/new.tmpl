@@ -1,0 +1,38 @@
+{{template "base/head" .}}
+<div role="main" aria-label="{{.Title}}" class="page-content">
+	<div class="ui container">
+		{{if .SnippetError}}<div class="ui negative message" role="alert">{{.SnippetError}}</div>{{end}}
+		<h3 class="ui top attached header">{{ctx.Locale.Tr "slithub.snippet.new"}}</h3>
+		<div class="ui attached segment">
+			<form class="ui form" action="{{AppSubUrl}}/-/snippets/new" method="post">
+				<div class="field">
+					<label for="snippet-title">{{ctx.Locale.Tr "slithub.snippet.field_title"}}</label>
+					<input id="snippet-title" name="title" value="{{if .Form}}{{.Form.Title}}{{end}}" maxlength="255" required>
+				</div>
+				<div class="field">
+					<label for="snippet-description">{{ctx.Locale.Tr "slithub.snippet.field_description"}}</label>
+					<input id="snippet-description" name="description" type="text" maxlength="2048" value="{{if .Form}}{{.Form.Description}}{{end}}">
+				</div>
+				<div class="field">
+					<label for="snippet-file-name">{{ctx.Locale.Tr "slithub.snippet.field_file_name"}}</label>
+					<input id="snippet-file-name" name="file_name" value="{{if .Form}}{{.Form.FileName}}{{end}}" placeholder="snippet.txt" maxlength="255">
+				</div>
+				<div class="field">
+					<label for="snippet-content">{{ctx.Locale.Tr "slithub.snippet.field_content"}}</label>
+					<textarea id="snippet-content" name="content" class="tw-font-mono" rows="15" required>{{if .Form}}
+{{.Form.Content}}{{end}}</textarea>
+				</div>
+				<fieldset class="grouped fields" role="radiogroup" aria-label="{{ctx.Locale.TrString "slithub.snippet.field_visibility"}}">
+					{{range .Levels}}
+						<div class="field">
+							<label><input type="radio" name="visibility" value="{{.}}"{{if eq . $.Level}} checked{{end}}> {{ctx.Locale.Tr (print "slithub.snippet.choice_" .)}}</label>
+						</div>
+					{{end}}
+					{{if .Restricted}}<p class="help">{{ctx.Locale.Tr "slithub.snippet.restricted"}}</p>{{end}}
+				</fieldset>
+				<button class="ui primary button" type="submit">{{ctx.Locale.Tr "slithub.snippet.create"}}</button>
+			</form>
+		</div>
+	</div>
+</div>
+{{template "base/footer" .}}

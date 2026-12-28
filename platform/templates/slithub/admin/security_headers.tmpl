@@ -1,0 +1,27 @@
+<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.headers.title"}}</h4>
+<div class="ui attached segment">
+	<form class="ui form ignore-dirty" method="post" action="{{AppSubUrl}}/-/admin/config/settings/headers">
+		<div class="field">
+			<label for="slithub-referrer-policy">{{ctx.Locale.Tr "slithub.headers.referrer_policy"}}</label>
+			<select id="slithub-referrer-policy" name="referrer_policy">
+				{{range .SlithubReferrerPolicies}}<option value="{{.}}" {{if eq . $.SlithubHeaders.ReferrerPolicy}}selected{{end}}>{{.}}</option>{{end}}
+			</select>
+		</div>
+		<div class="field">
+			<label for="slithub-hsts-max-age">{{ctx.Locale.Tr "slithub.headers.hsts_max_age"}}</label>
+			<input id="slithub-hsts-max-age" name="hsts_max_age_seconds" type="number" min="0" value="{{.SlithubHeaders.HstsMaxAgeSeconds}}">
+			<p class="help">{{ctx.Locale.Tr "slithub.headers.hsts_warning"}}</p>
+		</div>
+		<div class="field">
+			<input id="slithub-hsts-subdomains" name="hsts_include_subdomains" type="checkbox" {{if .SlithubHeaders.HstsIncludeSubdomains}}checked{{end}}>
+			<label for="slithub-hsts-subdomains">{{ctx.Locale.Tr "slithub.headers.hsts_include_subdomains"}}</label>
+		</div>
+		<div class="field">
+			<input id="slithub-tls-redirect" name="tls_redirect" type="checkbox" {{if .SlithubHeaders.TLSRedirect}}checked{{end}}>
+			<label for="slithub-tls-redirect">{{ctx.Locale.Tr "slithub.headers.tls_redirect"}}</label>
+		</div>
+		<div class="field">
+			<button type="submit" class="ui primary button">{{ctx.Locale.Tr "slithub.headers.save"}}</button>
+		</div>
+	</form>
+</div>

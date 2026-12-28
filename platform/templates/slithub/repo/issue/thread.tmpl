@@ -1,0 +1,74 @@
+{{/* slithub: BR-COLLAB-02-001: the thread below a top-level comment */}}
+{{$data := .ctxData}}
+{{$root := .root}}
+{{with index $data.SlithubThreads $root.ID}}
+	{{$view := .}}
+	{{if .Replies}}
+		<div class="slithub-thread tw-mt-2 tw-pl-4">
+			{{range .Replies}}
+				<div class="comment slithub-thread-comment tw-mt-2" id="{{.HashTag}}">
+					<div class="comment-header" role="heading" aria-level="4">
+						<div class="comment-header-left">
+							<span class="comment-text-line">
+								{{if .OriginalAuthor}}
+									<span class="tw-text-text tw-font-semibold">{{.OriginalAuthor}}</span>
+								{{else}}
+									{{template "shared/user/authorlink" .Poster}}
+								{{end}}
+								{{ctx.Locale.Tr "repo.issues.commented_at" .HashTag (DateUtils.TimeSince .CreatedUnix)}}
+							</span>
+						</div>
+						<div class="comment-header-right">
+							{{template "repo/issue/view_content/show_role" dict "ShowRole" .ShowRole}}
+							{{if not $data.Repository.IsArchived}}
+								{{template "repo/issue/view_content/add_reaction" dict "ActionURL" (printf "%s/comments/%d/reactions" $data.RepoLink .ID)}}
+							{{end}}
+							{{template "repo/issue/view_content/context_menu" dict "item" . "delete" true "issue" true "diff" false "IsCommentPoster" (and $data.IsSigned (eq $data.SignedUserID .PosterID))}}
+						</div>
+					</div>
+					<div class="ui attached segment comment-body" role="article">
+						<div class="render-content markup" {{if or $data.Permission.IsAdmin $data.HasIssuesOrPullsWritePermission (and $data.IsSigned (eq $data.SignedUserID .PosterID))}}data-can-edit="true"{{end}}>
+							{{if .RenderedContent}}
+								{{.RenderedContent}}
+							{{else}}
+								<span class="no-content">{{ctx.Locale.Tr "repo.issues.no_content"}}</span>
+							{{end}}
+						</div>
+						<div id="{{.HashTag}}-raw" class="raw-content tw-hidden">{{.Content}}</div>
+						<div class="edit-content-zone tw-hidden" data-update-url="{{$data.RepoLink}}/comments/{{.ID}}" data-content-version="{{.ContentVersion}}" data-context="{{$data.RepoLink}}" data-attachment-url="{{$data.RepoLink}}/comments/{{.ID}}/attachments"></div>
+						{{if .Attachments}}
+							{{template "repo/issue/view_content/attachments" dict "Attachments" .Attachments "RenderedContent" .RenderedContent}}
+						{{end}}
+					</div>
+					{{$reactions := .Reactions.GroupByType}}
+					{{if $reactions}}
+						{{template "repo/issue/view_content/reactions" dict "ActionURL" (printf "%s/comments/%d/reactions" $data.RepoLink .ID) "Reactions" $reactions}}
+					{{end}}
+				</div>
+			{{end}}
+		</div>
+	{{end}}
+	{{if or .Resolved .CanResolve .CanReply}}
+		<div class="flex-text-block tw-flex-wrap tw-p-2">
+			{{if .Resolved}}
+				<span class="slithub-thread-state">{{svg "octicon-check"}} {{ctx.Locale.Tr "slithub.conversation.resolved_by" .Resolver.Name}}</span>
+			{{end}}
+			{{if .CanResolve}}
+				<form class="form-fetch-action" method="post" action="{{$data.RepoLink}}/comments/{{$root.ID}}/thread/{{if .Resolved}}reopen{{else}}resolve{{end}}">
+					<button type="submit" class="ui tiny button slithub-thread-resolve">{{if .Resolved}}{{ctx.Locale.Tr "slithub.conversation.reopen"}}{{else}}{{ctx.Locale.Tr "slithub.conversation.resolve"}}{{end}}</button>
+				</form>
+			{{end}}
+			{{if .CanReply}}
+				<details class="slithub-thread-reply tw-w-full">
+					<summary>{{ctx.Locale.Tr "slithub.conversation.reply"}}</summary>
+					<form class="ui form form-fetch-action tw-mt-2" method="post" action="{{$data.RepoLink}}/comments/{{$root.ID}}/replies">
+						<div class="field">
+							<textarea name="slithub_reply" rows="3" required aria-label="{{ctx.Locale.Tr "slithub.conversation.reply"}}"></textarea>
+						</div>
+						<button type="submit" class="ui tiny primary button">{{ctx.Locale.Tr "slithub.conversation.add_reply"}}</button>
+					</form>
+				</details>
+			{{end}}
+		</div>
+	{{end}}
+{{end}}

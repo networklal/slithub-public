@@ -1,0 +1,31 @@
+{{/* slithub: BR-IAM-04-024 conversion of a member to an outside collaborator (contract S32 section 4.5) */}}
+{{template "base/head" .}}
+<div role="main" aria-label="{{.Title}}" class="page-content organization members">
+	{{template "org/header" .}}
+	<div class="ui container">
+		{{template "base/alert" .}}
+		<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.outside.convert_title"}}: {{.SlithubMember.Name}}</h4>
+		<div class="ui attached segment">
+			<form class="ui form" method="post" action="{{.OrgLink}}/members/{{.SlithubMember.Name}}/convert">
+				<div class="grouped fields">
+					{{range .SlithubRepos}}
+					<div class="field">
+						<input type="checkbox" id="slithub-repo-{{.ID}}" name="repo" value="{{.Name}}">
+						<label for="slithub-repo-{{.ID}}">{{.Name}}</label>
+					</div>
+					{{end}}
+				</div>
+				<div class="field">
+					<label for="slithub-outside-permission">{{ctx.Locale.Tr "slithub.outside.permission"}}</label>
+					<select id="slithub-outside-permission" name="permission">
+						<option value="read">{{ctx.Locale.Tr "slithub.role.reporter"}}</option>
+						<option value="write">{{ctx.Locale.Tr "slithub.role.developer"}}</option>
+						<option value="admin">{{ctx.Locale.Tr "slithub.role.admin"}}</option>
+					</select>
+				</div>
+				<button class="ui primary button">{{ctx.Locale.Tr "slithub.outside.convert_button"}}</button>
+			</form>
+		</div>
+	</div>
+</div>
+{{template "base/footer" .}}

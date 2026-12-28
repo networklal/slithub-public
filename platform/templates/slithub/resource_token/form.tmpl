@@ -1,0 +1,44 @@
+{{/* slithub: BR-IAM-05-013 project and group token form and list (contract S26 section 4) */}}
+{{if .SlithubNewTokenValue}}
+<div class="ui positive message">
+	<p>{{ctx.Locale.Tr "slithub.resource_token.created"}}</p>
+	<code id="slithub-resource-token-value">{{.SlithubNewTokenValue}}</code>
+</div>
+{{end}}
+<div class="ui attached segment">
+	<form class="ui form ignore-dirty" method="post" action="{{.SlithubFormAction}}">
+		<div class="field">
+			<label for="slithub-rt-name">{{ctx.Locale.Tr "slithub.resource_token.name"}}</label>
+			<input id="slithub-rt-name" name="name" required maxlength="20">
+		</div>
+		<div class="field">
+			<label for="slithub-rt-role">{{ctx.Locale.Tr "slithub.resource_token.role"}}</label>
+			<select id="slithub-rt-role" name="role">
+				{{range .SlithubRoles}}<option value="{{.}}">{{ctx.Locale.Tr (print "slithub.resource_token." .)}}</option>{{end}}
+			</select>
+		</div>
+		<div class="field">
+			<label for="slithub-rt-expires">{{ctx.Locale.Tr "slithub.resource_token.expires_at"}}</label>
+			<input id="slithub-rt-expires" name="expires_at" type="date" value="{{.SlithubExpiryDefault}}">
+		</div>
+		<button type="submit" class="ui primary button">{{ctx.Locale.Tr "slithub.resource_token.create"}}</button>
+	</form>
+</div>
+<div class="ui attached segment">
+	{{if .SlithubResourceTokens}}
+	<table class="ui table unstackable" id="slithub-resource-tokens">
+		<tbody>
+		{{range .SlithubResourceTokens}}
+			<tr>
+				<td>{{.Bot.Name}}</td>
+				<td>{{ctx.Locale.Tr (print "slithub.resource_token." .Row.Role)}}</td>
+				<td>{{.TokenName}}</td>
+				<td>{{if .ExpiresAt}}{{.ExpiresAt.Format "2006-01-02"}}{{end}}</td>
+			</tr>
+		{{end}}
+		</tbody>
+	</table>
+	{{else}}
+	<p>{{ctx.Locale.Tr "slithub.resource_token.none"}}</p>
+	{{end}}
+</div>

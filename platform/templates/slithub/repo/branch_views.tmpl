@@ -1,0 +1,9 @@
+{{/* slithub: BR-REPO-03-001 the views of the branch list */}}
+<div class="ui attached segment">
+	<div class="ui secondary pointing menu slithub-branch-views">
+		<a class="{{if not .SlithubBranchView}}active {{end}}item" href="{{$.RepoLink}}/branches?view=all">{{ctx.Locale.Tr "slithub.branch.view_all"}}</a>
+		{{if .IsSigned}}<a class="{{if eq .SlithubBranchView "yours"}}active {{end}}item" href="{{$.RepoLink}}/branches?view=yours">{{ctx.Locale.Tr "slithub.branch.view_yours"}}</a>{{end}}
+		<a class="{{if eq .SlithubBranchView "active"}}active {{end}}item" href="{{$.RepoLink}}/branches?view=active">{{ctx.Locale.Tr "slithub.branch.view_active"}}</a>
+		<a class="{{if eq .SlithubBranchView "stale"}}active {{end}}item" href="{{$.RepoLink}}/branches?view=stale">{{ctx.Locale.Tr "slithub.branch.view_stale"}}</a>
+	</div>
+</div>

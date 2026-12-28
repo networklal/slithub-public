@@ -1,0 +1,36 @@
+{{/* slithub: BR-MIG-04-009 requests sent to the signed-in user (contract W18-MIG04a D8) */}}
+{{template "user/settings/layout_head" (dict "pageClass" "user settings reassignments")}}
+<div class="user-setting-content">
+	<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.reassignment.title"}}</h4>
+	<div class="ui attached segment tw-overflow-x-auto">
+		<table class="ui very basic table">
+			<tbody>
+				{{range .SlithubReassignments}}
+				<tr>
+					<td>{{.Organization}}</td>
+					<td>{{.Placeholder}}<br>{{.SourceUsername}} ({{.Host}})</td>
+					<td>{{ctx.Locale.Tr (printf "slithub.placeholder.state_%s" .State)}}</td>
+					<td class="tw-flex tw-flex-wrap tw-gap-2">
+						{{$base := printf "%s/user/settings/reassignments/%d" AppSubUrl .ID}}
+						{{if eq .State "pending"}}
+							{{if eq $.SlithubOnly ""}}
+							<form method="post" action="{{$base}}/accept"><button class="ui small primary button">{{ctx.Locale.Tr "slithub.reassignment.accept"}}</button></form>
+							{{end}}
+							{{if ne $.SlithubOnly "report"}}
+							<form method="post" action="{{$base}}/reject"><button class="ui small button">{{ctx.Locale.Tr "slithub.reassignment.reject"}}</button></form>
+							{{end}}
+							{{if ne $.SlithubOnly "reject"}}
+							<form method="post" action="{{$base}}/report"><button class="ui small red button">{{ctx.Locale.Tr "slithub.reassignment.report"}}</button></form>
+							{{end}}
+						{{else if and (eq .State "completed") (eq $.SlithubOnly "")}}
+							<form method="post" action="{{$base}}/revoke"><button class="ui small button">{{ctx.Locale.Tr "slithub.reassignment.revoke"}}</button></form>
+						{{end}}
+					</td>
+				</tr>
+				{{end}}
+			</tbody>
+		</table>
+	</div>
+	{{template "base/paginate" .}}
+</div>
+{{template "user/settings/layout_footer" .}}

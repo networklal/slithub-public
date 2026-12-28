@@ -1,0 +1,9 @@
+{{/* slithub: BR-REPO-03-004 the published naming rules of branches and tags */}}
+<div class="field">
+	<strong>{{ctx.Locale.Tr "slithub.refname.rules_heading"}}</strong>
+	<ul class="slithub-refname-rules">
+		{{range .SlithubRefNameRules}}
+			<li><span class="slithub-refname-rule">{{.Text}}</span> ({{if .TagsOnly}}{{ctx.Locale.Tr "slithub.refname.scope_tags"}}{{else}}{{ctx.Locale.Tr "slithub.refname.scope_all"}}{{end}})</li>
+		{{end}}
+	</ul>
+</div>

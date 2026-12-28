@@ -1,0 +1,18 @@
+{{/* slithub: BR-IAM-04-024 former collaborators of the collaboration page (contract S32 section 4.7) */}}
+{{if .SlithubFormerCollaborators}}
+<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.outside.former_collaborators"}}</h4>
+<div class="ui attached segment">
+	<div class="flex-divided-list">
+	{{range .SlithubFormerCollaborators}}
+		<div class="item tw-flex tw-items-center tw-gap-2">
+			<strong>{{.User.UserName}}</strong>
+			<form class="tw-ml-auto" method="post" action="{{$.Link}}/reinstate">
+				<input type="hidden" name="user" value="{{.User.UserName}}">
+				<button class="ui primary tiny button">{{ctx.Locale.Tr "slithub.outside.reinstate"}}</button>
+			</form>
+		</div>
+	{{end}}
+	</div>
+	{{template "base/paginate" .}}
+</div>
+{{end}}

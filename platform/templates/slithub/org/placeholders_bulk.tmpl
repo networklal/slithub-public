@@ -1,0 +1,23 @@
+{{/* slithub: BR-MIG-04-008 bulk reassignment by file (contract W18-MIG04b D11) */}}
+<div class="ui attached segment">
+	{{if .SlithubBulkError}}<div class="ui negative message">{{.SlithubBulkError}}</div>{{end}}
+	{{with .SlithubBulkResult}}
+	<div class="ui message slithub-placeholder-bulk-result" role="status">
+		<p>{{ctx.Locale.Tr "slithub.placeholder.bulk_summary" .Processed .Failed .Skipped}}</p>
+		<ul>
+			{{range .Rows}}{{if eq .Status "failed"}}<li>{{ctx.Locale.Tr "slithub.placeholder.bulk_row" .N .SourceUsername .Reason}}</li>{{end}}{{end}}
+		</ul>
+	</div>
+	{{end}}
+	<p>
+		<a href="{{.SlithubPlaceholderLink}}/export.csv" download>{{ctx.Locale.Tr "slithub.placeholder.bulk_export"}}</a>
+		&middot;
+		<a href="{{.SlithubPlaceholderLink}}/export.csv?include_reassigned=1" download>{{ctx.Locale.Tr "slithub.placeholder.bulk_export_all"}}</a>
+	</p>
+	<form class="ui form" method="post" action="{{.SlithubPlaceholderLink}}/import" enctype="multipart/form-data">
+		<div class="inline field">
+			<input type="file" name="file" accept=".csv" aria-label="{{ctx.Locale.Tr "slithub.placeholder.bulk_file"}}">
+			<button class="ui small button">{{ctx.Locale.Tr "slithub.placeholder.bulk_upload"}}</button>
+		</div>
+	</form>
+</div>

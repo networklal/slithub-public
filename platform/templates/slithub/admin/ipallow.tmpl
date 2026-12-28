@@ -1,0 +1,7 @@
+{{/* slithub: BR-ORG-04-018 instance IP allow list (contract S47 4.9) */}}
+{{template "admin/layout_head" (dict "pageClass" "admin ipallow")}}
+<div class="admin-setting-content">
+	<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.ipallow.instance_title"}}</h4>
+	{{template "slithub/ipallow_body" .}}
+</div>
+{{template "admin/layout_footer" .}}

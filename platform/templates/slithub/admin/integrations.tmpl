@@ -1,0 +1,40 @@
+{{template "admin/layout_head" (dict "pageClass" "admin integrations")}}
+	<div class="admin-setting-content">
+		<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.admin.integrations_allowlist"}}: <code>{{.AllowedTypes}}</code></h4>
+		<div class="ui attached segment">
+			<form class="ui form" action="{{AppSubUrl}}/-/admin/integrations" method="post">
+				<div class="field">
+					<label for="allowed_types">{{ctx.Locale.Tr "slithub.admin.integrations_allowlist"}}</label>
+					<input id="allowed_types" name="allowed_types" value="{{.AllowedTypes}}">
+					<p class="help">{{ctx.Locale.Tr "slithub.admin.integrations_allowlist_help"}}</p>
+				</div>
+				<button class="ui primary button">{{ctx.Locale.Tr "slithub.admin.integrations_save"}}</button>
+			</form>
+		</div>
+		<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.admin.integrations_custom"}}</h4>
+		<div class="ui attached segment">
+			<form class="ui form" action="{{AppSubUrl}}/-/admin/integrations" method="get">
+				<div class="inline field">
+					<select name="type" aria-label="{{ctx.Locale.Tr "slithub.admin.git_hook_type"}}">
+						<option value="">*</option>
+						{{range .WebhookTypes}}<option value="{{.}}" {{if eq . $.FilterType}}selected{{end}}>{{.}}</option>{{end}}
+					</select>
+					<button class="ui button">{{ctx.Locale.Tr "search.search"}}</button>
+				</div>
+			</form>
+		</div>
+		<table class="ui attached segment table unstackable">
+			<tbody>
+				{{range .Custom}}
+					<tr>
+						<td><a href="{{AppSubUrl}}/{{.FullName}}/settings/hooks">{{.FullName}}</a></td>
+						<td>{{StringUtils.Join .Types ", "}}</td>
+					</tr>
+				{{else}}
+					<tr><td>{{ctx.Locale.Tr "slithub.admin.integrations_none"}}</td></tr>
+				{{end}}
+			</tbody>
+		</table>
+		{{template "base/paginate" .}}
+	</div>
+{{template "admin/layout_footer" .}}

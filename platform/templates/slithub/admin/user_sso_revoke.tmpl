@@ -1,0 +1,15 @@
+{{/* slithub: BR-IAM-06-029 revoke the SSO authorizations of one user's credentials (contract S41 4.1) */}}
+<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.sso.revoke_title"}}</h4>
+<div class="ui attached segment">
+	<p>{{ctx.Locale.Tr "slithub.sso.revoke_user_help"}}</p>
+	<form class="ui form" method="post" action="{{.Link}}/slithub/sso_revoke">
+		<div class="inline field">
+			<select name="kind" class="ui dropdown" aria-label="{{ctx.Locale.Tr "slithub.sso.revoke_title"}}">
+				<option value="all" selected>{{ctx.Locale.Tr "slithub.sso.revoke_kind_all"}}</option>
+				<option value="token">{{ctx.Locale.Tr "slithub.sso.revoke_kind_token"}}</option>
+				<option value="ssh_key">{{ctx.Locale.Tr "slithub.sso.revoke_kind_ssh_key"}}</option>
+			</select>
+			<button class="ui red button">{{ctx.Locale.Tr "slithub.sso.revoke_button"}}</button>
+		</div>
+	</form>
+</div>

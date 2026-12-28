@@ -1,0 +1,17 @@
+{{/* slithub: BR-IAM-04-001 the documented permission matrix of the predefined roles (contract S29 section 2) */}}
+<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.role.matrix"}}</h4>
+<div class="ui attached segment tw-overflow-x-auto">
+	<table class="ui very basic compact table">
+		<thead><tr><th>{{ctx.Locale.Tr "slithub.role.title"}}</th>{{range .SlithubRoleMatrixUnits}}<th>{{.}}</th>{{end}}<th>{{ctx.Locale.Tr "slithub.role.permissions"}}</th></tr></thead>
+		<tbody>
+		{{$modes := .SlithubRoleMatrixModes}}
+		{{range $i, $r := .SlithubRoleMatrix}}
+			<tr>
+				<td>{{ctx.Locale.Tr (print "slithub.role." $r.Key)}}{{if and $.SlithubRoleLink (ne $.SlithubRoleKind "instance")}} <a href="{{$.SlithubRoleLink}}/{{$r.Key}}/assignments">{{ctx.Locale.Tr "slithub.role.assignments_link"}}</a>{{end}}</td>
+				{{range $j, $m := index $modes $i}}<td><span class="slithub-role-cap md:tw-sr-only">{{index $.SlithubRoleMatrixUnits $j}}: </span>{{$m}}</td>{{end}}
+				<td>{{range $r.Perms}}<span class="ui small label">{{.}}</span>{{end}}{{if eq $r.Key "security_manager"}}{{ctx.Locale.Tr "slithub.role.alerts_not_built"}}{{end}}</td>
+			</tr>
+		{{end}}
+		</tbody>
+	</table>
+</div>

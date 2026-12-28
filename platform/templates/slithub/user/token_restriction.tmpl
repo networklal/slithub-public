@@ -1,0 +1,41 @@
+{{/* slithub: BR-IAM-05-003 restriction fields of the token form (contract S26 section 4) */}}
+{{if .SlithubRestriction}}{{if .SlithubRestriction.Owners}}
+<div class="field" id="slithub-token-restriction">
+	<label class="gt-checkbox"><input type="radio" name="slithub_repo_access" value="all" checked> {{ctx.Locale.Tr "slithub.token_restriction.all"}}</label>
+	<div class="field">
+		<label for="slithub-token-owner">{{ctx.Locale.Tr "slithub.token_restriction.owner"}}</label>
+		<select id="slithub-token-owner" name="slithub_owner">
+			{{range .SlithubRestriction.Owners}}<option value="{{.ID}}">{{.Name}}</option>{{end}}
+		</select>
+	</div>
+	<label class="gt-checkbox"><input type="radio" name="slithub_repo_access" value="owner"> {{ctx.Locale.Tr "slithub.token_restriction.owner_only"}}</label>
+	<label class="gt-checkbox"><input type="radio" name="slithub_repo_access" value="selected"> {{ctx.Locale.Tr "slithub.token_restriction.selected"}}</label>
+	<div class="tw-ml-4">
+		{{range .SlithubRestriction.Groups}}
+			<div class="tw-font-semibold tw-mt-2">{{.Owner.Name}}</div>
+			{{range .Repos}}<div><label class="gt-checkbox"><input type="checkbox" name="slithub_repo" value="{{.ID}}">{{.FullName}}</label></div>{{end}}
+		{{end}}
+	</div>
+	<div class="tw-my-2">{{ctx.Locale.Tr "slithub.token_restriction.resource_types"}}</div>
+	<table class="ui table unstackable tw-my-2">
+		<tr>
+			<td>{{ctx.Locale.Tr "slithub.token_restriction.contents"}}</td>
+			<td><label class="gt-checkbox"><input type="radio" name="slithub_perm_contents" value="" checked> {{ctx.Locale.Tr "slithub.token_restriction.no_access"}}</label></td>
+			<td><label class="gt-checkbox"><input type="radio" name="slithub_perm_contents" value="read"> {{ctx.Locale.Tr "slithub.token_restriction.read"}}</label></td>
+			<td><label class="gt-checkbox"><input type="radio" name="slithub_perm_contents" value="write"> {{ctx.Locale.Tr "slithub.token_restriction.write"}}</label></td>
+		</tr>
+		<tr>
+			<td>{{ctx.Locale.Tr "slithub.token_restriction.issues"}}</td>
+			<td><label class="gt-checkbox"><input type="radio" name="slithub_perm_issues" value="" checked> {{ctx.Locale.Tr "slithub.token_restriction.no_access"}}</label></td>
+			<td><label class="gt-checkbox"><input type="radio" name="slithub_perm_issues" value="read"> {{ctx.Locale.Tr "slithub.token_restriction.read"}}</label></td>
+			<td><label class="gt-checkbox"><input type="radio" name="slithub_perm_issues" value="write"> {{ctx.Locale.Tr "slithub.token_restriction.write"}}</label></td>
+		</tr>
+		<tr>
+			<td>{{ctx.Locale.Tr "slithub.token_restriction.packages"}}</td>
+			<td><label class="gt-checkbox"><input type="radio" name="slithub_perm_packages" value="" checked> {{ctx.Locale.Tr "slithub.token_restriction.no_access"}}</label></td>
+			<td><label class="gt-checkbox"><input type="radio" name="slithub_perm_packages" value="read"> {{ctx.Locale.Tr "slithub.token_restriction.read"}}</label></td>
+			<td><label class="gt-checkbox"><input type="radio" name="slithub_perm_packages" value="write"> {{ctx.Locale.Tr "slithub.token_restriction.write"}}</label></td>
+		</tr>
+	</table>
+</div>
+{{end}}{{end}}

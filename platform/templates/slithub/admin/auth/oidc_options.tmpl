@@ -1,0 +1,15 @@
+<div class="open_id_connect_external_id_claim inline field">
+	<div class="ui checkbox">
+		<label for="oauth2_pkce"><strong>{{ctx.Locale.Tr "slithub.auth.oidc_pkce"}}</strong></label>
+		<input id="oauth2_pkce" name="oauth2_pkce" type="checkbox" {{if .PKCE}}checked{{end}}>
+	</div>
+	<p class="help">{{ctx.Locale.Tr "slithub.auth.oidc_pkce_help"}}</p>
+</div>
+{{if .Edit}}
+<div class="open_id_connect_external_id_claim inline field">
+	<div class="ui checkbox">
+		<label for="oauth2_remove_secret"><strong>{{ctx.Locale.Tr "slithub.auth.oidc_remove_secret"}}</strong></label>
+		<input id="oauth2_remove_secret" name="oauth2_remove_secret" type="checkbox">
+	</div>
+</div>
+{{end}}

@@ -1,0 +1,6 @@
+{{/* slithub: BR-IAM-04-003 the Security tab of the repository header for code readers (contract S37 section 4) */}}
+{{if .Permission.CanRead ctx.Consts.RepoUnitTypeCode}}
+	<a class="{{if .PageIsSlithubSecurity}}active {{end}}item" href="{{.RepoLink}}/security">
+		{{svg "octicon-shield"}} {{ctx.Locale.Tr "slithub.security.tab"}}
+	</a>
+{{end}}

@@ -1,0 +1,63 @@
+{{/* slithub: BR-CR-04-008 approval rules of a repository (contract W18-CR04b D14) */}}
+{{template "repo/settings/layout_head" (dict "ctxData" . "pageClass" "repository settings branches")}}
+<div class="repo-setting-content">
+	<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.approval_rule.page_title"}}</h4>
+	<div class="ui attached segment">
+		<table class="ui table slithub-approval-rules">
+			<thead>
+				<tr>
+					<th>{{ctx.Locale.Tr "slithub.approval_rule.name"}}</th>
+					<th>{{ctx.Locale.Tr "slithub.approval_rule.required"}}</th>
+					<th>{{ctx.Locale.Tr "slithub.approval_rule.branches_column"}}</th>
+					<th>{{ctx.Locale.Tr "slithub.approval_rule.users"}}</th>
+					<th>{{ctx.Locale.Tr "slithub.approval_rule.teams"}}</th>
+					<th></th>
+				</tr>
+			</thead>
+			<tbody>
+				{{range .SlithubApprovalRules}}
+					<tr data-rule="{{.Name}}">
+						<td>{{.Name}}</td>
+						<td>{{.RequiredApprovals}}</td>
+						<td>{{if .Branches}}{{StringUtils.Join .Branches ", "}}{{else}}{{ctx.Locale.Tr "slithub.approval_rule.all_branches"}}{{end}}</td>
+						<td>{{StringUtils.Join .Users ", "}}</td>
+						<td>{{StringUtils.Join .Teams ", "}}</td>
+						<td>
+							<a class="slithub-approval-rule-edit" href="{{$.Link}}?id={{.ID}}">{{ctx.Locale.Tr "slithub.approval_rule.edit"}}</a>
+							<form class="tw-inline" method="post" action="{{$.Link}}/{{.ID}}/delete">
+								{{$.CsrfTokenHtml}}
+								<button class="ui tiny red button slithub-approval-rule-delete">{{ctx.Locale.Tr "slithub.approval_rule.delete"}}</button>
+							</form>
+						</td>
+					</tr>
+				{{end}}
+			</tbody>
+		</table>
+		<form class="ui form slithub-approval-rule-form" method="post" action="{{.Link}}">
+			{{.CsrfTokenHtml}}
+			<input type="hidden" name="id" value="{{.SlithubApprovalRule.ID}}">
+			<div class="field">
+				<label for="rule-name">{{ctx.Locale.Tr "slithub.approval_rule.name"}}</label>
+				<input id="rule-name" name="name" maxlength="100" value="{{.SlithubApprovalRule.Name}}">
+			</div>
+			<div class="field">
+				<label for="rule-required">{{ctx.Locale.Tr "slithub.approval_rule.required"}}</label>
+				<input id="rule-required" name="required_approvals" type="number" min="0" value="{{if .SlithubApprovalRule.ID}}{{.SlithubApprovalRule.RequiredApprovals}}{{end}}">
+			</div>
+			<div class="field">
+				<label for="rule-branches">{{ctx.Locale.Tr "slithub.approval_rule.branches"}}</label>
+				<textarea id="rule-branches" name="branches" rows="3">{{StringUtils.Join .SlithubApprovalRule.Branches "\n"}}</textarea>
+			</div>
+			<div class="field">
+				<label for="rule-users">{{ctx.Locale.Tr "slithub.approval_rule.users"}}</label>
+				<input id="rule-users" name="users" value="{{StringUtils.Join .SlithubApprovalRule.Users ", "}}">
+			</div>
+			<div class="field">
+				<label for="rule-teams">{{ctx.Locale.Tr "slithub.approval_rule.teams"}}</label>
+				<input id="rule-teams" name="teams" value="{{StringUtils.Join .SlithubApprovalRule.Teams ", "}}">
+			</div>
+			<button class="ui primary button">{{ctx.Locale.Tr "slithub.approval_rule.save"}}</button>
+		</form>
+	</div>
+</div>
+{{template "repo/settings/layout_footer" .}}

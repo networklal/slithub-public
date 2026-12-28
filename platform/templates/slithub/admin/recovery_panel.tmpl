@@ -1,0 +1,64 @@
+{{/* slithub: BR-IAM-03-023 */}}
+{{with .SlithubRecovery}}
+<h2 class="ui top attached header slithub-size-h4">{{ctx.Locale.Tr "slithub.recovery.panel_title"}}</h2>
+<div class="ui attached segment">
+	{{/* result of the submission this page answers: focus moves to it; it holds no code */}}
+	{{with $.SlithubRecoveryResult}}
+		<h3 class="ui header" id="slithub-recovery-result" tabindex="-1" autofocus data-slithub-result>
+			{{if eq .Kind "generate"}}{{ctx.Locale.Tr "slithub.recovery.result_generated"}}
+			{{else if eq .Kind "disable"}}{{if .Count}}{{ctx.Locale.Tr "slithub.recovery.result_disabled" .Count}}{{else}}{{ctx.Locale.Tr "slithub.recovery.result_disabled_none"}}{{end}}
+			{{else}}{{if .Count}}{{ctx.Locale.Tr "slithub.recovery.result_enabled" .Count}}{{else}}{{ctx.Locale.Tr "slithub.recovery.result_enabled_none"}}{{end}}{{end}}
+		</h3>
+		{{if eq .Kind "generate"}}<p>{{ctx.Locale.Tr "slithub.recovery.new_codes"}}</p>{{end}}
+	{{end}}
+	{{if .SetupUser}}
+		<p>{{ctx.Locale.Tr "slithub.recovery.setup_user"}}: <span data-setup-user>{{.SetupUser}}</span></p>
+	{{else}}
+		<p>{{ctx.Locale.Tr "slithub.recovery.no_setup"}}</p>
+	{{end}}
+	<div class="ui form">
+		<div class="inline field">
+			<label for="slithub-recovery-shortcode">{{ctx.Locale.Tr "slithub.recovery.shortcode"}}</label>
+			<input id="slithub-recovery-shortcode" name="shortcode" value="{{.Shortcode}}" disabled>
+		</div>
+	</div>
+	{{if .Unused}}
+		<p>{{ctx.Locale.Tr "slithub.recovery.codes_info" .Unused (DateUtils.AbsoluteShort .CreatedAt)}}</p>
+	{{else}}
+		<p>{{ctx.Locale.Tr "slithub.recovery.no_codes"}}</p>
+	{{end}}
+	{{if .NewCodes}}
+		<div class="ui info message">
+			{{range .NewCodes}}<div><code class="recovery-code">{{.}}</code></div>{{end}}
+		</div>
+	{{end}}
+	{{if .SetupUser}}
+		<p class="help" id="slithub-recovery-replace-note">{{ctx.Locale.Tr "slithub.recovery.replace_note"}}</p>
+		<div class="tw-flex tw-flex-wrap tw-gap-2 tw-mt-2">
+			<form class="ui form" method="post" action="{{AppSubUrl}}/-/admin/auths/recovery/generate">
+				{{$.CsrfTokenHtml}}
+				<button class="ui primary button" aria-describedby="slithub-recovery-replace-note">{{ctx.Locale.Tr "slithub.recovery.generate"}}</button>
+			</form>
+			<form class="ui form" method="post" action="{{AppSubUrl}}/-/admin/auths/recovery/download">
+				{{$.CsrfTokenHtml}}
+				<button class="ui button" aria-describedby="slithub-recovery-replace-note">{{ctx.Locale.Tr "slithub.recovery.download"}}</button>
+			</form>
+		</div>
+	{{end}}
+	<p>{{ctx.Locale.Tr "slithub.recovery.emergency_outage"}} <a href="{{AppSubUrl}}/user/login/recovery">{{ctx.Locale.Tr "slithub.recovery.emergency_link"}}</a></p>
+	<div class="divider"></div>
+	{{if .DisabledSources}}
+		<p>{{ctx.Locale.Tr "slithub.recovery.sso_disabled_info" (StringUtils.Join .DisabledSources ", ")}}</p>
+	{{end}}
+	<form class="ui form" method="post" action="{{AppSubUrl}}/-/admin/auths/sso/disable">
+		{{$.CsrfTokenHtml}}
+		<button class="ui red button">{{ctx.Locale.Tr "slithub.recovery.sso_disable"}}</button>
+	</form>
+	{{if .DisabledSources}}
+		<form class="ui form" method="post" action="{{AppSubUrl}}/-/admin/auths/sso/enable">
+			{{$.CsrfTokenHtml}}
+			<button class="ui primary button">{{ctx.Locale.Tr "slithub.recovery.sso_enable"}}</button>
+		</form>
+	{{end}}
+</div>
+{{end}}

@@ -1,0 +1,13 @@
+{{template "base/head" .}}
+<div role="main" aria-label="{{.Title}}" class="page-content user signin"{{if or .PageIsAdmin .PageIsLogin}} id="slithub-main" tabindex="-1"{{end}}>{{/* slithub: BR-IAM-03-023 */}}
+	<div class="ui container medium-width">
+		<h3 class="ui top attached header">
+			{{ctx.Locale.Tr "slithub.auth.admin_two_factor_title"}}
+		</h3>
+		<div class="ui attached segment">
+			<p>{{ctx.Locale.Tr "slithub.auth.admin_two_factor_desc"}}</p>
+			<a class="ui primary button" href="{{AppSubUrl}}/user/settings/security">{{ctx.Locale.Tr "slithub.auth.admin_two_factor_enrol"}}</a>
+		</div>
+	</div>
+</div>
+{{template "base/footer" .}}

@@ -1,0 +1,38 @@
+{{/* slithub: BR-API-04-005 installed apps and install controls of an organisation (contract S34 section 4) */}}
+{{template "org/settings/layout_head" (dict "ctxData" . "pageClass" "organization settings")}}
+<div class="org-setting-content">
+	<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.apps.installed_title"}}</h4>
+	<div class="ui attached segment">
+		<form class="ui form" method="post" action="{{.OrgLink}}/settings/apps">
+			<div class="field">
+				<input id="slithub_install_approval" name="install_approval" type="checkbox" value="true" {{if .SlithubInstallApproval}}checked{{end}}>
+				<label for="slithub_install_approval">{{ctx.Locale.Tr "slithub.apps.install_approval"}}</label>
+			</div>
+			<div class="field">
+				<label for="slithub_who_may_request">{{ctx.Locale.Tr "slithub.apps.who_may_request"}}</label>
+				<select id="slithub_who_may_request" name="who_may_request">
+					{{$who := .SlithubWhoMayRequest}}{{range .SlithubWhoOptions}}<option value="{{.}}" {{if eq . $who}}selected{{end}}>{{ctx.Locale.Tr (print "slithub.apps.who_" .)}}</option>{{end}}
+				</select>
+			</div>
+			<button class="ui primary button">{{ctx.Locale.Tr "slithub.apps.save"}}</button>
+		</form>
+	</div>
+	<div class="ui attached segment">
+		<div class="flex-divided-list">
+			{{range .SlithubInstallations}}
+			<div class="item tw-flex tw-items-center tw-gap-2">
+				<strong>{{index $.SlithubAppNames .AppID}}</strong>
+				<span class="tw-text-text-light">{{range $i, $r := .Repositories}}{{if $i}}, {{end}}{{$r}}{{end}}</span>
+				{{if .PendingPermissions}}
+				<form class="tw-ml-auto" method="post" action="{{$.OrgLink}}/settings/apps/{{.ID}}/permissions/approve">
+					<button class="ui tiny button">{{ctx.Locale.Tr "slithub.apps.approve_permissions"}}</button>
+				</form>
+				{{end}}
+			</div>
+			{{else}}
+			<div class="item"><span class="tw-text-text-light tw-italic">{{ctx.Locale.Tr "slithub.apps.none_installed"}}</span></div>
+			{{end}}
+		</div>
+	</div>
+</div>
+{{template "org/settings/layout_footer" .}}

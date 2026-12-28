@@ -1,0 +1,5 @@
+{{if and .IsOrganizationMember (not .IsOrganizationOwner)}}
+<a class="{{if .PageIsSlithubOAuthAccessRequest}}active {{end}}item" href="{{.OrgLink}}/oauth_access/request">
+	{{svg "octicon-key"}} {{ctx.Locale.Tr "slithub.oauth_access.menu_link"}}
+</a>
+{{end}}

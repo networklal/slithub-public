@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html>
+<head>
+	{{template "mail/base/head" (.locale.Tr "slithub.mail.org_twofactor_removed" .Org)}}
+</head>
+<body>
+	<p>{{.locale.Tr "slithub.mail.org_twofactor_removed_body" .Org}}</p>
+
+	{{template "mail/base/footer"}}
+</body>
+</html>

@@ -1,0 +1,48 @@
+{{/* slithub: BR-MIG-04-001 placeholders of imported activity (contract W18-MIG04a D8) */}}
+{{template "org/settings/layout_head" (dict "ctxData" . "pageClass" "organization settings")}}
+<div class="org-setting-content">
+	<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.placeholder.title"}}</h4>
+	{{if .SlithubPlaceholderTop}}
+	<div class="ui attached segment">
+		<a href="{{.SlithubPlaceholderTop.HomeLink}}">{{ctx.Locale.Tr "slithub.placeholder.managed_by_top" .SlithubPlaceholderTop.Name}}</a>
+	</div>
+	{{else}}
+	{{template "slithub/org/placeholders_bulk" .}}{{/* slithub: BR-MIG-04-008 */}}
+	<div class="ui attached segment tw-overflow-x-auto">
+		<table class="ui very basic table">
+			<thead>
+				<tr>
+					<th>{{ctx.Locale.Tr "slithub.placeholder.label"}}</th>
+					<th>{{ctx.Locale.Tr "slithub.placeholder.source"}}</th>
+					<th>{{ctx.Locale.Tr "slithub.placeholder.memberships"}}</th>
+					<th>{{ctx.Locale.Tr "slithub.placeholder.reassignment"}}</th>
+				</tr>
+			</thead>
+			<tbody>
+				{{range .SlithubPlaceholders}}
+				<tr>
+					<td>{{.Login}} <span class="ui basic label">{{ctx.Locale.Tr "slithub.placeholder.label"}}</span></td>
+					<td>{{.SourceUsername}}<br>{{.SourceDisplayName}}<br>{{.SourceHost}} ({{.ImportType}})</td>
+					<td>{{range .Memberships}}<div>{{.Repository}} ({{.Permission}})</div>{{end}}</td>
+					<td>
+						{{with .Reassignment}}<div>{{ctx.Locale.Tr (printf "slithub.placeholder.state_%s" .State)}}: {{.Target}}</div>{{end}}
+						{{$state := ""}}{{with .Reassignment}}{{$state = .State}}{{end}}
+						{{if eq $state "pending"}}
+						<form method="post" action="{{$.SlithubPlaceholderLink}}/{{.ID}}/cancel">
+							<button class="ui small button">{{ctx.Locale.Tr "slithub.placeholder.cancel"}}</button>
+						</form>
+						{{else if ne $state "completed"}}
+						<form method="get" action="{{$.SlithubPlaceholderLink}}/{{.ID}}/reassign">
+							<button class="ui small primary button">{{ctx.Locale.Tr "slithub.placeholder.reassign"}}</button>
+						</form>
+						{{end}}
+					</td>
+				</tr>
+				{{end}}
+			</tbody>
+		</table>
+	</div>
+	{{template "base/paginate" .}}
+	{{end}}
+</div>
+{{template "org/settings/layout_footer" .}}

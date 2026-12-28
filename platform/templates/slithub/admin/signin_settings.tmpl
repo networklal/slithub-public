@@ -1,0 +1,44 @@
+<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.signin.settings_title"}}</h4>
+<div class="ui attached segment">
+	<form class="ui form ignore-dirty" method="post" action="{{AppSubUrl}}/-/admin/config/settings/signin">
+		<div class="field">
+			<input id="slithub-password-signin" name="password_signin" type="checkbox" {{if .SlithubSignin.PasswordSignin}}checked{{end}}>
+			<label for="slithub-password-signin">{{ctx.Locale.Tr "slithub.signin.password_signin"}}</label>
+		</div>
+		<div class="field">
+			<input id="slithub-passkey-signin" name="passkey_signin" type="checkbox" {{if .SlithubSignin.PasskeySignin}}checked{{end}}>
+			<label for="slithub-passkey-signin">{{ctx.Locale.Tr "slithub.signin.passkey_signin"}}</label>
+		</div>
+		<div class="field">
+			<input id="slithub-federated-blocked" name="federated_password_blocked" type="checkbox" {{if .SlithubSignin.FederatedBlocked}}checked{{end}}>
+			<label for="slithub-federated-blocked">{{ctx.Locale.Tr "slithub.signin.federated_password_blocked"}}</label>
+		</div>
+		<div class="field">
+			<label for="slithub-twofactor-required">{{ctx.Locale.Tr "slithub.signin.twofactor_required"}}</label>
+			<select id="slithub-twofactor-required" name="twofactor_required">
+				<option value="off" {{if eq .SlithubSignin.TwofactorRequired "off"}}selected{{end}}>{{ctx.Locale.Tr "slithub.signin.twofactor_off"}}</option>
+				<option value="all" {{if eq .SlithubSignin.TwofactorRequired "all"}}selected{{end}}>{{ctx.Locale.Tr "slithub.signin.twofactor_all"}}</option>
+				<option value="admins" {{if eq .SlithubSignin.TwofactorRequired "admins"}}selected{{end}}>{{ctx.Locale.Tr "slithub.signin.twofactor_admins"}}</option>
+			</select>
+		</div>
+		<div class="field">
+			<label for="slithub-grace-hours">{{ctx.Locale.Tr "slithub.signin.twofactor_grace_hours"}}</label>
+			<input id="slithub-grace-hours" name="twofactor_grace_hours" type="number" min="0" value="{{.SlithubSignin.GraceHours}}">
+		</div>
+		<div class="field">
+			<label for="slithub-lockout-attempts">{{ctx.Locale.Tr "slithub.signin.lockout_attempts"}}</label>
+			<input id="slithub-lockout-attempts" name="lockout_attempts" type="number" min="0" value="{{.SlithubSignin.LockoutAttempts}}">
+		</div>
+		<div class="field">
+			<label for="slithub-lockout-minutes">{{ctx.Locale.Tr "slithub.signin.lockout_minutes"}}</label>
+			<input id="slithub-lockout-minutes" name="lockout_minutes" type="number" min="1" value="{{.SlithubSignin.LockoutMinutes}}">
+		</div>
+		<div class="field">
+			<label for="slithub-session-max">{{ctx.Locale.Tr "slithub.signin.session_max"}}</label>
+			<input id="slithub-session-max" name="session_max" type="number" min="1" value="{{.SlithubSignin.SessionMax}}">
+		</div>
+		<div class="field">
+			<button type="submit" class="ui primary button">{{ctx.Locale.Tr "slithub.signin.save"}}</button>
+		</div>
+	</form>
+</div>

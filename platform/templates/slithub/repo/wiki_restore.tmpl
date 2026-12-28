@@ -1,0 +1,7 @@
+{{template "base/alert" .}}
+{{range .SlithubWikiRestore}}
+	<form class="tw-my-2" method="post" action="{{$.RepoLink}}/wiki/{{.WebPath}}?action=_restore">
+		<input type="hidden" name="commit" value="{{$.CommitID}}">
+		<button class="ui small button" type="submit">{{ctx.Locale.Tr "slithub.wiki.restore" .Title}}</button>
+	</form>
+{{end}}

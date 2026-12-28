@@ -1,0 +1,10 @@
+{{if .SlithubWikiAttachments}}
+	<div class="slithub-wiki-attachments">
+		<h4>{{ctx.Locale.Tr "slithub.wiki.attachments"}}</h4>
+		<ul>
+			{{range .SlithubWikiAttachments}}
+				<li><a href="{{$.RepoLink}}/wiki/raw/{{.URLPath}}">{{.Name}}</a></li>
+			{{end}}
+		</ul>
+	</div>
+{{end}}

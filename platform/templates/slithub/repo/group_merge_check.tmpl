@@ -1,0 +1,17 @@
+{{/* slithub: BR-CR-09-001 the group's merge checks, read only (contract W18-CR09 D10) */}}
+{{with .SlithubGroupMergeCheck}}
+<h4 class="ui top attached header">{{ctx.Locale.Tr "slithub.merge_check.repo_header"}}</h4>
+<div class="ui attached segment">
+	<div class="ui form">
+		<div class="field">
+			<input id="slithub-repo-merge-required" type="checkbox" {{if .Required}}checked{{end}} disabled>
+			<label for="slithub-repo-merge-required">{{ctx.Locale.Tr "slithub.merge_check.required"}}</label>
+		</div>
+		<div class="field">
+			<input id="slithub-repo-merge-skipped" type="checkbox" {{if .Skipped}}checked{{end}} disabled>
+			<label for="slithub-repo-merge-skipped">{{ctx.Locale.Tr "slithub.merge_check.skipped"}}</label>
+		</div>
+		<p class="help">{{ctx.Locale.Tr "slithub.merge_check.inherited" .Root}}</p>
+	</div>
+</div>
+{{end}}

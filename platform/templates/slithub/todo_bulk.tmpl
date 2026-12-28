@@ -1,0 +1,10 @@
+{{/* slithub: BR-SEARCH-04-029 the bulk form of the to-do list; the row checkboxes name it in their form attribute (contract W18-SEARCH0405 4.4) */}}
+<form id="slithub-todo-bulk" method="post" action="{{AppSubUrl}}/notifications/bulk">
+	{{.CsrfTokenHtml}}
+	<input type="hidden" name="type" value="{{if eq .PageType "read"}}read{{else}}unread{{end}}">
+	{{if eq .PageType "read"}}
+		<button type="submit" class="ui mini button" name="action" value="restore">{{ctx.Locale.Tr "slithub.todo.restore_selected"}}</button>
+	{{else}}
+		<button type="submit" class="ui mini button" name="action" value="done">{{ctx.Locale.Tr "slithub.todo.mark_selected"}}</button>
+	{{end}}
+</form>

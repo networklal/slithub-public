@@ -1,0 +1,20 @@
+{{/* slithub: BR-CR-04-023 approval and merge settings enforced on the repositories of a top-level group (contract W18-CR04b D11) */}}
+{{with .SlithubOrgApprovals}}
+<div class="slithub-org-approval-settings">
+	<div class="divider"></div>
+	<h5>{{ctx.Locale.Tr "slithub.org_approvals.heading"}}</h5>
+	{{if .Editable}}<input type="hidden" name="slithub_org_approvals" value="1">{{end}}
+	{{range .Rows}}
+		<div class="inline field">
+			<div class="ui checkbox">
+				<input id="org-approval-{{.Key}}" name="{{.Key}}" type="checkbox" {{if .Checked}}checked{{end}} {{if .Disabled}}disabled{{end}}>
+				<label for="org-approval-{{.Key}}">{{ctx.Locale.Tr .Label}}</label>
+			</div>
+			{{if .LockedBy}}<span class="text grey">{{ctx.Locale.Tr "slithub.org_approvals.locked" .LockedBy}}</span>{{end}}
+		</div>
+	{{end}}
+	<div class="field">
+		<button class="ui button" type="submit">{{ctx.Locale.Tr "slithub.org_approvals.save"}}</button>
+	</div>
+</div>
+{{end}}
